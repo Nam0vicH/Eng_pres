@@ -1,0 +1,100 @@
+/* =========================================================
+   НЕПРЕРЫВНАЯ СТРАНИЦА (continuous.html)
+   Единый вертикальный поток всех 9 открыток-сцен
+   ========================================================= */
+
+html,
+body.is-continuous {
+  height: auto;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  background-color: #252b4a;
+}
+
+body.is-continuous .projector-shell {
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  display: block;
+  overflow: visible;
+}
+
+body.is-continuous .stage {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  container-type: inline-size;
+  overflow: visible;
+  background-color: #252b4a;
+}
+
+body.is-continuous .stage-paper-grain {
+  position: fixed;
+}
+
+body.is-continuous .stage-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+body.is-continuous .stage-hud {
+  position: fixed;
+  top: 1.4cqw;
+  right: 1.8cqw;
+  z-index: 80;
+}
+
+body.is-continuous .soundboard {
+  position: fixed;
+  left: 2cqw;
+  right: 2cqw;
+  bottom: 0;
+  z-index: 90;
+}
+
+body.is-continuous .slides-deck {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+body.is-continuous .slide {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: max(100vh, 56.25cqw);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
+  overflow: clip;
+}
+
+body.is-continuous .slide.is-above,
+body.is-continuous .slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+body.is-continuous .help-modal {
+  position: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body.is-continuous {
+    scroll-behavior: auto;
+  }
+}

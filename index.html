@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Magic Show — Книга-открытка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@600;700;800&family=Yeseva+One&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="show-mode">
+  <!-- SVG-фактура плотной бумаги поверх сцены -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="projector-shell" id="projector-shell">
+    <!-- Превью оператора (?controller=1) -->
+    <header class="controller-bar" id="controller-preview-bar" aria-label="Сводка оператора">
+      <div class="controller-bar__cell">
+        <span class="controller-bar__kicker">Сейчас в эфире</span>
+        <strong class="controller-bar__val" id="ctrl-current-title">01 · Главная заставка</strong>
+      </div>
+      <div class="controller-bar__cell">
+        <span class="controller-bar__kicker">Далее</span>
+        <strong class="controller-bar__val" id="ctrl-next-title">02 · Выход Бабы Яги</strong>
+      </div>
+      <div class="controller-bar__cell controller-bar__cell--wide">
+        <span class="controller-bar__kicker">Подсказка ведущему</span>
+        <strong class="controller-bar__val" id="ctrl-host-cue">Space — перелистать открытку</strong>
+      </div>
+    </header>
+
+    <main class="stage" id="stage" aria-live="polite">
+      <!-- Тактильная бумажная фактура -->
+      <div class="stage-paper-grain" aria-hidden="true"></div>
+
+      <!-- Глобальный снегопад (Canvas, отключается на Слайдах 2, 7, 8) -->
+      <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Системный HUD (скрыт в Show Mode, проявляется в верхнем правом углу) -->
+      <div class="stage-hud" id="stage-hud">
+        <span class="stage-hud__counter" id="slide-indicator">01 / 09</span>
+        <button type="button" class="hud-btn" id="btn-toggle-stage-ui" title="Кнопки на слайдах (C)" aria-pressed="false">
+          <span id="stage-ui-label">Чистый экран (C)</span>
+        </button>
+        <button type="button" class="hud-btn" id="btn-open-controller" title="Открыть окно пульта">Окно пульта</button>
+        <button type="button" class="hud-btn hud-btn--icon" id="btn-help-modal" title="Горячие клавиши (?)" aria-label="Горячие клавиши">?</button>
+        <button type="button" class="hud-btn hud-btn--icon" id="btn-fullscreen" title="На весь экран (F)" aria-label="Полноэкранный режим">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="slides" id="slides">
+        <!-- ================= СЛАЙД 1: ЗАСТАВКА КНИГИ-ОТКРЫТКИ ================= -->
+        <section class="slide slide--hero is-active" id="slide-1" data-slide-index="0" data-title="Главная заставка">
+          <!-- Бумажная гирлянда из флажков и звёзд вдоль верхнего края -->
+          <div class="hero-garland" aria-hidden="true">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path d="M-20,16 Q300,72 600,24 T1220,16" fill="none" stroke="#d4a449" stroke-width="3.5" />
+              <polygon points="75,30 112,37 90,76" fill="#ae312e" />
+              <polygon points="165,42 204,45 182,86" fill="#42b795" />
+              <polygon points="258,47 296,47 277,88" fill="#f7c948" />
+              <polygon points="352,43 390,39 374,80" fill="#9dc2e7" />
+              <polygon points="448,34 486,29 470,70" fill="#ae312e" />
+              <polygon points="712,29 750,34 728,74" fill="#42b795" />
+              <polygon points="806,39 844,44 824,84" fill="#f7c948" />
+              <polygon points="902,46 940,46 921,88" fill="#ae312e" />
+              <polygon points="996,44 1034,39 1016,80" fill="#9dc2e7" />
+              <polygon points="1090,35 1128,28 1110,69" fill="#f7c948" />
+              <circle cx="138" cy="40" r="6" fill="#f7c948" />
+              <circle cx="324" cy="46" r="6" fill="#faeace" />
+              <circle cx="518" cy="27" r="6" fill="#f7c948" />
+              <circle cx="680" cy="26" r="6" fill="#faeace" />
+              <circle cx="872" cy="46" r="6" fill="#f7c948" />
+              <circle cx="1062" cy="39" r="6" fill="#faeace" />
+            </svg>
+          </div>
+
+          <!-- Уютные ёлочки по нижним углам открытки -->
+          <div class="hero-corner-pine hero-corner-pine--left" aria-hidden="true">
+            <svg viewBox="0 0 180 200">
+              <rect x="78" y="156" width="24" height="44" rx="4" fill="#9e5038" />
+              <polygon points="90,14 28,92 152,92" fill="#42b795" />
+              <polygon points="90,56 20,136 160,136" fill="#42b795" />
+              <polygon points="90,94 12,172 168,172" fill="#85853e" />
+              <circle cx="72" cy="72" r="7" fill="#f7c948" />
+              <circle cx="110" cy="116" r="8" fill="#c43648" />
+              <circle cx="62" cy="144" r="7" fill="#faeace" />
+              <polygon points="90,2 95,14 108,14 98,22 102,34 90,26 78,34 82,22 72,14 85,14" fill="#f7c948" />
+            </svg>
+          </div>
+          <div class="hero-corner-pine hero-corner-pine--right" aria-hidden="true">
+            <svg viewBox="0 0 180 200">
+              <rect x="78" y="156" width="24" height="44" rx="4" fill="#9e5038" />
+              <polygon points="90,18 32,96 148,96" fill="#85853e" />
+              <polygon points="90,58 22,138 158,138" fill="#42b795" />
+              <polygon points="90,96 14,172 166,172" fill="#42b795" />
+              <circle cx="106" cy="74" r="7" fill="#f7c948" />
+              <circle cx="68" cy="114" r="8" fill="#c43648" />
+              <circle cx="116" cy="146" r="7" fill="#faeace" />
+              <polygon points="90,4 95,15 107,15 98,23 101,34 90,27 79,34 82,23 73,15 85,15" fill="#f7c948" />
+            </svg>
+          </div>
+
+          <div class="hero-card" id="hero-title" role="button" tabindex="0" aria-label="Christmas Magic Show — переключить фразу">
+            <div class="hero-card__stitch">
+              <div class="hero-card__top-ribbon">
+                <span class="hero-ribbon-text hero-ribbon-text--intro">WINTER COLLECTION · LIVE STAGE</span>
+                <span class="hero-ribbon-text hero-ribbon-text--show">CHRISTMAS MAGIC SHOW</span>
+              </div>
+
+              <div class="hero-card__center">
+                <h1 class="hero-title-main" id="hero-phrase-main">
+                  <span class="hero-title-crimson">Christmas</span> Magic Show
+                </h1>
+                <h2 class="hero-title-coming" id="hero-phrase-coming">Christmas is coming</h2>
+              </div>
+
+              <div class="hero-card__footer">
+                <div class="hero-divider" aria-hidden="true">
+                  <span class="hero-divider__line"></span>
+                  <svg class="hero-divider__star" viewBox="0 0 24 24" width="22" height="22">
+                    <polygon points="12,1 15,9 23,9 16.5,14 19,22 12,17 5,22 7.5,14 1,9 9,9" fill="#d4a449" />
+                  </svg>
+                  <span class="hero-divider__line"></span>
+                </div>
+                <p class="hero-edition">Holiday Edition</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-cta-drawer">
+            <button type="button" class="stage-pill-btn stage-pill-btn--gold" id="btn-hero-toggle">Переключить фразу (Space)</button>
+            <button type="button" class="stage-pill-btn" data-bgm-trigger="holiday-bgm">Праздничная тема</button>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 2: ВЫХОД БАБЫ ЯГИ ================= -->
+        <section class="slide slide--yaga" id="slide-2" data-slide-index="1" data-title="Выход Бабы Яги">
+          <!-- 3-слойный плоский сказочный лес (силуэты ярусных елей) -->
+          <div class="yaga-forest-svg" aria-hidden="true">
+            <svg viewBox="0 0 1200 675" preserveAspectRatio="none">
+              <!-- Дальний слой #25382c -->
+              <path d="M0,490 L50,410 L35,410 L75,340 L60,340 L95,280 L130,340 L115,340 L155,410 L140,410 L195,485 L250,400 L232,400 L275,325 L258,325 L300,255 L342,325 L325,325 L368,400 L350,400 L420,490 L490,415 L472,415 L515,345 L498,345 L538,285 L578,345 L561,345 L604,415 L586,415 L655,495 L725,405 L706,405 L752,325 L734,325 L778,245 L822,325 L804,325 L850,405 L831,405 L905,490 L975,405 L958,405 L1000,335 L982,335 L1022,265 L1062,335 L1044,335 L1086,405 L1069,405 L1135,480 L1200,395 L1200,675 L0,675 Z" fill="#25382c" />
+              <!-- Средний слой елей #18261e -->
+              <path d="M0,675 L0,500 L42,430 L28,430 L68,360 L54,360 L92,300 L130,360 L116,360 L156,430 L142,430 L205,530 L270,455 L252,455 L292,390 L276,390 L315,330 L354,390 L338,390 L378,455 L360,455 L435,540 L515,465 L496,465 L538,400 L522,400 L562,335 L602,400 L586,400 L628,465 L609,465 L690,545 L775,455 L756,455 L798,385 L780,385 L822,315 L864,385 L846,385 L888,455 L869,455 L955,535 L1030,445 L1012,445 L1054,375 L1036,375 L1078,305 L1120,375 L1102,375 L1144,445 L1126,445 L1200,520 L1200,675 Z" fill="#18261e" />
+              <!-- Передний плотный силуэт #0e1712 -->
+              <path d="M0,675 L0,555 L36,495 L22,495 L58,435 L44,435 L78,380 L112,435 L98,435 L134,495 L120,495 L185,595 L285,595 L340,515 L322,515 L362,455 L402,515 L384,515 L440,598 L585,598 L642,515 L624,515 L666,450 L708,515 L690,515 L745,595 L870,595 L930,505 L910,505 L956,435 L936,435 L980,365 L1024,435 L1004,435 L1050,505 L1030,505 L1095,585 L1148,505 L1132,505 L1172,440 L1200,480 L1200,675 Z" fill="#0e1712" />
+            </svg>
+          </div>
+
+          <canvas class="yaga-canvas" id="yaga-canvas" aria-hidden="true"></canvas>
+
+          <div class="yaga-grid">
+            <div class="yaga-left">
+              <div class="chapter-tag chapter-tag--kraft">
+                <span class="chapter-tag__hole" aria-hidden="true"></span>
+                <span class="chapter-tag__num">01.</span>
+              </div>
+              <h2 class="yaga-title">Баба Яга</h2>
+              <div class="yaga-badge-ribbon">Сказочный выход</div>
+
+              <div class="stage-cta-drawer yaga-cta-bar">
+                <button type="button" class="stage-pill-btn" data-bgm-trigger="beethoven-5">1 · Бетховен — 5 Симфония</button>
+                <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="believer-scary">2 · Believer (Scary mix)</button>
+                <button type="button" class="stage-pill-btn" data-sfx="woman-laugh">Смех (L)</button>
+              </div>
+            </div>
+
+            <div class="yaga-right">
+              <div class="yaga-moon" aria-hidden="true">
+                <span class="yaga-moon__crater yaga-moon__crater--1"></span>
+                <span class="yaga-moon__crater yaga-moon__crater--2"></span>
+                <span class="yaga-moon__crater yaga-moon__crater--3"></span>
+              </div>
+
+              <div class="yaga-audio-indicator" aria-hidden="true">
+                <div class="yaga-audio-bars">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="yaga-audio-label">ЗВУЧИТ ТЕМА ВЫХОДА</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 3: ВЫХОД СНЕГУРОЧКИ ================= -->
+        <section class="slide slide--snegurochka" id="slide-3" data-slide-index="2" data-title="Выход Снегурочки">
+          <div class="sneg-outer-frame" aria-hidden="true"></div>
+          <canvas class="sneg-sparkles-canvas" id="sneg-sparkles-canvas" aria-hidden="true"></canvas>
+
+          <!-- Плоские белые снежинки по углам -->
+          <div class="sneg-corner-flake sneg-corner-flake--tl" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+              <line x1="50" y1="6" x2="50" y2="94" />
+              <line x1="12" y1="28" x2="88" y2="72" />
+              <line x1="88" y1="28" x2="12" y2="72" />
+              <polyline points="40,18 50,28 60,18" />
+              <polyline points="40,82 50,72 60,82" />
+              <polyline points="18,40 28,38 26,26" />
+              <polyline points="74,74 72,62 82,60" />
+              <polyline points="74,26 72,38 82,40" />
+              <polyline points="18,60 28,62 26,74" />
+            </svg>
+          </div>
+          <div class="sneg-corner-flake sneg-corner-flake--br" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+              <line x1="50" y1="6" x2="50" y2="94" />
+              <line x1="12" y1="28" x2="88" y2="72" />
+              <line x1="88" y1="28" x2="12" y2="72" />
+              <polyline points="40,18 50,28 60,18" />
+              <polyline points="40,82 50,72 60,82" />
+            </svg>
+          </div>
+
+          <div class="sneg-spread">
+            <div class="sneg-left">
+              <div class="chapter-tag chapter-tag--frost">
+                <span class="chapter-tag__hole" aria-hidden="true"></span>
+                <span class="chapter-tag__num">02.</span>
+              </div>
+              <h2 class="sneg-title">Снегурочка</h2>
+              <div class="sneg-ribbon">
+                <span class="sneg-subtitle">Winter Grace</span>
+              </div>
+
+              <div class="stage-cta-drawer sneg-cta-bar">
+                <button type="button" class="stage-pill-btn stage-pill-btn--indigo" data-bgm-trigger="sam-brown-stop">Sam Brown — Stop!</button>
+                <button type="button" class="stage-pill-btn" data-sfx="magic-chime">Волшебный перезвон (B)</button>
+              </div>
+            </div>
+
+            <div class="sneg-right">
+              <div class="sneg-medallion" aria-hidden="true">
+                <svg viewBox="0 0 360 360">
+                  <!-- Снежная арка-рамка -->
+                  <circle cx="180" cy="180" r="158" fill="#ffffff" />
+                  <circle cx="180" cy="180" r="142" fill="#e8eff9" stroke="#9dc2e7" stroke-width="4" stroke-dasharray="10 8" />
+                  <circle cx="180" cy="180" r="118" fill="#373f6b" />
+                  <!-- Многолучевой кристалл -->
+                  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+                    <line x1="180" y1="74" x2="180" y2="286" />
+                    <line x1="88" y1="127" x2="272" y2="233" />
+                    <line x1="272" y1="127" x2="88" y2="233" />
+                  </g>
+                  <g stroke="#9dc2e7" stroke-width="4" stroke-linecap="round" fill="none">
+                    <polyline points="160,104 180,124 200,104" />
+                    <polyline points="160,256 180,236 200,256" />
+                    <polyline points="104,158 130,152 124,126" />
+                    <polyline points="236,234 230,208 256,202" />
+                    <polyline points="236,126 230,152 256,158" />
+                    <polyline points="104,202 130,208 124,234" />
+                  </g>
+                  <polygon points="180,148 208,180 180,212 152,180" fill="#cee2f4" stroke="#ffffff" stroke-width="3" />
+                  <circle cx="180" cy="180" r="11" fill="#ffffff" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 4: О ЧЁМ ФРАНЦУЗСКАЯ ПЕСНЯ ================= -->
+        <section class="slide slide--french" id="slide-4" data-slide-index="3" data-title="Французская история">
+          <!-- Плоские хвойные веточки и снежинки на крафтовом фоне -->
+          <div class="french-bg-botanical french-bg-botanical--tl" aria-hidden="true">
+            <svg viewBox="0 0 180 180">
+              <path d="M12,165 C55,110 95,70 155,22" fill="none" stroke="#85853e" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="46" cy="95" rx="16" ry="8" transform="rotate(-35 46 95)" fill="#85853e" />
+              <ellipse cx="78" cy="64" rx="16" ry="8" transform="rotate(-35 78 64)" fill="#989b4a" />
+              <ellipse cx="112" cy="36" rx="14" ry="7" transform="rotate(-30 112 36)" fill="#85853e" />
+              <ellipse cx="78" cy="118" rx="16" ry="8" transform="rotate(15 78 118)" fill="#989b4a" />
+              <ellipse cx="112" cy="88" rx="16" ry="8" transform="rotate(15 112 88)" fill="#85853e" />
+              <circle cx="62" cy="108" r="8" fill="#ae312e" />
+              <circle cx="75" cy="100" r="7" fill="#c43648" />
+            </svg>
+          </div>
+          <div class="french-bg-botanical french-bg-botanical--br" aria-hidden="true">
+            <svg viewBox="0 0 180 180">
+              <path d="M168,15 C125,70 85,110 25,158" fill="none" stroke="#85853e" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="134" cy="85" rx="16" ry="8" transform="rotate(-35 134 85)" fill="#85853e" />
+              <ellipse cx="102" cy="116" rx="16" ry="8" transform="rotate(-35 102 116)" fill="#989b4a" />
+              <ellipse cx="102" cy="62" rx="16" ry="8" transform="rotate(15 102 62)" fill="#989b4a" />
+              <circle cx="118" cy="72" r="8" fill="#ae312e" />
+              <circle cx="105" cy="80" r="7" fill="#c43648" />
+            </svg>
+          </div>
+
+          <article class="letter-sheet">
+            <div class="letter-airmail-bar letter-airmail-bar--top" aria-hidden="true"></div>
+            <div class="letter-airmail-bar letter-airmail-bar--bottom" aria-hidden="true"></div>
+
+            <div class="letter-stamp" aria-hidden="true">
+              <div class="letter-stamp__inner">
+                <span class="letter-stamp__city">PARIS</span>
+                <svg viewBox="0 0 40 40" width="28" height="28">
+                  <polygon points="20,4 14,34 26,34" fill="none" stroke="#ae312e" stroke-width="2.2" />
+                  <line x1="12" y1="24" x2="28" y2="24" stroke="#ae312e" stroke-width="2" />
+                </svg>
+                <span class="letter-stamp__date">24 DEC</span>
+              </div>
+            </div>
+
+            <div class="letter-content">
+              <h2 class="letter-title">О чём эта песня?</h2>
+              <div class="letter-body" id="french-story-body"></div>
+            </div>
+
+            <div class="stage-cta-drawer french-cta-bar">
+              <button type="button" class="stage-pill-btn stage-pill-btn--crimson" data-bgm-trigger="winter-bgm">Музыкальный фон</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= СЛАЙД 5: ВИКТОРИНА (СТИЛЬ ОРГАНАЙЗЕРА) ================= -->
+        <section class="slide slide--quiz" id="slide-5" data-slide-index="4" data-title="Время вопросов">
+          <div class="quiz-board">
+            <header class="quiz-header">
+              <h2 class="quiz-title">Время вопросов!</h2>
+              <div class="quiz-tokens" id="quiz-segments" aria-label="Вопросы викторины">
+                <button type="button" class="quiz-token is-current" data-quiz-jump="0">1</button>
+                <button type="button" class="quiz-token" data-quiz-jump="1">2</button>
+                <button type="button" class="quiz-token" data-quiz-jump="2">3</button>
+                <button type="button" class="quiz-token" data-quiz-jump="3">4</button>
+                <button type="button" class="quiz-token" data-quiz-jump="4">5</button>
+              </div>
+            </header>
+
+            <div class="quiz-card-wrap">
+              <div class="quiz-paper" id="quiz-card" role="button" tabindex="0" aria-label="Показать ответ или перейти к следующему вопросу">
+                <div class="quiz-paper__clip" aria-hidden="true">
+                  <svg viewBox="0 0 80 42" width="68" height="36">
+                    <path d="M12,26 C4,10 26,4 40,21 C54,4 76,10 68,26 C62,36 46,32 40,23 C34,32 18,36 12,26 Z" fill="#f7c948" stroke="#d4a449" stroke-width="2.5" />
+                    <circle cx="40" cy="22" r="6" fill="#ae312e" />
+                  </svg>
+                </div>
+                <div class="quiz-paper__spine">
+                  <span class="quiz-counter" id="quiz-counter">Вопрос 01 / 05</span>
+                </div>
+                <div class="quiz-paper__body">
+                  <p class="quiz-question" id="quiz-question"></p>
+                </div>
+                <div class="quiz-tray" id="quiz-answer-bar">
+                  <p class="quiz-hint" id="quiz-hint"></p>
+                  <p class="quiz-answer" id="quiz-answer"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-cta-drawer quiz-cta-bar">
+              <button type="button" class="stage-pill-btn" id="quiz-prev">← Предыдущий</button>
+              <button type="button" class="stage-pill-btn stage-pill-btn--gold" id="quiz-reveal">Показать ответ (R)</button>
+              <button type="button" class="stage-pill-btn stage-pill-btn--mint" id="quiz-next">Дальше (Space) →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 6: УГАДАЙ МЕЛОДИЮ (4 ПОДАРОЧНЫЕ БИРКИ) ================= -->
+        <section class="slide slide--guess" id="slide-6" data-slide-index="5" data-title="Угадай мелодию">
+          <!-- Бумажные флажки сверху -->
+          <div class="guess-flags" aria-hidden="true">
+            <svg viewBox="0 0 1200 54" preserveAspectRatio="none">
+              <line x1="0" y1="6" x2="1200" y2="6" stroke="#cdbc9f" stroke-width="3" />
+              <polygon points="40,6 92,6 66,44" fill="#ae312e" />
+              <polygon points="120,6 172,6 146,44" fill="#42b795" />
+              <polygon points="200,6 252,6 226,44" fill="#373f6b" />
+              <polygon points="280,6 332,6 306,44" fill="#c27936" />
+              <polygon points="868,6 920,6 894,44" fill="#c27936" />
+              <polygon points="948,6 1000,6 974,44" fill="#373f6b" />
+              <polygon points="1028,6 1080,6 1054,44" fill="#42b795" />
+              <polygon points="1108,6 1160,6 1134,44" fill="#ae312e" />
+            </svg>
+          </div>
+
+          <div class="guess-stage">
+            <header class="guess-header">
+              <h2 class="guess-title">Угадай мелодию</h2>
+              <div class="guess-equalizer" id="guess-equalizer" aria-hidden="true">
+                <span class="eq-bar eq-bar--r"></span><span class="eq-bar eq-bar--g"></span><span class="eq-bar eq-bar--m"></span><span class="eq-bar eq-bar--i"></span>
+                <span class="eq-bar eq-bar--r"></span><span class="eq-bar eq-bar--g"></span><span class="eq-bar eq-bar--m"></span><span class="eq-bar eq-bar--i"></span>
+                <span class="eq-bar eq-bar--r"></span><span class="eq-bar eq-bar--g"></span><span class="eq-bar eq-bar--m"></span><span class="eq-bar eq-bar--i"></span>
+                <span class="eq-bar eq-bar--r"></span><span class="eq-bar eq-bar--g"></span><span class="eq-bar eq-bar--m"></span><span class="eq-bar eq-bar--i"></span>
+              </div>
+            </header>
+
+            <div class="guess-grid" id="guess-grid">
+              <div class="guess-col guess-col--1 track-btn" data-bgm="guess-track-1" data-track-idx="0" role="button" tabindex="0" aria-pressed="false">
+                <span class="guess-col__ribbon" aria-hidden="true"></span>
+                <span class="guess-col__hole" aria-hidden="true"></span>
+                <div class="guess-col__inner">
+                  <span class="guess-col__num">01</span>
+                  <div class="guess-col__middle">
+                    <div class="guess-col__emblem">
+                      <svg class="icon-note" viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                      </svg>
+                      <span class="col-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="guess-col__reveal">
+                      <span class="guess-col__song" data-song-title></span>
+                      <span class="guess-col__artist" data-song-artist></span>
+                    </div>
+                  </div>
+                  <div class="guess-col__footer">
+                    <span class="guess-col__label">ТРЕК 1</span>
+                    <button type="button" class="col-reveal-btn" data-reveal-track="0" title="Раскрыть песню (R)" aria-label="Раскрыть трек 1">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 5C6.48 5 1.9 8.43.46 13a1.5 1.5 0 0 0 0 .92C1.9 17.57 6.48 21 12 21s10.1-3.43 11.54-7.08a1.5 1.5 0 0 0 0-.92C22.1 8.43 17.52 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="guess-col guess-col--2 track-btn" data-bgm="guess-track-2" data-track-idx="1" role="button" tabindex="0" aria-pressed="false">
+                <span class="guess-col__ribbon" aria-hidden="true"></span>
+                <span class="guess-col__hole" aria-hidden="true"></span>
+                <div class="guess-col__inner">
+                  <span class="guess-col__num">02</span>
+                  <div class="guess-col__middle">
+                    <div class="guess-col__emblem">
+                      <svg class="icon-note" viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                      </svg>
+                      <span class="col-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="guess-col__reveal">
+                      <span class="guess-col__song" data-song-title></span>
+                      <span class="guess-col__artist" data-song-artist></span>
+                    </div>
+                  </div>
+                  <div class="guess-col__footer">
+                    <span class="guess-col__label">ТРЕК 2</span>
+                    <button type="button" class="col-reveal-btn" data-reveal-track="1" title="Раскрыть песню (R)" aria-label="Раскрыть трек 2">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 5C6.48 5 1.9 8.43.46 13a1.5 1.5 0 0 0 0 .92C1.9 17.57 6.48 21 12 21s10.1-3.43 11.54-7.08a1.5 1.5 0 0 0 0-.92C22.1 8.43 17.52 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="guess-col guess-col--3 track-btn" data-bgm="guess-track-3" data-track-idx="2" role="button" tabindex="0" aria-pressed="false">
+                <span class="guess-col__ribbon" aria-hidden="true"></span>
+                <span class="guess-col__hole" aria-hidden="true"></span>
+                <div class="guess-col__inner">
+                  <span class="guess-col__num">03</span>
+                  <div class="guess-col__middle">
+                    <div class="guess-col__emblem">
+                      <svg class="icon-note" viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                      </svg>
+                      <span class="col-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="guess-col__reveal">
+                      <span class="guess-col__song" data-song-title></span>
+                      <span class="guess-col__artist" data-song-artist></span>
+                    </div>
+                  </div>
+                  <div class="guess-col__footer">
+                    <span class="guess-col__label">ТРЕК 3</span>
+                    <button type="button" class="col-reveal-btn" data-reveal-track="2" title="Раскрыть песню (R)" aria-label="Раскрыть трек 3">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 5C6.48 5 1.9 8.43.46 13a1.5 1.5 0 0 0 0 .92C1.9 17.57 6.48 21 12 21s10.1-3.43 11.54-7.08a1.5 1.5 0 0 0 0-.92C22.1 8.43 17.52 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="guess-col guess-col--4 track-btn" data-bgm="guess-track-4" data-track-idx="3" role="button" tabindex="0" aria-pressed="false">
+                <span class="guess-col__ribbon" aria-hidden="true"></span>
+                <span class="guess-col__hole" aria-hidden="true"></span>
+                <div class="guess-col__inner">
+                  <span class="guess-col__num">04</span>
+                  <div class="guess-col__middle">
+                    <div class="guess-col__emblem">
+                      <svg class="icon-note" viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                      </svg>
+                      <span class="col-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="guess-col__reveal">
+                      <span class="guess-col__song" data-song-title></span>
+                      <span class="guess-col__artist" data-song-artist></span>
+                    </div>
+                  </div>
+                  <div class="guess-col__footer">
+                    <span class="guess-col__label">ТРЕК 4</span>
+                    <button type="button" class="col-reveal-btn" data-reveal-track="3" title="Раскрыть песню (R)" aria-label="Раскрыть трек 4">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 5C6.48 5 1.9 8.43.46 13a1.5 1.5 0 0 0 0 .92C1.9 17.57 6.48 21 12 21s10.1-3.43 11.54-7.08a1.5 1.5 0 0 0 0-.92C22.1 8.43 17.52 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 7: КИТАЙСКИЙ НОВЫЙ ГОД ================= -->
+        <section class="slide slide--cny" id="slide-7" data-slide-index="6" data-title="Chinese New Year">
+          <canvas class="fireworks-canvas" id="fireworks-canvas" aria-hidden="true"></canvas>
+
+          <div class="cny-frame" aria-hidden="true">
+            <span class="cny-corner cny-corner--tl"></span>
+            <span class="cny-corner cny-corner--tr"></span>
+            <span class="cny-corner cny-corner--bl"></span>
+            <span class="cny-corner cny-corner--br"></span>
+          </div>
+
+          <!-- Покачивающиеся плоские китайские фонарики по верхним углам -->
+          <div class="cny-lantern cny-lantern--left" aria-hidden="true">
+            <svg viewBox="0 0 120 170">
+              <line x1="60" y1="0" x2="60" y2="28" stroke="#f7c948" stroke-width="4" />
+              <rect x="40" y="26" width="40" height="10" rx="3" fill="#f7c948" />
+              <ellipse cx="60" cy="78" rx="44" ry="42" fill="#c43648" stroke="#f7c948" stroke-width="3" />
+              <ellipse cx="60" cy="78" rx="22" ry="42" fill="none" stroke="#f7c948" stroke-width="2" />
+              <rect x="42" y="118" width="36" height="9" rx="3" fill="#f7c948" />
+              <line x1="60" y1="127" x2="60" y2="162" stroke="#f7c948" stroke-width="4" />
+              <line x1="50" y1="127" x2="46" y2="156" stroke="#faeace" stroke-width="2.5" />
+              <line x1="70" y1="127" x2="74" y2="156" stroke="#faeace" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div class="cny-lantern cny-lantern--right" aria-hidden="true">
+            <svg viewBox="0 0 120 190">
+              <line x1="60" y1="0" x2="60" y2="48" stroke="#f7c948" stroke-width="4" />
+              <rect x="40" y="46" width="40" height="10" rx="3" fill="#f7c948" />
+              <ellipse cx="60" cy="98" rx="44" ry="42" fill="#c43648" stroke="#f7c948" stroke-width="3" />
+              <ellipse cx="60" cy="98" rx="22" ry="42" fill="none" stroke="#f7c948" stroke-width="2" />
+              <rect x="42" y="138" width="36" height="9" rx="3" fill="#f7c948" />
+              <line x1="60" y1="147" x2="60" y2="182" stroke="#f7c948" stroke-width="4" />
+              <line x1="50" y1="147" x2="46" y2="176" stroke="#faeace" stroke-width="2.5" />
+              <line x1="70" y1="147" x2="74" y2="176" stroke="#faeace" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="cny-center-wrap">
+            <div class="cny-gold-ribbon">新年快乐 · Праздник весны</div>
+            <div class="cny-medallion">
+              <span class="cny-medallion__glyph" aria-hidden="true">福</span>
+              <h2 class="cny-title">Chinese New Year</h2>
+            </div>
+          </div>
+
+          <div class="stage-cta-drawer cny-cta-bar">
+            <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="holiday-bgm">Праздничный фон</button>
+            <button type="button" class="stage-pill-btn" data-sfx="fanfare">Фанфары</button>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 8: СМЫСЛ КИТАЙСКОГО СТИХОТВОРЕНИЯ ================= -->
+        <section class="slide slide--poem" id="slide-8" data-slide-index="7" data-title="Смысл стихотворения">
+          <div class="poem-scroll">
+            <div class="poem-scroll__roller poem-scroll__roller--top" aria-hidden="true"></div>
+            <div class="poem-scroll__roller poem-scroll__roller--bottom" aria-hidden="true"></div>
+
+            <div class="poem-scroll__inner">
+              <div class="poem-left">
+                <h2 class="poem-heading">Смысл стихотворения</h2>
+                <div class="poem-body" id="poem-story-body"></div>
+              </div>
+
+              <aside class="poem-right">
+                <div class="poem-vertical-calligraphy" aria-hidden="true">
+                  <span>新</span><span>年</span><span>快</span><span>乐</span>
+                </div>
+                <div class="poem-seal" aria-hidden="true">春</div>
+                <svg class="poem-plum-branch" viewBox="0 0 180 90" aria-hidden="true">
+                  <path d="M10,74 Q75,55 162,18" fill="none" stroke="#533221" stroke-width="4" stroke-linecap="round" />
+                  <path d="M68,54 Q98,28 124,14" fill="none" stroke="#533221" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="96" cy="36" r="8" fill="#ffb6c6" />
+                  <circle cx="96" cy="36" r="3" fill="#f7c948" />
+                  <circle cx="144" cy="24" r="9" fill="#c43648" />
+                  <circle cx="144" cy="24" r="3.2" fill="#f7c948" />
+                  <circle cx="52" cy="58" r="7" fill="#ffb6c6" />
+                  <circle cx="52" cy="58" r="2.5" fill="#f7c948" />
+                </svg>
+              </aside>
+            </div>
+          </div>
+
+          <div class="stage-cta-drawer poem-cta-bar">
+            <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="winter-bgm">Музыкальный фон</button>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 9: ФИНАЛ — КАРАОКЕ ================= -->
+        <section class="slide slide--karaoke" id="slide-9" data-slide-index="8" data-title="Финал — Караоке">
+          <!-- Гирлянда сверху на финале -->
+          <div class="karaoke-garland" aria-hidden="true">
+            <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
+              <path d="M-10,10 Q200,56 400,18 T800,18 T1210,10" fill="none" stroke="#d4a449" stroke-width="3" />
+              <circle cx="90" cy="31" r="9" fill="#f7c948" />
+              <circle cx="195" cy="39" r="9" fill="#c43648" />
+              <circle cx="305" cy="32" r="9" fill="#42b795" />
+              <circle cx="495" cy="30" r="9" fill="#f7c948" />
+              <circle cx="600" cy="38" r="9" fill="#c43648" />
+              <circle cx="705" cy="30" r="9" fill="#42b795" />
+              <circle cx="895" cy="32" r="9" fill="#f7c948" />
+              <circle cx="1005" cy="38" r="9" fill="#c43648" />
+              <circle cx="1110" cy="28" r="9" fill="#42b795" />
+            </svg>
+          </div>
+
+          <canvas class="karaoke-sparkles-canvas" id="karaoke-sparkles-canvas" aria-hidden="true"></canvas>
+
+          <div class="karaoke-grid" id="karaoke-stage">
+            <header class="karaoke-header">
+              <div class="karaoke-ribbon">
+                <span class="karaoke-kicker">Финал шоу · Поём всем залом</span>
+              </div>
+              <div class="karaoke-title-row">
+                <h2 class="karaoke-title">We Wish You a Merry Christmas</h2>
+                <span class="karaoke-status" id="karaoke-state-tag">ГОТОВО</span>
+              </div>
+            </header>
+
+            <div class="karaoke-window" id="karaoke-viewport" aria-live="polite">
+              <div class="karaoke-track" id="karaoke-lyrics">
+                <div class="liquid-lyrics-interlude" id="karaoke-interlude" aria-hidden="true">
+                  <span class="ll-interlude-dot"></span>
+                  <span class="ll-interlude-dot"></span>
+                  <span class="ll-interlude-dot"></span>
+                </div>
+                <!-- Строки гидратируются из SHOW_CONFIG.karaoke.lines -->
+              </div>
+            </div>
+
+            <div class="stage-cta-drawer karaoke-cta-bar">
+              <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="we-wish-karaoke">Старт / Пауза караоке (Space)</button>
+              <button type="button" class="stage-pill-btn" data-sfx="applause">Аплодисменты</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= СКРЫТЫЙ ПУЛЬТ ОПЕРАТОРА (ВЫЕЗЖАЕТ НА НИЖНИХ 3cqw ИЛИ ПО S) ================= -->
+      <aside class="soundboard" id="soundboard" aria-label="Пульт оператора">
+        <div class="soundboard__trigger-zone">
+          <button
+            type="button"
+            class="soundboard__handle"
+            id="soundboard-handle"
+            aria-expanded="false"
+            aria-controls="soundboard-panel"
+          >
+            <span class="soundboard__handle-dot" id="soundboard-live-dot" aria-hidden="true"></span>
+            <span>Пульт оператора (S)</span>
+          </button>
+        </div>
+
+        <div class="soundboard__panel" id="soundboard-panel">
+          <div class="soundboard__header">
+            <div class="soundboard__title-group">
+              <span class="soundboard__title">Пульт оператора</span>
+              <span class="soundboard__badge" id="audio-source-badge">Web Audio API</span>
+            </div>
+
+            <div class="soundboard__meta-controls">
+              <div class="sb-slide-nav">
+                <button type="button" class="dock-btn dock-btn--xs" id="btn-sb-prev-slide" aria-label="Предыдущий слайд">←</button>
+                <span class="sb-slide-name" id="sb-slide-name">01/09</span>
+                <button type="button" class="dock-btn dock-btn--xs" id="btn-sb-next-slide" aria-label="Следующий слайд">→</button>
+              </div>
+              <label class="volume-control">
+                <span class="volume-control__label">Музыка</span>
+                <input type="range" id="bgm-volume" min="0" max="1" step="0.02" value="0.55" />
+              </label>
+              <label class="volume-control">
+                <span class="volume-control__label">SFX</span>
+                <input type="range" id="sfx-volume" min="0" max="1" step="0.02" value="0.85" />
+              </label>
+              <button type="button" class="dock-btn dock-btn--xs" id="btn-sb-help" title="Горячие клавиши (?)">? Клавиши</button>
+              <button type="button" class="dock-btn dock-btn--xs" id="btn-pin-soundboard" aria-pressed="false">Закрепить</button>
+            </div>
+          </div>
+
+          <div class="soundboard__context" id="sb-context-row">
+            <span class="sb-group__label">Слайд сейчас</span>
+            <div class="sb-buttons" id="sb-context-buttons"></div>
+          </div>
+
+          <div class="soundboard__body">
+            <div class="sb-group">
+              <span class="sb-group__label">Саундтреки</span>
+              <div class="sb-buttons">
+                <button type="button" class="dock-btn sb-btn--bgm" id="btn-slide1-music" data-bgm="holiday-bgm">Праздничная тема</button>
+                <button type="button" class="dock-btn sb-btn--bgm" data-bgm="winter-bgm">Зимняя сказка</button>
+                <button type="button" class="dock-btn sb-btn--bgm" data-bgm="beethoven-5">Бетховен — 5 Симф.</button>
+                <button type="button" class="dock-btn sb-btn--bgm" data-bgm="believer-scary">Believer (Scary)</button>
+                <button type="button" class="dock-btn sb-btn--bgm" data-bgm="sam-brown-stop">Sam Brown — Stop!</button>
+                <button type="button" class="dock-btn sb-btn--bgm" data-bgm="we-wish-karaoke">Караоке</button>
+                <button type="button" class="dock-btn dock-btn--stop" id="btn-stop-bgm">Стоп BGM (M)</button>
+              </div>
+            </div>
+
+            <div class="sb-group">
+              <span class="sb-group__label">Отбивки (SFX)</span>
+              <div class="sb-buttons">
+                <button type="button" class="dock-btn sb-btn--sfx" data-sfx="magic-chime">Колокольчик (B)</button>
+                <button type="button" class="dock-btn sb-btn--sfx" data-sfx="sleigh-bells">Бубенцы</button>
+                <button type="button" class="dock-btn sb-btn--sfx" data-sfx="fanfare">Фанфары</button>
+                <button type="button" class="dock-btn sb-btn--sfx" data-sfx="drumroll">Барабаны</button>
+                <button type="button" class="dock-btn sb-btn--sfx" data-sfx="applause">Аплодисменты</button>
+                <button type="button" class="dock-btn sb-btn--sfx" data-sfx="woman-laugh">Женский смех (L)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Модалка горячих клавиш (?) -->
+      <div class="help-modal" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" hidden>
+        <div class="help-modal__card">
+          <div class="help-modal__head">
+            <h3 id="help-modal-title">Горячие клавиши ведущего</h3>
+            <button type="button" class="dock-btn dock-btn--xs" id="btn-close-help">Esc</button>
+          </div>
+          <div class="help-modal__grid">
+            <div class="help-row"><kbd>→</kbd> <kbd>←</kbd><span>Листать слайды</span></div>
+            <div class="help-row"><kbd>Space</kbd><span>Главное действие слайда</span></div>
+            <div class="help-row"><kbd>1</kbd>–<kbd>4</kbd><span>Запуск треков 1–4</span></div>
+            <div class="help-row"><kbd>R</kbd><span>Раскрыть ответ / песню</span></div>
+            <div class="help-row"><kbd>L</kbd><span>Женский смех (SFX)</span></div>
+            <div class="help-row"><kbd>B</kbd><span>Волшебный колокольчик</span></div>
+            <div class="help-row"><kbd>M</kbd><span>Плавный стоп музыки (1.2с)</span></div>
+            <div class="help-row"><kbd>S</kbd><span>Открыть / закрыть пульт</span></div>
+            <div class="help-row"><kbd>C</kbd><span>Кнопки на слайдах вкл/выкл</span></div>
+            <div class="help-row"><kbd>F</kbd><span>Полноэкранный режим</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
