@@ -575,9 +575,191 @@ body.show-mode .stage-cta-drawer {
   transform: translateX(-50%);
 }
 
-/* ================= СЛАЙД 2: ВЫХОД БАБЫ ЯГИ ================= */
+/* ================= СЛАЙД 2: ДОМ → ХОГВАРТС → ДОМ ================= */
+.slide--portal {
+  background: linear-gradient(155deg, #d7c7aa 0%, var(--paper-kraft) 55%, #b8a484 100%);
+  padding: 2.2cqw 3.8cqw 2.4cqw;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.portal-book-wrap {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 1.1cqw;
+  align-items: center;
+}
+
+body.show-mode .portal-book-wrap {
+  grid-template-rows: 1fr;
+}
+
+.portal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5cqw;
+}
+
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+}
+
+.chapter-tag--gold {
+  background: var(--gold-antique);
+  color: var(--ink-cocoa);
+}
+
+.portal-heading {
+  margin: 0;
+  font-family: "Yeseva One", serif;
+  font-size: 2.8cqw;
+  line-height: 1;
+  color: var(--ink-cocoa);
+}
+
+.portal-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+}
+
+.portal-step-pill {
+  border: 2px solid rgba(83, 50, 33, 0.25);
+  background: var(--paper-cream);
+  color: var(--ink-cocoa);
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1.05cqw;
+  padding: 0.42cqw 1.05cqw;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.portal-step-pill.is-active {
+  background: var(--gold-star);
+  border-color: var(--ink-cocoa);
+  box-shadow: 0 0.25cqw 0 rgba(83, 50, 33, 0.22);
+}
+
+.portal-step-pill:hover {
+  transform: translateY(-1px);
+}
+
+.portal-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--paper-cream);
+  border-radius: 1.6cqw;
+  padding: 0.9cqw;
+  box-shadow: 0 0.7cqw 0 rgba(83, 50, 33, 0.18);
+  cursor: pointer;
+}
+
+.portal-frame__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.1cqw;
+  overflow: hidden;
+  border: 2px dashed var(--gold-antique);
+  background: var(--night-indigo);
+}
+
+.portal-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.045);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.portal-photo.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.portal-caption-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2cqw;
+  transform: translateX(-50%);
+  z-index: 3;
+  background: rgba(250, 234, 206, 0.94);
+  color: var(--ink-cocoa);
+  border: 2px solid var(--gold-antique);
+  border-radius: 999px;
+  padding: 0.42cqw 1.4cqw;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 1.08cqw;
+  white-space: nowrap;
+  box-shadow: 0 0.28cqw 0 rgba(83, 50, 33, 0.25);
+  transition: opacity 0.2s ease;
+}
+
+body.show-mode .portal-caption-pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portal-cta-bar {
+  justify-content: center;
+}
+
+/* ================= СЛАЙД 4: ВЫХОД БАБЫ ЯГИ ================= */
 .slide--yaga {
-  background: linear-gradient(175deg, var(--forest-top) 0%, var(--forest-bottom) 100%);
+  background: #0c100f;
+}
+
+.yaga-legacy-layer[hidden] {
+  display: none;
+}
+
+.yaga-scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  z-index: 1;
+  pointer-events: none;
+  transition: filter 0.8s ease;
+}
+
+.yaga-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #060808;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.15s ease;
+}
+
+.slide--yaga.is-lights-out .yaga-blackout {
+  opacity: 0.92;
+}
+
+.yaga-cta-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 2.6cqw;
+  transform: translateX(-50%);
+  z-index: 12;
 }
 
 .yaga-forest-svg {
@@ -747,14 +929,26 @@ body.show-mode .stage-cta-drawer {
 
 /* ================= СЛАЙД 3: ВЫХОД СНЕГУРОЧКИ ================= */
 .slide--snegurochka {
-  background: radial-gradient(circle at 68% 50%, var(--snow-ice) 0%, var(--sky-winter) 64%, var(--sky-frost) 100%);
+  background: #233863;
+}
+
+.sneg-forest-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .sneg-outer-frame {
   position: absolute;
-  inset: 2.5cqw;
-  border: 0.35cqw solid var(--snow-pure);
-  border-radius: 1.6cqw;
+  inset: 1.8cqw;
+  border: 0.25cqw solid rgba(255, 255, 255, 0.72);
+  border-radius: 1.4cqw;
+  box-shadow: inset 0 0 0 1px rgba(232, 239, 249, 0.35);
   pointer-events: none;
   z-index: 6;
 }
@@ -768,86 +962,12 @@ body.show-mode .stage-cta-drawer {
   pointer-events: none;
 }
 
-.sneg-corner-flake {
+.sneg-cta-bar {
   position: absolute;
-  width: 7cqw;
-  height: 7cqw;
-  z-index: 5;
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-.sneg-corner-flake--tl {
-  top: 4cqw;
-  left: 4cqw;
-}
-
-.sneg-corner-flake--br {
-  bottom: 4cqw;
-  right: 4cqw;
-}
-
-.sneg-spread {
-  position: relative;
+  left: 50%;
+  bottom: 2.8cqw;
+  transform: translateX(-50%);
   z-index: 10;
-  width: 100%;
-  height: 100%;
-  padding: 5cqw 6.5cqw;
-  display: grid;
-  grid-template-columns: 58fr 42fr;
-  align-items: center;
-  gap: 2.5cqw;
-}
-
-.sneg-left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 1.6cqw;
-}
-
-.sneg-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 7.4cqw;
-  line-height: 1.02;
-  color: var(--night-indigo);
-}
-
-.sneg-ribbon {
-  display: inline-block;
-  padding: 0.65cqw 2.4cqw;
-  background: var(--snow-pure);
-  border-radius: 999px;
-  border: 2px solid var(--sky-frost);
-  box-shadow: 0 0.45cqw 0 rgba(55, 63, 107, 0.16);
-}
-
-.sneg-subtitle {
-  font-family: var(--font-script);
-  font-weight: 700;
-  font-size: 3.4cqw;
-  line-height: 1;
-  color: var(--red-berry);
-}
-
-.sneg-right {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sneg-medallion {
-  width: 32cqw;
-  height: 32cqw;
-  filter: drop-shadow(0 0.7cqw 0 rgba(55, 63, 107, 0.16));
-}
-
-.sneg-medallion svg {
-  width: 100%;
-  height: 100%;
 }
 
 /* ================= СЛАЙД 4: ФРАНЦУЗСКАЯ ПЕСНЯ (ПИСЬМО) ================= */
@@ -879,8 +999,8 @@ body.show-mode .stage-cta-drawer {
 .letter-sheet {
   position: relative;
   z-index: 10;
-  width: 84cqw;
-  height: 48.2cqw; /* ~85% высоты кадра */
+  width: 88cqw;
+  height: 50.5cqw;
   background: var(--paper-cream);
   border-radius: 1.4cqw;
   border: 2px solid rgba(83, 50, 33, 0.24);
@@ -888,8 +1008,8 @@ body.show-mode .stage-cta-drawer {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 3.4cqw 5.4cqw 3.4cqw;
+  justify-content: flex-start;
+  padding: 2.5cqw 4.2cqw 2.4cqw;
 }
 
 .letter-airmail-bar {
@@ -955,40 +1075,72 @@ body.show-mode .stage-cta-drawer {
 
 .letter-content {
   width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .letter-title {
-  margin: 0 0 2.4cqw;
+  margin: 0 0 1.25cqw;
   padding-right: 11cqw;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 4.4cqw;
+  font-size: 3.1cqw;
   line-height: 1.05;
   color: var(--red-vintage);
 }
 
 .letter-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2cqw;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 2.8cqw;
+  align-items: start;
 }
 
-.letter-body p {
+.letter-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72cqw;
+}
+
+.letter-col--ru {
+  border-left: 2px dashed rgba(83, 50, 33, 0.22);
+  padding-left: 2.4cqw;
+}
+
+.letter-col__head {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.95cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-vintage);
+  margin-bottom: 0.1cqw;
+}
+
+.letter-stanza {
   margin: 0;
+  white-space: pre-line;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 2.4cqw;
-  line-height: 3.6cqw;
+  font-size: 1.0cqw;
+  line-height: 1.24;
   color: var(--ink-cocoa);
   text-align: left;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(3.6cqw - 2px),
-    rgba(157, 194, 231, 0.62) calc(3.6cqw - 2px),
-    rgba(157, 194, 231, 0.62) 3.6cqw
-  );
-  background-position: 0 -0.28cqw;
+}
+
+.letter-col--ru .letter-stanza {
+  font-size: 1.12cqw;
+  line-height: 1.32;
+}
+
+.french-cta-bar {
+  position: absolute;
+  bottom: 2.1cqw;
+  right: 3.6cqw;
+  z-index: 12;
 }
 
 /* ================= СЛАЙД 5: ВИКТОРИНА ================= */
@@ -1033,19 +1185,19 @@ body.show-mode .stage-cta-drawer {
 .quiz-tokens {
   display: flex;
   align-items: center;
-  gap: 1.1cqw;
+  gap: 0.72cqw;
 }
 
 .quiz-token {
   appearance: none;
-  width: 4cqw;
-  height: 4cqw;
+  width: 3.35cqw;
+  height: 3.35cqw;
   border-radius: 50%;
   border: 2.5px solid var(--paper-kraft);
   background: var(--snow-ice);
   color: var(--night-indigo);
   font-family: var(--font-display);
-  font-size: 2.05cqw;
+  font-size: 1.75cqw;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -1083,7 +1235,7 @@ body.show-mode .stage-cta-drawer {
   border: 2.5px solid var(--paper-kraft);
   box-shadow: var(--shadow-indigo);
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   cursor: pointer;
 }
 
@@ -1124,8 +1276,8 @@ body.show-mode .stage-cta-drawer {
   margin: 0;
   font-family: var(--font-body);
   font-weight: 800;
-  font-size: 3.4cqw;
-  line-height: 1.26;
+  font-size: 4.3cqw;
+  line-height: 1.24;
   color: var(--ink-cocoa);
 }
 
@@ -1288,8 +1440,8 @@ body.show-mode .stage-cta-drawer {
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2cqw;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.6cqw;
 }
 
 .guess-col {
@@ -1513,7 +1665,125 @@ body.show-mode .stage-cta-drawer {
   pointer-events: auto;
 }
 
-/* ================= СЛАЙД 7: КИТАЙСКИЙ НОВЫЙ ГОД ================= */
+/* ================= СЛАЙД 9: БАТТЛ (MACARENA / JERUSALEMA) ================= */
+.slide--battle {
+  background: #14182d;
+}
+
+.battle-stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  pointer-events: none;
+  transition: filter 0.6s ease, transform 0.8s var(--ease-craft);
+}
+
+.slide--battle.is-battle-live .battle-stage-bg {
+  filter: saturate(1.18) brightness(1.06);
+  transform: scale(1.015);
+}
+
+.battle-spot-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.35;
+  background:
+    radial-gradient(circle at 24% 48%, rgba(247, 201, 72, 0.28), transparent 48%),
+    radial-gradient(circle at 76% 48%, rgba(66, 183, 149, 0.28), transparent 48%);
+  transition: opacity 0.55s ease, background 0.55s ease;
+}
+
+.slide--battle.is-battle-live .battle-spot-overlay {
+  opacity: 0.82;
+}
+
+.slide--battle.is-battle-cool .battle-spot-overlay {
+  background:
+    radial-gradient(circle at 24% 48%, rgba(247, 201, 72, 0.12), transparent 42%),
+    radial-gradient(circle at 76% 48%, rgba(66, 183, 149, 0.45), transparent 56%);
+}
+
+.slide--battle.is-battle-warm .battle-spot-overlay {
+  background:
+    radial-gradient(circle at 24% 48%, rgba(196, 54, 72, 0.42), transparent 56%),
+    radial-gradient(circle at 76% 48%, rgba(66, 183, 149, 0.12), transparent 42%);
+}
+
+.battle-visualizer {
+  position: absolute;
+  left: 50%;
+  bottom: 3.4cqw;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.65cqw;
+  height: 7cqw;
+  padding: 0.8cqw 1.6cqw;
+  border-radius: 999px;
+  background: rgba(20, 24, 45, 0.52);
+  border: 2px solid rgba(250, 234, 206, 0.28);
+  pointer-events: none;
+}
+
+.bv-bar {
+  width: 0.9cqw;
+  height: 1.2cqw;
+  border-radius: 999px;
+  transition: height 200ms ease, transform 200ms ease;
+}
+
+.bv-warm {
+  background: linear-gradient(to top, var(--red-vintage), var(--gold-star));
+}
+
+.bv-cool {
+  background: linear-gradient(to top, var(--sky-frost), var(--spruce-mint));
+}
+
+.bv-center-orb {
+  width: 2.2cqw;
+  height: 2.2cqw;
+  border-radius: 50%;
+  margin: auto 0.5cqw;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--gold-star) 60%, var(--gold-antique) 100%);
+  box-shadow: 0 0 1.1cqw rgba(247, 201, 72, 0.65);
+}
+
+.slide--battle.is-battle-live .bv-bar {
+  animation: battleBarPulse var(--bar-dur, 0.46s) ease-in-out var(--bar-delay, 0s) infinite alternate;
+}
+
+.slide--battle.is-battle-live .bv-center-orb {
+  animation: battleOrbPulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes battleBarPulse {
+  0% { height: 1.1cqw; opacity: 0.72; }
+  100% { height: 4.8cqw; opacity: 1; }
+}
+
+@keyframes battleOrbPulse {
+  0% { transform: scale(0.92); }
+  100% { transform: scale(1.18); }
+}
+
+.battle-cta-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 11.4cqw;
+  transform: translateX(-50%);
+  z-index: 12;
+}
+
+/* ================= СЛАЙД 10: КИТАЙСКИЙ НОВЫЙ ГОД ================= */
 .slide--cny {
   background: radial-gradient(circle at 50% 50%, var(--red-vintage) 0%, var(--red-vintage) 54%, var(--cny-vignette) 100%);
   display: grid;
@@ -1865,6 +2135,46 @@ body.show-mode .stage-cta-drawer {
   color: var(--ink-cocoa);
 }
 
+.lx-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+}
+
+.lx-cue-pill {
+  padding: 0.45cqw 1.3cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(250, 234, 206, 0.4);
+  color: var(--ink-cream);
+  font-size: 1.35cqw;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.lx-cue-pill.is-break {
+  background: var(--red-berry);
+  border-color: var(--gold-star);
+  color: var(--gold-star);
+}
+
+.slide--lx-karaoke .lyric-line {
+  font-size: 3.05cqw;
+  line-height: 1.22;
+}
+
+.lyric-echo {
+  display: inline-block;
+  margin-left: 0.48em;
+  font-size: 0.58em;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--sky-frost);
+  opacity: 0.72;
+  letter-spacing: 0.01em;
+  vertical-align: baseline;
+}
+
 .karaoke-window {
   min-height: 0;
   height: 100%;
@@ -1873,9 +2183,21 @@ body.show-mode .stage-cta-drawer {
   border: 0.3cqw solid var(--gold-antique);
   outline: 2px dashed rgba(247, 201, 72, 0.5);
   outline-offset: -0.9cqw;
-  padding: 1.8cqw 4.4cqw 2.4cqw;
-  overflow: hidden;
+  padding: 2.2cqw 4.4cqw 2.4cqw;
+  overflow: clip;
   position: relative;
+}
+
+.karaoke-window::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3.2cqw;
+  background: linear-gradient(to top, rgba(39, 46, 82, 0) 0%, rgba(39, 46, 82, 0.96) 100%);
+  pointer-events: none;
+  z-index: 4;
 }
 
 .karaoke-window::after {

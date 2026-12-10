@@ -8,31 +8,74 @@
     heroRevealMs: 3500,
     heroCycleMs: 7000,
     audioFadeSeconds: 1.2,
+    guessExcerptMs: 8000,
 
     backgrounds: [],
 
     audioFiles: {
-      "holiday-bgm": "./public/audio/holiday-bgm.mp3",
-      "winter-bgm": "./public/audio/winter-bgm.mp3",
-      "beethoven-5": "./public/audio/beethoven-5.mp3",
-      "believer-scary": "./public/audio/believer-scary.mp3",
+      "deck-the-halls-cover": "./public/audio/deck-the-halls-cover.mp3",
+      "carol-of-the-bells": "./public/audio/carol-of-the-bells.mp3",
       "sam-brown-stop": "./public/audio/sam-brown-stop.mp3",
-      "guess-track-1": "./public/audio/guess-track-1.mp3",
-      "guess-track-2": "./public/audio/guess-track-2.mp3",
-      "guess-track-3": "./public/audio/guess-track-3.mp3",
-      "guess-track-4": "./public/audio/guess-track-4.mp3",
-      "we-wish-karaoke": "./public/audio/we-wish-karaoke.mp3",
-      "magic-chime": "./public/audio/magic-chime.mp3",
-      "sleigh-bells": "./public/audio/sleigh-bells.mp3",
-      "fanfare": "./public/audio/fanfare.mp3",
-      "drumroll": "./public/audio/drumroll.mp3",
-      "applause": "./public/audio/applause.mp3",
-      "woman-laugh": "./public/audio/woman-laugh.mp3",
+      "beethoven-5": "./public/audio/beethoven-5.mp3",
+      "ca-narrive-quaux-autres": "./public/audio/ca-narrive-quaux-autres.mp3",
+      "guess-track-1": "./public/audio/guess-jingle-bells.mp3",
+      "guess-track-2": "./public/audio/guess-we-wish.mp3",
+      "guess-track-3": "./public/audio/guess-elochka.mp3",
+      "last-christmas": "./public/audio/last-christmas.mp3",
+      "dance-battle": "./public/audio/dance-battle.mp3",
     },
 
-    frenchStory: [
-      "Эта мелодия переносит нас на заснеженные улицы предновогоднего Парижа, где в витринах старинных кондитерских зажигаются тёплые огни, а воздух звенит от предчувствия чуда.",
-      "Она рассказывает о зимней сказке и тихой, искренней любви, которая согревает сердца даже в самый морозный вечер — о встрече двух людей под падающим снегом, когда одно слово меняет всю зиму.",
+    lastChristmas: {
+      fadeOutStartSec: 148.2,
+      hardEndSec: 150.0,
+      lines: [
+        { tag: "Припев 1", startSec: 18, endSec: 22, text: "Last Christmas, I gave you my heart" },
+        { startSec: 22, endSec: 27, text: "But the very next day, you gave it away" },
+        { startSec: 27, endSec: 31, text: "This year, to save me from tears" },
+        { startSec: 31, endSec: 36, text: "I'll give it to someone special" },
+
+        { tag: "Припев 2", startSec: 36, endSec: 40, text: "Last Christmas, I gave you my heart" },
+        { startSec: 40, endSec: 45, text: "But the very next day, you gave it away", echo: "(you gave it away)" },
+        { startSec: 45, endSec: 49, text: "This year, to save me from tears" },
+        { startSec: 49, endSec: 54, text: "I'll give it to someone special", echo: "(special)" },
+
+        { tag: "Проигрыш 00:54–01:12 · Куплет", startSec: 72, endSec: 77, text: "Once bitten and twice shy" },
+        { startSec: 77, endSec: 81, text: "I keep my distance, but you still catch my eye" },
+        { startSec: 81, endSec: 86, text: "Tell me, baby, do you recognize me?" },
+        { startSec: 86, endSec: 90.5, text: "Well, it's been a year, it doesn't surprise me" },
+        { startSec: 90.5, endSec: 95, text: "«Merry Christmas», I wrapped it up and sent it" },
+        { startSec: 95, endSec: 99, text: "With a note saying «I love you», I meant it" },
+        { startSec: 99, endSec: 103, text: "Now I know what a fool I've been" },
+        { startSec: 103, endSec: 108, text: "But if you kissed me now, I know you'd fool me again" },
+
+        { tag: "Припев 3", startSec: 108, endSec: 112, text: "Last Christmas, I gave you my heart" },
+        { startSec: 112, endSec: 117, text: "But the very next day, you gave it away", echo: "(gave it away)" },
+        { startSec: 117, endSec: 121, text: "This year, to save me from tears" },
+        { startSec: 121, endSec: 126, text: "I'll give it to someone special", echo: "(special)" },
+
+        { tag: "Припев 4 и концовка", startSec: 126, endSec: 130, text: "Last Christmas, I gave you my heart" },
+        { startSec: 130, endSec: 135, text: "But the very next day, you gave it away" },
+        { startSec: 135, endSec: 139, text: "This year, to save me from tears" },
+        { startSec: 139, endSec: 144, text: "I'll give it to someone special", echo: "(special)" },
+        { startSec: 144, endSec: 150, text: "Oh… oh, my baby…" },
+      ],
+    },
+
+    frenchLyrics: [
+      "La petite bête\nJouait au jardin\nEt j'avais sa tête\nAu creux de ma main",
+      "Un oiseau de plus\nUn oiseau de moins\nTu sais, la différence\nC'est le chagrin",
+      "Il n'y a pas eu\nÉcole ce matin\nIl n'y aura plus\nD'enfance au jardin",
+      "Un oiseau de plus\nUn oiseau de moins\nTu sais, la différence\nC'est le chagrin",
+      "La petite bête\nJouait au jardin\nC'était une fête\nComme tous les matins",
+      "Un oiseau de toi\nUn oiseau de moi\nVenait ici manger\nD'un autre pain",
+      "Ça n'arrive qu'aux autres\nMais c'était le nôtre\nTu sais, la différence\nC'est le chagrin",
+    ],
+
+    frenchTranslation: [
+      "Зверёк маленький в саду играл,\nИ его головку я в ладони держал.\nОдной птичкой больше,\nОдной птичкой меньше —\nЗнаешь, вся разница в горе.",
+      "Сегодня утром не было школы,\nВ саду больше не будет детства.\nОдной птичкой больше,\nОдной птичкой меньше —\nЗнаешь, вся разница в горе.",
+      "Зверёк маленький в саду играл,\nЭто был праздник, как каждое утро.\nПтичка от тебя,\nПтичка от меня\nПрилетала сюда клевать наш хлеб.",
+      "Такое случается только с другими,\nНо это случилось с нами.\nЗнаешь, вся разница в горе.",
     ],
 
     chinesePoem: [
@@ -41,38 +84,21 @@
     ],
 
     quizQuestions: [
-      {
-        q: "В какой стране на Новый год принято съедать ровно 12 виноградин под бой курантов, загадывая по желанию на каждую?",
-        answer: "Испания (Las doce uvas de la suerte)",
-        hint: "Подсказка для ведущего: средиземноморская страна на западе Европы",
-      },
-      {
-        q: "Как зовут добрую зимнюю волшебницу из русских сказок, которая помогает Деду Морозу на празднике?",
-        answer: "Снегурочка",
-        hint: "Подсказка для ведущего: внучка Деда Мороза",
-      },
-      {
-        q: "Какое цветущее дерево в Китае символизирует наступление весны и Китайского Нового года?",
-        answer: "Цветущая слива (Мэйхуа) и мандариновое дерево",
-        hint: "Подсказка для ведущего: символ стойкости и процветания",
-      },
-      {
-        q: "Почему рождественские подарки в Европе традиционно прячут в носки или башмачки у камина?",
-        answer: "По легенде о Святом Николае и золотых монетах",
-        hint: "Подсказка для ведущего: золотые мешочки упали в сушившиеся чулки",
-      },
-      {
-        q: "Какой цвет считается главным цветом удачи, радости и защиты на Китайский Новый год?",
-        answer: "Красный и золотой",
-        hint: "Подсказка для ведущего: основные цвета праздничного шёлка",
-      },
+      { q: "What is Santa Claus's favourite colour?" },
+      { q: "What do people put on top of a Christmas tree?" },
+      { q: "What animals pull Santa's sleigh?" },
+      { q: "What do people hang by the fireplace?" },
+      { q: "What colour is Santa Claus's suit?" },
+      { q: "What do children leave for Santa Claus?" },
+      { q: "Where does Ded Moroz live?" },
+      { q: "What is the traditional Christmas food?" },
+      { q: "What does Santa say when he laughs?" },
     ],
 
     guessTracks: [
-      { id: "guess-track-1", num: "01", title: "Jingle Bells", artist: "Рождественская классика" },
-      { id: "guess-track-2", num: "02", title: "Last Christmas", artist: "Wham!" },
-      { id: "guess-track-3", num: "03", title: "В лесу родилась ёлочка", artist: "Новогодняя песня" },
-      { id: "guess-track-4", num: "04", title: "Happy New Year", artist: "ABBA" },
+      { id: "guess-track-1", num: "01", title: "Jingle Bells", artist: "Отрывок · 8 сек" },
+      { id: "guess-track-2", num: "02", title: "We Wish You a Merry Christmas", artist: "Отрывок · 8 сек" },
+      { id: "guess-track-3", num: "03", title: "В лесу родилась елочка", artist: "Отрывок · 8 сек" },
     ],
 
     karaoke: {
@@ -107,7 +133,11 @@
 
   const frenchBodyEl = document.getElementById("french-story-body");
   if (frenchBodyEl) {
-    frenchBodyEl.innerHTML = SHOW_CONFIG.frenchStory.map((p) => `<p>${p}</p>`).join("");
+    const frHtml = SHOW_CONFIG.frenchLyrics.map((s) => `<p class="letter-stanza">${s}</p>`).join("");
+    const ruHtml = SHOW_CONFIG.frenchTranslation.map((s) => `<p class="letter-stanza">${s}</p>`).join("");
+    frenchBodyEl.innerHTML =
+      `<div class="letter-col letter-col--fr"><div class="letter-col__head">Français · Michel Polnareff</div>${frHtml}</div>` +
+      `<div class="letter-col letter-col--ru"><div class="letter-col__head">Перевод на русский</div>${ruHtml}</div>`;
   }
 
   const poemBodyEl = document.getElementById("poem-story-body");
@@ -174,14 +204,20 @@
     typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("christmas-magic-show") : null;
 
   function getHostCue() {
-    if (currentSlide === 4) {
-      const q = SHOW_CONFIG.quizQuestions[quizIndex];
-      return q ? `Ответ: ${q.answer}` : "—";
-    }
+    if (currentSlide === 1) return "Space — смена кадра: Дом → Хогвартс → Дом";
+    if (currentSlide === 2) return "Space / 3 — Sam Brown — Stop! (Выход Снегурочки)";
+    if (currentSlide === 3) return "Space / 4 — Бетховен №5 · R — Свет гаснет";
+    if (currentSlide === 4) return "Space / 5 — Ça n'arrive qu'aux autres";
     if (currentSlide === 5) {
+      const q = SHOW_CONFIG.quizQuestions[quizIndex];
+      return q ? `Вопрос ${quizIndex + 1}/9: ${q.q}` : "Space — следующий вопрос";
+    }
+    if (currentSlide === 6) {
       return SHOW_CONFIG.guessTracks.map((t) => `${t.num}: ${t.title}`).join(" · ");
     }
-    if (currentSlide === 8) return "Space — старт / пауза караоке";
+    if (currentSlide === 7) return "Space / 6 — Старт / Пауза караоке Last Christmas";
+    if (currentSlide === 8) return "Space / 7 — Нарезка Macarena / Jerusalema · R — свет арены";
+    if (currentSlide === 11) return "Space — старт / пауза караоке";
     return "Space — главное действие слайда";
   }
 
@@ -280,6 +316,7 @@
       return;
     }
     if (index < 0 || index >= slides.length || index === currentSlide) return;
+    const prevSlide = currentSlide;
     currentSlide = index;
 
     if (isContinuous) {
@@ -294,12 +331,29 @@
       });
     }
 
+    if (!isControllerWindow && prevSlide !== currentSlide) {
+      if (currentSlide === 1) {
+        if (typeof setPortalStep === "function") setPortalStep(0);
+        if (typeof audioEngine !== "undefined") audioEngine.stopBgm(false, true);
+      } else if (currentSlide === 3) {
+        if (typeof setYagaLightsOut === "function") setYagaLightsOut(false);
+        if (typeof audioEngine !== "undefined") audioEngine.stopBgm(false, true);
+      } else if (currentSlide === 0) {
+        const revealed = Boolean(heroTitle?.classList.contains("is-revealed"));
+        if (typeof audioEngine !== "undefined") {
+          if (revealed) audioEngine.stopBgm(false, true);
+          else audioEngine.playBgm("deck-the-halls-cover");
+        }
+      } else if (typeof audioEngine !== "undefined") {
+        audioEngine.stopBgm(false, true);
+      }
+    }
+
     updateSlideIndicator();
     renderContextControls();
     notifySlideLifecycle();
 
-    if (currentSlide === 0) scheduleHeroCycle();
-    else window.clearTimeout(heroTimerId);
+    if (currentSlide !== 0) window.clearTimeout(heroTimerId);
 
     broadcastState();
   }
@@ -382,7 +436,15 @@
 
   function setHeroRevealed(revealed) {
     if (!heroTitle) return;
+    const wasRevealed = heroTitle.classList.contains("is-revealed");
     heroTitle.classList.toggle("is-revealed", revealed);
+    if (!isControllerWindow && currentSlide === 0) {
+      if (revealed && !wasRevealed) {
+        audioEngine.stopBgm(false, true);
+      } else if (!revealed && wasRevealed) {
+        audioEngine.playBgm("deck-the-halls-cover");
+      }
+    }
   }
 
   function scheduleHeroCycle() {
@@ -412,7 +474,6 @@
     heroTitle.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); toggleHeroPhrase(); }
     });
-    scheduleHeroCycle();
   }
   if (btnHeroToggle) {
     btnHeroToggle.addEventListener("click", (e) => {
@@ -420,6 +481,61 @@
       toggleHeroPhrase();
     });
   }
+
+  /* =========================================================
+     3.5 СЛАЙД 2: СЦЕНКА «ДОМ → ХОГВАРТС → ДОМ»
+     ========================================================= */
+  const PORTAL_SCENES = [
+    { num: "01.", title: "Дом", caption: "Уютный дом · Нажмите Space для переноса в Хогвартс" },
+    { num: "02.", title: "Хогвартс", caption: "Большой зал Хогвартса · Нажмите Space для возвращения домой" },
+    { num: "03.", title: "Дом", caption: "Снова дома · Нажмите → для перехода к Бабе Яге" },
+  ];
+  const portalFrame = document.getElementById("portal-frame");
+  const btnPortalNext = document.getElementById("btn-portal-next");
+  const portalStepNum = document.getElementById("portal-step-num");
+  const portalHeading = document.getElementById("portal-heading");
+  const portalCaption = document.getElementById("portal-caption");
+  const portalStepPills = Array.from(document.querySelectorAll("[data-portal-step]"));
+  const portalPhotos = Array.from(document.querySelectorAll("[data-portal-img]"));
+  let portalStep = 0;
+
+  function setPortalStep(nextStep) {
+    const totalSteps = PORTAL_SCENES.length;
+    portalStep = ((Number(nextStep) % totalSteps) + totalSteps) % totalSteps;
+    const info = PORTAL_SCENES[portalStep];
+    if (portalStepNum) portalStepNum.textContent = info.num;
+    if (portalHeading) portalHeading.textContent = info.title;
+    if (portalCaption) portalCaption.textContent = info.caption;
+    portalStepPills.forEach((btn) => {
+      btn.classList.toggle("is-active", Number(btn.dataset.portalStep) === portalStep);
+    });
+    portalPhotos.forEach((img) => {
+      img.classList.toggle("is-visible", Number(img.dataset.portalImg) === portalStep);
+    });
+    if (currentSlide === 1) {
+      renderContextControls();
+      broadcastState();
+    }
+  }
+
+  if (portalFrame) {
+    portalFrame.addEventListener("click", () => setPortalStep(portalStep + 1));
+    portalFrame.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); setPortalStep(portalStep + 1); }
+    });
+  }
+  if (btnPortalNext) {
+    btnPortalNext.addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      setPortalStep(portalStep + 1);
+    });
+  }
+  portalStepPills.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      setPortalStep(Number(btn.dataset.portalStep));
+    });
+  });
 
   /* =========================================================
      4. КАНВАСЫ АТМОСФЕРЫ (СНЕГ 2 ПЛАНА, ТУМАН/ИСКРЫ, БЛЁСТКИ)
@@ -474,7 +590,7 @@
     let lastTime = performance.now();
 
     function render(now) {
-      const hasSnowSlide = isContinuous || currentSlide === 0 || currentSlide === 2 || currentSlide === 8;
+      const hasSnowSlide = isContinuous || currentSlide === 0 || currentSlide === 2 || currentSlide === 7 || currentSlide === 11;
       if (document.hidden || !hasSnowSlide) {
         rafId = 0;
         if (!hasSnowSlide) ctx.clearRect(0, 0, width, height);
@@ -517,7 +633,7 @@
     });
 
     activeRafControllers.push(() => {
-      const hasSnowSlide = isContinuous || currentSlide === 0 || currentSlide === 2 || currentSlide === 8;
+      const hasSnowSlide = isContinuous || currentSlide === 0 || currentSlide === 2 || currentSlide === 7 || currentSlide === 11;
       if (hasSnowSlide && !document.hidden && !prefersReducedMotion && !rafId) {
         lastTime = performance.now();
         rafId = requestAnimationFrame(render);
@@ -527,7 +643,29 @@
     rafId = requestAnimationFrame(render);
   }
 
-  // Слайд 2: 2 слоя тумана + янтарно-зелёные искры
+  // Слайд 4 (Баба Яга): свет гаснет + Бетховен №5
+  const slideYagaEl = document.getElementById("slide-2");
+  const btnYagaBlackout = document.getElementById("btn-yaga-blackout");
+  let yagaLightsOut = false;
+
+  function setYagaLightsOut(forceState) {
+    yagaLightsOut = typeof forceState === "boolean" ? forceState : !yagaLightsOut;
+    if (slideYagaEl) slideYagaEl.classList.toggle("is-lights-out", yagaLightsOut);
+    if (btnYagaBlackout) btnYagaBlackout.classList.toggle("is-playing", yagaLightsOut);
+    if (currentSlide === 3) {
+      renderContextControls();
+      broadcastState();
+    }
+  }
+
+  if (btnYagaBlackout) {
+    btnYagaBlackout.addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      setYagaLightsOut();
+    });
+  }
+
+  // Слайд 3: 2 слоя тумана + янтарно-зелёные искры
   function initYagaCanvas() {
     const canvas = document.getElementById("yaga-canvas");
     if (!canvas || !stage || isControllerWindow) return;
@@ -571,7 +709,7 @@
     let lastTime = performance.now();
 
     function render(now) {
-      if (!isSlideVisible(1) || document.hidden) { rafId = 0; ctx.clearRect(0, 0, width, height); return; }
+      if (!isSlideVisible(3) || document.hidden) { rafId = 0; ctx.clearRect(0, 0, width, height); return; }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       const t = now / 1000;
@@ -623,7 +761,7 @@
     }
 
     const sync = () => {
-      if (isSlideVisible(1) && !document.hidden) {
+      if (isSlideVisible(3) && !document.hidden) {
         if (!rafId) { lastTime = performance.now(); rafId = requestAnimationFrame(render); }
       } else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; ctx.clearRect(0, 0, width, height); }
     };
@@ -712,145 +850,264 @@
   initSnowfall();
   initYagaCanvas();
   initScopedSparkles("sneg-sparkles-canvas", 2, [[255, 255, 255], [157, 194, 231]], 1);
-  initScopedSparkles("karaoke-sparkles-canvas", 8, [[247, 201, 72], [250, 234, 206]], 1);
+  initScopedSparkles("lx-sparkles-canvas", 7, [[247, 201, 72], [250, 234, 206]], 1);
+  initScopedSparkles("battle-sparkles-canvas", 8, [[247, 201, 72], [196, 54, 72], [66, 183, 149]], 1);
+  initScopedSparkles("karaoke-sparkles-canvas", 11, [[247, 201, 72], [250, 234, 206]], 1);
 
   /* =========================================================
-     5. ЗВУКОВОЙ ДВИЖОК (FADE-IN / FADE-OUT 1.2s)
+
+     5. ЗВУКОВОЙ ДВИЖОК (MP3 + FADE-IN / FADE-OUT 1.2s)
+
      ========================================================= */
+
   const soundboard = document.getElementById("soundboard");
+
   const soundboardHandle = document.getElementById("soundboard-handle");
+
   const soundboardLiveDot = document.getElementById("soundboard-live-dot");
+
   const audioSourceBadge = document.getElementById("audio-source-badge");
+
   const btnPinSoundboard = document.getElementById("btn-pin-soundboard");
+
   const btnStopBgm = document.getElementById("btn-stop-bgm");
+
   const bgmVolumeInput = document.getElementById("bgm-volume");
-  const sfxVolumeInput = document.getElementById("sfx-volume");
+
   const bgmTriggerButtons = Array.from(document.querySelectorAll("[data-bgm], [data-bgm-trigger]"));
-  const sfxButtons = Array.from(document.querySelectorAll("[data-sfx]"));
+
+
 
   class MagicSoundEngine {
+
     constructor() {
-      this.ctx = null;
-      this.bgmMasterGain = null;
-      this.sfxGain = null;
+
       this.bgmVolume = 0.55;
-      this.sfxVolume = 0.85;
+
       this.activeBgmId = null;
+
       this.activeHtmlAudio = null;
-      this.activeTrackBus = null;
-      this.synthLoopTimer = null;
-      this.noiseBuffer = null;
-      this.fileAvailability = new Map();
+
+      this.audioCache = new Map();
+      this.excerptTimer = null;
+
       this.htmlFadeRafs = new WeakMap();
+
+      this.pendingAutoplayUnlock = null;
+
+
+
+      const unlockPending = (e) => {
+
+        const pending = this.pendingAutoplayUnlock;
+
+        if (!pending) return;
+
+        if (this.activeBgmId !== pending.trackId || this.activeHtmlAudio !== pending.audio) {
+
+          this.pendingAutoplayUnlock = null;
+
+          return;
+
+        }
+
+        if (e?.code === "Space" && currentSlide === 0) return;
+
+        pending.audio.play().then(() => {
+
+          this.pendingAutoplayUnlock = null;
+
+          this.rampHtmlAudioVolume(pending.audio, pending.audio.volume, this.bgmVolume, Math.round(SHOW_CONFIG.audioFadeSeconds * 1000));
+
+          updateAudioUI(pending.trackId, `MP3: ${pending.trackId}.mp3`);
+
+          broadcastState();
+
+        }).catch(() => {});
+
+      };
+
+      document.addEventListener("pointerdown", unlockPending, { passive: true });
+
+      document.addEventListener("keydown", unlockPending, { passive: true });
+
     }
 
-    ensureContext() {
-      if (!this.ctx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        this.ctx = new AudioCtx();
-        this.bgmMasterGain = this.ctx.createGain();
-        this.bgmMasterGain.gain.value = this.bgmVolume;
-        this.bgmMasterGain.connect(this.ctx.destination);
-        this.sfxGain = this.ctx.createGain();
-        this.sfxGain.gain.value = this.sfxVolume;
-        this.sfxGain.connect(this.ctx.destination);
-        this.noiseBuffer = this.createNoiseBuffer();
-      }
-      if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
-      return this.ctx;
-    }
 
-    createNoiseBuffer() {
-      if (!this.ctx) return null;
-      const sampleRate = this.ctx.sampleRate;
-      const length = sampleRate * 2;
-      const buffer = this.ctx.createBuffer(1, length, sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
-      return buffer;
-    }
 
     setBgmVolume(val) {
+
       this.bgmVolume = Math.max(0, Math.min(1, Number(val)));
-      if (this.bgmMasterGain && this.ctx) this.bgmMasterGain.gain.setTargetAtTime(this.bgmVolume, this.ctx.currentTime, 0.04);
-      if (this.activeHtmlAudio && !this.htmlFadeRafs.has(this.activeHtmlAudio)) this.activeHtmlAudio.volume = this.bgmVolume;
-    }
 
-    setSfxVolume(val) {
-      this.sfxVolume = Math.max(0, Math.min(1, Number(val)));
-      if (this.sfxGain && this.ctx) this.sfxGain.gain.setTargetAtTime(this.sfxVolume, this.ctx.currentTime, 0.03);
-    }
+      if (this.activeHtmlAudio && !this.htmlFadeRafs.has(this.activeHtmlAudio)) {
 
-    rampHtmlAudioVolume(audioEl, fromVol, toVol, durationMs, onDone) {
-      if (!audioEl) return;
-      const prevRaf = this.htmlFadeRafs.get(audioEl);
-      if (prevRaf) cancelAnimationFrame(prevRaf);
-      const start = performance.now();
-      const step = (now) => {
-        const p = Math.min(1, (now - start) / Math.max(1, durationMs));
-        audioEl.volume = Math.max(0, Math.min(1, fromVol + (toVol - fromVol) * p));
-        if (p < 1) this.htmlFadeRafs.set(audioEl, requestAnimationFrame(step));
-        else { this.htmlFadeRafs.delete(audioEl); if (onDone) onDone(); }
-      };
-      this.htmlFadeRafs.set(audioEl, requestAnimationFrame(step));
-    }
+        this.activeHtmlAudio.volume = this.bgmVolume;
 
-    probeAudioElement(src, loop = false) {
-      return new Promise((resolve) => {
-        const audio = new Audio();
-        audio.preload = "auto";
-        audio.loop = loop;
-        let settled = false;
-        const finish = (ok) => {
-          if (settled) return;
-          settled = true;
-          audio.oncanplaythrough = null;
-          audio.onerror = null;
-          resolve(ok ? audio : null);
-        };
-        audio.oncanplaythrough = () => finish(true);
-        audio.onerror = () => finish(false);
-        audio.src = src;
-        window.setTimeout(() => finish(false), 320);
-      });
-    }
-
-    async toggleBgm(trackId) {
-      if (isControllerWindow) { sendCommandToProjector({ action: "toggle-bgm", trackId }); return; }
-      if (this.activeBgmId === trackId) { this.stopBgm(false, true); return; }
-      this.stopBgm(false, true);
-      this.activeBgmId = trackId;
-      updateAudioUI(trackId, "Загрузка...");
-
-      const src = SHOW_CONFIG.audioFiles[trackId];
-      let htmlAudio = null;
-      const shouldLoop = trackId !== "we-wish-karaoke";
-      if (src && this.fileAvailability.get(trackId) !== false) {
-        htmlAudio = await this.probeAudioElement(src, shouldLoop);
-        this.fileAvailability.set(trackId, Boolean(htmlAudio));
       }
 
-      if (this.activeBgmId !== trackId) return;
+    }
 
-      const fadeMs = Math.round(SHOW_CONFIG.audioFadeSeconds * 1000);
-      if (htmlAudio) {
-        this.activeHtmlAudio = htmlAudio;
-        htmlAudio.volume = 0;
-        if (!shouldLoop) htmlAudio.onended = () => { if (this.activeBgmId === trackId) this.stopBgm(true, false); };
-        htmlAudio.play().catch(() => {});
-        this.rampHtmlAudioVolume(htmlAudio, 0, this.bgmVolume, fadeMs);
-        updateAudioUI(trackId, `MP3: ${trackId}.mp3`);
+
+
+    rampHtmlAudioVolume(audioEl, fromVol, toVol, durationMs, onDone) {
+
+      if (!audioEl) return;
+
+      const prevRaf = this.htmlFadeRafs.get(audioEl);
+
+      if (prevRaf) cancelAnimationFrame(prevRaf);
+
+      const start = performance.now();
+
+      const step = (now) => {
+
+        const p = Math.min(1, (now - start) / Math.max(1, durationMs));
+
+        audioEl.volume = Math.max(0, Math.min(1, fromVol + (toVol - fromVol) * p));
+
+        if (p < 1) this.htmlFadeRafs.set(audioEl, requestAnimationFrame(step));
+
+        else { this.htmlFadeRafs.delete(audioEl); if (onDone) onDone(); }
+
+      };
+
+      this.htmlFadeRafs.set(audioEl, requestAnimationFrame(step));
+
+    }
+
+
+
+    toggleBgm(trackId) {
+
+      if (isControllerWindow) { sendCommandToProjector({ action: "toggle-bgm", trackId }); return; }
+
+      if (this.activeBgmId === trackId) { this.stopBgm(false, true); return; }
+
+      return this.playBgm(trackId);
+
+    }
+
+
+
+    playBgm(trackId) {
+      if (isControllerWindow) { sendCommandToProjector({ action: "play-bgm", trackId }); return; }
+      const src = SHOW_CONFIG.audioFiles[trackId];
+      if (!src) {
+        this.stopBgm(false, true);
+        return;
+      }
+      if (this.activeBgmId === trackId) return;
+
+      let htmlAudio = this.audioCache.get(trackId);
+      const isExcerpt = trackId.startsWith("guess-track-");
+      const isOneShot = isExcerpt || trackId === "last-christmas" || trackId === "dance-battle";
+      if (!htmlAudio) {
+        htmlAudio = new Audio();
+        htmlAudio.preload = "auto";
+        htmlAudio.loop = !isOneShot;
+        htmlAudio.src = src;
+        if (trackId === "dance-battle") {
+          htmlAudio.onended = () => {
+            if (this.activeBgmId === "dance-battle") this.stopBgm(false, false);
+          };
+        }
+        this.audioCache.set(trackId, htmlAudio);
+      }
+
+      if (this.activeHtmlAudio && this.activeHtmlAudio !== htmlAudio) {
+        this.stopBgm(false, true);
       } else {
-        this.startSynthBgm(trackId);
-        updateAudioUI(trackId, "Web Audio API");
+        if (this.excerptTimer) { window.clearTimeout(this.excerptTimer); this.excerptTimer = null; }
+        const dyingRaf = this.htmlFadeRafs.get(htmlAudio);
+        if (dyingRaf) {
+          cancelAnimationFrame(dyingRaf);
+          this.htmlFadeRafs.delete(htmlAudio);
+        }
+      }
+
+      this.activeBgmId = trackId;
+      this.activeHtmlAudio = htmlAudio;
+      const fadeMs = trackId === "last-christmas" ? 350 : Math.round(SHOW_CONFIG.audioFadeSeconds * 1000);
+      if (isExcerpt || (htmlAudio.paused && trackId !== "last-christmas") || htmlAudio.currentTime >= (SHOW_CONFIG.lastChristmas?.hardEndSec || 150) - 0.5) {
+        htmlAudio.currentTime = 0;
+      }
+      if (htmlAudio.paused) htmlAudio.volume = 0;
+      updateAudioUI(trackId, "Загрузка MP3...");
+
+      const scheduleExcerptStop = () => {
+        if (this.excerptTimer) { window.clearTimeout(this.excerptTimer); this.excerptTimer = null; }
+        if (isExcerpt) {
+          this.excerptTimer = window.setTimeout(() => {
+            if (this.activeBgmId === trackId) this.stopBgm(false, true);
+          }, SHOW_CONFIG.guessExcerptMs);
+        }
+      };
+
+      htmlAudio.onerror = () => {
+        if (this.activeHtmlAudio === htmlAudio) this.activeHtmlAudio = null;
+        if (this.activeBgmId === trackId) {
+          this.activeBgmId = null;
+          updateAudioUI(null, "Файл не найден");
+          broadcastState();
+        }
+      };
+
+      const playPromise = htmlAudio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          if (this.activeBgmId !== trackId || this.activeHtmlAudio !== htmlAudio) return;
+          this.pendingAutoplayUnlock = null;
+          this.rampHtmlAudioVolume(htmlAudio, htmlAudio.volume, this.bgmVolume, fadeMs);
+          scheduleExcerptStop();
+          updateAudioUI(trackId, isExcerpt ? `Отрывок (8с): ${trackId}.mp3` : `MP3: ${trackId}.mp3`);
+          if (trackId === "last-christmas" && typeof syncLastChristmasLoop === "function") syncLastChristmasLoop(true);
+          broadcastState();
+        }).catch((err) => {
+          if (err && err.name === "NotAllowedError") {
+            this.pendingAutoplayUnlock = { trackId, audio: htmlAudio };
+            updateAudioUI(trackId, "Кликните для звука");
+            broadcastState();
+          } else {
+            htmlAudio.onerror?.();
+          }
+        });
+      } else {
+        this.rampHtmlAudioVolume(htmlAudio, htmlAudio.volume, this.bgmVolume, fadeMs);
+        scheduleExcerptStop();
+        updateAudioUI(trackId, isExcerpt ? `Отрывок (8с): ${trackId}.mp3` : `MP3: ${trackId}.mp3`);
+        if (trackId === "last-christmas" && typeof syncLastChristmasLoop === "function") syncLastChristmasLoop(true);
       }
       broadcastState();
     }
 
-    stopBgm(keepKaraokeFinished = false, smoothFade = true) {
+    pauseBgm(trackId) {
+      if (isControllerWindow) { sendCommandToProjector({ action: "pause-bgm", trackId }); return; }
+      if (this.activeBgmId !== trackId || !this.activeHtmlAudio) return;
+      const htmlAudio = this.activeHtmlAudio;
+      this.activeBgmId = null;
+      const dyingRaf = this.htmlFadeRafs.get(htmlAudio);
+      if (dyingRaf) { cancelAnimationFrame(dyingRaf); this.htmlFadeRafs.delete(htmlAudio); }
+      htmlAudio.pause();
+      if (trackId === "last-christmas" && typeof syncLastChristmasLoop === "function") syncLastChristmasLoop(false);
+      updateAudioUI(null, "MP3: Пауза");
+      broadcastState();
+    }
+
+    toggleBgm(trackId) {
+      if (isControllerWindow) { sendCommandToProjector({ action: "toggle-bgm", trackId }); return; }
+      if (this.activeBgmId === trackId) {
+        if (trackId === "last-christmas") { this.pauseBgm(trackId); return; }
+        this.stopBgm(false, true);
+        return;
+      }
+      return this.playBgm(trackId);
+    }
+
+    stopBgm(_unused = false, smoothFade = true) {
       if (isControllerWindow) { sendCommandToProjector({ action: "stop-bgm" }); return; }
-      const wasKaraoke = this.activeBgmId === "we-wish-karaoke";
+      if (this.excerptTimer) { window.clearTimeout(this.excerptTimer); this.excerptTimer = null; }
+      this.pendingAutoplayUnlock = null;
+      const wasLx = this.activeBgmId === "last-christmas";
       this.activeBgmId = null;
       const fadeSec = smoothFade ? SHOW_CONFIG.audioFadeSeconds : 0.08;
       const fadeMs = Math.round(fadeSec * 1000);
@@ -858,385 +1115,105 @@
       if (this.activeHtmlAudio) {
         const dyingAudio = this.activeHtmlAudio;
         this.activeHtmlAudio = null;
-        dyingAudio.onended = null;
         this.rampHtmlAudioVolume(dyingAudio, dyingAudio.volume, 0, fadeMs, () => {
           dyingAudio.pause();
           dyingAudio.currentTime = 0;
         });
       }
-      if (this.synthLoopTimer) { window.clearInterval(this.synthLoopTimer); this.synthLoopTimer = null; }
-      if (this.activeTrackBus && this.ctx) {
-        const dyingBus = this.activeTrackBus;
-        this.activeTrackBus = null;
-        const now = this.ctx.currentTime;
-        try {
-          dyingBus.gain.cancelScheduledValues(now);
-          dyingBus.gain.setValueAtTime(Math.max(0.0001, dyingBus.gain.value), now);
-          dyingBus.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
-        } catch { /* noop */ }
-        window.setTimeout(() => { try { dyingBus.disconnect(); } catch { /* noop */ } }, fadeMs + 80);
-      }
 
-      updateAudioUI(null, "Web Audio API", wasKaraoke && keepKaraokeFinished);
+      if (wasLx && typeof resetLastChristmasUi === "function") resetLastChristmasUi();
+      updateAudioUI(null, "MP3: Стоп");
       broadcastState();
-    }
-
-    async playSfx(sfxId) {
-      if (isControllerWindow) { sendCommandToProjector({ action: "play-sfx", sfxId }); return; }
-      if (sfxId === "woman-laugh") triggerSfxFlash("laugh");
-      else if (sfxId === "magic-chime" || sfxId === "sleigh-bells" || sfxId === "fanfare") triggerSfxFlash("gold");
-
-      const src = SHOW_CONFIG.audioFiles[sfxId];
-      let htmlAudio = null;
-      if (src && this.fileAvailability.get(sfxId) !== false) {
-        htmlAudio = await this.probeAudioElement(src, false);
-        this.fileAvailability.set(sfxId, Boolean(htmlAudio));
-      }
-      if (htmlAudio) {
-        htmlAudio.volume = this.sfxVolume;
-        htmlAudio.play().catch(() => {});
-        setBadgeText(`MP3 SFX: ${sfxId}.mp3`);
-        return;
-      }
-      this.playSynthSfx(sfxId);
-      setBadgeText("Web Audio SFX");
-    }
-
-    playBellNote(freq, time, duration, volume = 0.22, targetGain = this.bgmMasterGain) {
-      if (!this.ctx || !targetGain) return;
-      const osc = this.ctx.createOscillator();
-      const overtone = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, time);
-      overtone.type = "triangle";
-      overtone.frequency.setValueAtTime(freq * 2, time);
-      const overtoneGain = this.ctx.createGain();
-      overtoneGain.gain.setValueAtTime(0.18, time);
-      gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.linearRampToValueAtTime(volume, time + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-      osc.connect(gain);
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(gain);
-      gain.connect(targetGain);
-      osc.start(time);
-      overtone.start(time);
-      osc.stop(time + duration + 0.02);
-      overtone.stop(time + duration + 0.02);
-    }
-
-    playPadChord(freqs, time, duration, volume = 0.06, targetGain = this.bgmMasterGain) {
-      if (!this.ctx || !targetGain) return;
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(900, time);
-      filter.connect(targetGain);
-      freqs.forEach((freq) => {
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, time);
-        gain.gain.setValueAtTime(0.0001, time);
-        gain.gain.linearRampToValueAtTime(volume, time + 0.45);
-        gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-        osc.connect(gain);
-        gain.connect(filter);
-        osc.start(time);
-        osc.stop(time + duration + 0.05);
-      });
-    }
-
-    startSynthBgm(trackId) {
-      const ctx = this.ensureContext();
-      if (!ctx || !this.bgmMasterGain) return;
-
-      const trackBus = ctx.createGain();
-      const nowInit = ctx.currentTime;
-      trackBus.gain.setValueAtTime(0.0001, nowInit);
-      trackBus.gain.linearRampToValueAtTime(1.0, nowInit + SHOW_CONFIG.audioFadeSeconds);
-      trackBus.connect(this.bgmMasterGain);
-      this.activeTrackBus = trackBus;
-
-      if (trackId === "holiday-bgm") {
-        const melody = [
-          [392.0, 0.4], [523.25, 0.4], [523.25, 0.2], [587.33, 0.2], [523.25, 0.2], [493.88, 0.2],
-          [440.0, 0.4], [440.0, 0.4], [440.0, 0.4],
-          [587.33, 0.4], [587.33, 0.2], [659.25, 0.2], [587.33, 0.2], [523.25, 0.2],
-          [493.88, 0.4], [392.0, 0.4], [392.0, 0.4],
-          [659.25, 0.4], [659.25, 0.2], [698.46, 0.2], [659.25, 0.2], [587.33, 0.2],
-          [523.25, 0.4], [440.0, 0.4], [392.0, 0.2], [392.0, 0.2],
-          [440.0, 0.4], [587.33, 0.4], [493.88, 0.4], [523.25, 0.8],
-        ];
-        const chords = [[261.63, 329.63, 392.0], [220.0, 261.63, 329.63], [293.66, 349.23, 440.0], [246.94, 293.66, 392.0], [261.63, 329.63, 392.0], [174.61, 261.63, 349.23], [196.0, 293.66, 392.0], [261.63, 329.63, 392.0]];
-        const playPhrase = () => {
-          if (this.activeBgmId !== "holiday-bgm") return;
-          let offset = 0.08;
-          const now = ctx.currentTime;
-          melody.forEach(([freq, dur]) => { this.playBellNote(freq, now + offset, dur * 1.45, 0.2, trackBus); offset += dur; });
-          chords.forEach((chord, idx) => this.playPadChord(chord, now + idx * 1.25, 1.35, 0.055, trackBus));
-        };
-        playPhrase();
-        this.synthLoopTimer = window.setInterval(playPhrase, 10200);
-      } else if (trackId === "beethoven-5") {
-        const playOrchestraNote = (freq, time, dur, vol = 0.16) => {
-          const filter = ctx.createBiquadFilter();
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(1600, time);
-          filter.frequency.exponentialRampToValueAtTime(650, time + dur);
-          filter.connect(trackBus);
-          [freq, freq * 0.5].forEach((f, idx) => {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = idx === 0 ? "sawtooth" : "triangle";
-            osc.frequency.setValueAtTime(f, time);
-            g.gain.setValueAtTime(0.0001, time);
-            g.gain.linearRampToValueAtTime(idx === 0 ? vol : vol * 0.9, time + 0.025);
-            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-            osc.connect(g);
-            g.connect(filter);
-            osc.start(time);
-            osc.stop(time + dur + 0.04);
-          });
-        };
-        const playFifth = () => {
-          if (this.activeBgmId !== "beethoven-5") return;
-          const now = ctx.currentTime;
-          [
-            [392.0, 0.08, 0.17, 0.17], [392.0, 0.28, 0.17, 0.17], [392.0, 0.48, 0.17, 0.17], [311.13, 0.68, 1.15, 0.22],
-            [349.23, 2.05, 0.17, 0.17], [349.23, 2.25, 0.17, 0.17], [349.23, 2.45, 0.17, 0.17], [293.66, 2.65, 1.25, 0.22],
-            [392.0, 4.15, 0.17, 0.16], [392.0, 4.35, 0.17, 0.16], [392.0, 4.55, 0.17, 0.16], [311.13, 4.75, 0.45, 0.18],
-            [415.3, 5.25, 0.17, 0.18], [415.3, 5.45, 0.17, 0.18], [415.3, 5.65, 0.17, 0.18], [392.0, 5.85, 0.95, 0.22],
-          ].forEach(([f, off, dur, vol]) => playOrchestraNote(f, now + off, dur, vol));
-        };
-        playFifth();
-        this.synthLoopTimer = window.setInterval(playFifth, 7200);
-      } else if (trackId === "believer-scary") {
-        const playScaryBeat = () => {
-          if (this.activeBgmId !== "believer-scary") return;
-          const now = ctx.currentTime;
-          const step = 0.48;
-          [[116.54, 0], [116.54, 1], [116.54, 2], [92.5, 3], [103.83, 4], [103.83, 5], [87.31, 6], [87.31, 7]].forEach(([freq, beat]) => {
-            const t = now + beat * step;
-            const osc = ctx.createOscillator();
-            const sub = ctx.createOscillator();
-            const filter = ctx.createBiquadFilter();
-            const gain = ctx.createGain();
-            osc.type = "sawtooth"; osc.frequency.setValueAtTime(freq, t);
-            sub.type = "sine"; sub.frequency.setValueAtTime(freq * 0.5, t);
-            filter.type = "lowpass"; filter.frequency.setValueAtTime(520, t); filter.frequency.exponentialRampToValueAtTime(140, t + step * 0.85);
-            gain.gain.setValueAtTime(0.001, t); gain.gain.linearRampToValueAtTime(0.24, t + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, t + step * 0.85);
-            osc.connect(filter); sub.connect(filter); filter.connect(gain); gain.connect(trackBus);
-            osc.start(t); sub.start(t); osc.stop(t + step); sub.stop(t + step);
-          });
-          [[466.16, 0.0], [554.37, 0.96], [440.0, 1.92], [349.23, 2.88]].forEach(([f, off]) => this.playBellNote(f, now + off, 0.85, 0.11, trackBus));
-        };
-        playScaryBeat();
-        this.synthLoopTimer = window.setInterval(playScaryBeat, 3840);
-      } else if (trackId === "sam-brown-stop") {
-        const chords = [[164.81, 246.94, 329.63, 392.0], [123.47, 185.0, 246.94, 293.66], [130.81, 196.0, 246.94, 329.63], [123.47, 185.0, 246.94, 311.13]];
-        const lead = [[659.25, 0.25, 0.7], [587.33, 1.05, 0.4], [493.88, 1.5, 0.9], [587.33, 2.6, 0.6], [523.25, 3.25, 0.45], [493.88, 3.8, 1.0], [440.0, 5.1, 0.5], [493.88, 5.65, 0.45], [466.16, 6.2, 1.2]];
-        const playSoul = () => {
-          if (this.activeBgmId !== "sam-brown-stop") return;
-          const now = ctx.currentTime;
-          chords.forEach((chord, idx) => this.playPadChord(chord, now + idx * 1.9, 2.0, 0.075, trackBus));
-          lead.forEach(([f, off, dur]) => this.playBellNote(f, now + off, dur * 1.4, 0.14, trackBus));
-        };
-        playSoul();
-        this.synthLoopTimer = window.setInterval(playSoul, 7600);
-      } else if (trackId.startsWith("guess-track-")) {
-        const motifs = {
-          "guess-track-1": { notes: [[659.25, 0.26], [659.25, 0.26], [659.25, 0.52], [659.25, 0.26], [659.25, 0.26], [659.25, 0.52], [659.25, 0.26], [783.99, 0.26], [523.25, 0.38], [587.33, 0.16], [659.25, 0.85]], loopMs: 4400 },
-          "guess-track-2": { notes: [[659.25, 0.42], [659.25, 0.28], [587.33, 0.45], [440.0, 0.28], [659.25, 0.28], [659.25, 0.28], [698.46, 0.28], [587.33, 0.72], [587.33, 0.28], [587.33, 0.28], [659.25, 0.28], [523.25, 0.85]], loopMs: 4800 },
-          "guess-track-3": { notes: [[392.0, 0.35], [659.25, 0.35], [659.25, 0.35], [587.33, 0.35], [659.25, 0.35], [523.25, 0.35], [392.0, 0.35], [392.0, 0.35], [392.0, 0.35], [659.25, 0.35], [659.25, 0.35], [698.46, 0.35], [783.99, 0.75]], loopMs: 5200 },
-          "guess-track-4": { notes: [[523.25, 0.35], [659.25, 0.35], [783.99, 0.35], [659.25, 0.35], [587.33, 0.35], [698.46, 0.35], [880.0, 0.35], [698.46, 0.35], [523.25, 0.45], [587.33, 0.45], [659.25, 0.9]], loopMs: 4800 },
-        };
-        const cfg = motifs[trackId] || motifs["guess-track-1"];
-        const playMotif = () => {
-          if (this.activeBgmId !== trackId) return;
-          const now = ctx.currentTime;
-          let off = 0.08;
-          cfg.notes.forEach(([f, d]) => { this.playBellNote(f, now + off, d * 1.4, 0.2, trackBus); off += d; });
-        };
-        playMotif();
-        this.synthLoopTimer = window.setInterval(playMotif, cfg.loopMs);
-      } else if (trackId === "we-wish-karaoke") {
-        const melody = [
-          [392.0, 0.52], [523.25, 0.52], [523.25, 0.26], [587.33, 0.26], [523.25, 0.26], [493.88, 0.26],
-          [440.0, 0.52], [440.0, 0.52], [440.0, 0.52],
-          [587.33, 0.52], [587.33, 0.26], [659.25, 0.26], [587.33, 0.26], [523.25, 0.26],
-          [493.88, 0.52], [392.0, 0.52], [392.0, 0.52],
-          [659.25, 0.52], [659.25, 0.26], [698.46, 0.26], [659.25, 0.26], [587.33, 0.26],
-          [523.25, 0.52], [440.0, 0.52], [392.0, 0.26], [392.0, 0.26],
-          [440.0, 0.52], [587.33, 0.52], [493.88, 0.52], [523.25, 1.15],
-        ];
-        const chords = [[261.63, 329.63, 392.0], [220.0, 261.63, 329.63], [293.66, 349.23, 440.0], [246.94, 293.66, 392.0], [261.63, 329.63, 392.0], [174.61, 261.63, 349.23], [196.0, 293.66, 392.0], [261.63, 329.63, 392.0]];
-        let playsCount = 0;
-        const playKaraoke = () => {
-          if (this.activeBgmId !== "we-wish-karaoke" || playsCount >= 2) {
-            if (this.synthLoopTimer) { window.clearInterval(this.synthLoopTimer); this.synthLoopTimer = null; }
-            return;
-          }
-          playsCount += 1;
-          const now = ctx.currentTime;
-          let offset = 0.2;
-          melody.forEach(([f, d]) => { this.playBellNote(f, now + offset, d * 1.45, 0.22, trackBus); offset += d; });
-          chords.forEach((chord, idx) => this.playPadChord(chord, now + 0.15 + idx * 1.65, 1.8, 0.07, trackBus));
-        };
-        playKaraoke();
-        this.synthLoopTimer = window.setInterval(playKaraoke, 13400);
-      } else {
-        const chords = [[220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0], [261.63, 329.63, 392.0, 493.88]];
-        const arp = [659.25, 783.99, 987.77, 1046.5, 880.0, 783.99];
-        const playAmbient = () => {
-          if (this.activeBgmId !== "winter-bgm") return;
-          const now = ctx.currentTime;
-          chords.forEach((chord, idx) => this.playPadChord(chord, now + idx * 2.2, 2.5, 0.065, trackBus));
-          arp.forEach((freq, idx) => this.playBellNote(freq, now + 0.4 + idx * 1.35, 1.5, 0.11, trackBus));
-        };
-        playAmbient();
-        this.synthLoopTimer = window.setInterval(playAmbient, 8800);
-      }
-    }
-
-    playSynthSfx(sfxId) {
-      const ctx = this.ensureContext();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-
-      if (sfxId === "magic-chime") {
-        [783.99, 987.77, 1174.66, 1318.51, 1567.98, 1975.53, 2349.32].forEach((freq, i) => {
-          this.playBellNote(freq, now + i * 0.065, 1.1, 0.22, this.sfxGain);
-        });
-      } else if (sfxId === "sleigh-bells") {
-        for (let hit = 0; hit < 4; hit++) {
-          const t = now + hit * 0.17;
-          const src = ctx.createBufferSource();
-          src.buffer = this.noiseBuffer;
-          const bandpass = ctx.createBiquadFilter();
-          bandpass.type = "bandpass"; bandpass.frequency.setValueAtTime(6800, t); bandpass.Q.setValueAtTime(3.2, t);
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(0.001, t); gain.gain.linearRampToValueAtTime(0.45, t + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
-          src.connect(bandpass); bandpass.connect(gain); gain.connect(this.sfxGain);
-          src.start(t); src.stop(t + 0.16);
-          this.playBellNote(2637 + hit * 90, t, 0.18, 0.12, this.sfxGain);
-        }
-      } else if (sfxId === "fanfare") {
-        [
-          { freqs: [261.63, 329.63, 392.0], time: 0.0, dur: 0.2 },
-          { freqs: [261.63, 329.63, 392.0], time: 0.22, dur: 0.2 },
-          { freqs: [293.66, 392.0, 493.88], time: 0.44, dur: 0.22 },
-          { freqs: [261.63, 392.0, 523.25, 659.25], time: 0.7, dur: 1.05 },
-        ].forEach((step) => {
-          const t = now + step.time;
-          const filter = ctx.createBiquadFilter();
-          filter.type = "lowpass"; filter.frequency.setValueAtTime(2200, t); filter.connect(this.sfxGain);
-          step.freqs.forEach((f) => {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = "sawtooth"; osc.frequency.setValueAtTime(f, t);
-            g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.11, t + 0.03); g.gain.exponentialRampToValueAtTime(0.001, t + step.dur);
-            osc.connect(g); g.connect(filter); osc.start(t); osc.stop(t + step.dur + 0.04);
-          });
-        });
-      } else if (sfxId === "drumroll") {
-        let t = now;
-        for (let i = 0; i < 20; i++) {
-          const gap = 0.095 - i * 0.0028;
-          const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer;
-          const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.setValueAtTime(1400 + i * 40, t); filter.Q.setValueAtTime(1.6, t);
-          const gain = ctx.createGain(); gain.gain.setValueAtTime(0.14 + (i / 20) * 0.35, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
-          src.connect(filter); filter.connect(gain); gain.connect(this.sfxGain); src.start(t); src.stop(t + 0.07);
-          t += Math.max(0.035, gap);
-        }
-        const crash = ctx.createBufferSource(); crash.buffer = this.noiseBuffer;
-        const hi = ctx.createBiquadFilter(); hi.type = "highpass"; hi.frequency.setValueAtTime(3200, t);
-        const cg = ctx.createGain(); cg.gain.setValueAtTime(0.55, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
-        crash.connect(hi); hi.connect(cg); cg.connect(this.sfxGain); crash.start(t); crash.stop(t + 1.15);
-      } else if (sfxId === "applause") {
-        for (let i = 0; i < 28; i++) {
-          const offset = Math.random() * 1.65;
-          const t = now + offset;
-          const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer;
-          const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.setValueAtTime(950 + Math.random() * 1600, t); filter.Q.setValueAtTime(1.2, t);
-          const g = ctx.createGain(); const swell = offset < 0.7 ? offset / 0.7 : 1 - (offset - 0.7) / 1.4;
-          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(Math.max(0.06, swell * 0.22), t + 0.012); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12 + Math.random() * 0.08);
-          src.connect(filter); filter.connect(g); g.connect(this.sfxGain); src.start(t); src.stop(t + 0.25);
-        }
-      } else if (sfxId === "woman-laugh") {
-        [580, 540, 500, 455, 420, 385].forEach((pitch, idx) => {
-          const t = now + idx * 0.145;
-          const osc = ctx.createOscillator();
-          const f1 = ctx.createBiquadFilter(); const f2 = ctx.createBiquadFilter(); const gain = ctx.createGain();
-          osc.type = "sawtooth"; osc.frequency.setValueAtTime(pitch, t); osc.frequency.exponentialRampToValueAtTime(pitch * 0.84, t + 0.11);
-          f1.type = "bandpass"; f1.frequency.setValueAtTime(920, t); f1.Q.setValueAtTime(4.2, t);
-          f2.type = "bandpass"; f2.frequency.setValueAtTime(1650, t); f2.Q.setValueAtTime(4.5, t);
-          gain.gain.setValueAtTime(0.001, t); gain.gain.linearRampToValueAtTime(0.45 - idx * 0.04, t + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-          osc.connect(f1); osc.connect(f2); f1.connect(gain); f2.connect(gain); gain.connect(this.sfxGain);
-          osc.start(t); osc.stop(t + 0.13);
-        });
-      }
     }
   }
 
   const audioEngine = new MagicSoundEngine();
 
+
+
   function setBadgeText(text) {
+
     if (audioSourceBadge) audioSourceBadge.textContent = text;
+
   }
 
-  function updateAudioUI(activeTrackId, badgeText, keepKaraokeFinished = false) {
+
+
+  function updateAudioUI(activeTrackId, badgeText) {
+
     bgmTriggerButtons.forEach((btn) => {
+
       const targetId = btn.dataset.bgm || btn.dataset.bgmTrigger;
+
       const isPlaying = targetId === activeTrackId;
+
       btn.classList.toggle("is-playing", isPlaying);
+
       btn.setAttribute("aria-pressed", String(isPlaying));
+
     });
 
-    const guessGridEl = document.getElementById("guess-grid");
-    if (guessGridEl) {
-      guessGridEl.classList.toggle("has-playing", Boolean(activeTrackId && activeTrackId.startsWith("guess-track-")));
-    }
 
-    const slideYaga = document.getElementById("slide-2");
-    if (slideYaga) {
-      slideYaga.classList.toggle("is-audio-active", activeTrackId === "beethoven-5" || activeTrackId === "believer-scary");
-    }
 
     if (soundboardLiveDot) soundboardLiveDot.classList.toggle("is-active", Boolean(activeTrackId));
 
+
+
     const eq = document.getElementById("guess-equalizer");
+
     if (eq) eq.classList.toggle("is-live", Boolean(activeTrackId));
 
-    if (typeof syncKaraokePlayback === "function") {
-      syncKaraokePlayback(activeTrackId === "we-wish-karaoke", keepKaraokeFinished);
-    }
+    const slideBattleEl = document.getElementById("slide-dance-battle");
+    if (slideBattleEl) slideBattleEl.classList.toggle("is-battle-live", activeTrackId === "dance-battle");
 
     if (badgeText) setBadgeText(badgeText);
+
   }
 
+
+
   bgmTriggerButtons.forEach((btn) => {
+
     btn.addEventListener("click", (e) => {
+
       if (e.target && e.target.closest("[data-reveal-track]")) return;
+
       e.currentTarget.blur();
+
       const trackId = btn.dataset.bgm || btn.dataset.bgmTrigger;
+
       if (btn.dataset.trackIdx !== undefined) lastGuessTrackIndex = Number(btn.dataset.trackIdx);
-      if (trackId) audioEngine.toggleBgm(trackId);
+
+      if (trackId && SHOW_CONFIG.audioFiles[trackId]) audioEngine.toggleBgm(trackId);
+
     });
+
   });
+
+
 
   if (btnStopBgm) btnStopBgm.addEventListener("click", (e) => { e.currentTarget.blur(); audioEngine.stopBgm(false, true); });
 
-  sfxButtons.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
+
+
+  const btnKaraokeToggle = document.getElementById("btn-karaoke-toggle");
+
+  if (btnKaraokeToggle) {
+
+    btnKaraokeToggle.addEventListener("click", (e) => {
+
       e.currentTarget.blur();
-      const sfxId = btn.dataset.sfx;
-      if (sfxId) audioEngine.playSfx(sfxId);
+
+      if (typeof syncKaraokePlayback === "function") syncKaraokePlayback(!karaokePlaying);
+
     });
-  });
+
+  }
+
+
 
   if (bgmVolumeInput) bgmVolumeInput.addEventListener("input", (e) => audioEngine.setBgmVolume(e.target.value));
-  if (sfxVolumeInput) sfxVolumeInput.addEventListener("input", (e) => audioEngine.setSfxVolume(e.target.value));
+
 
   /* =========================================================
      6. ВЫЕЗЖАЮЩИЙ ПУЛЬТ И КОНТЕКСТНЫЕ КНОПКИ
@@ -1284,10 +1261,7 @@
       seg.classList.toggle("is-filled", i < quizIndex);
     });
     quizQuestionEl.textContent = item.q;
-    if (quizAnswerEl) quizAnswerEl.textContent = `ОТВЕТ: ${item.answer}`;
-    if (quizHintEl) quizHintEl.textContent = item.hint;
-    if (quizAnswerBar) quizAnswerBar.classList.toggle("is-revealed", quizAnswerRevealed);
-    if (ctrlHostCue && currentSlide === 4) ctrlHostCue.textContent = getHostCue();
+    if (ctrlHostCue && currentSlide === 5) ctrlHostCue.textContent = getHostCue();
   }
 
   quizSegments.forEach((seg) => {
@@ -1320,8 +1294,7 @@
   }
 
   function handleQuizAdvance() {
-    if (!quizAnswerRevealed) revealQuizAnswer();
-    else stepQuiz(1);
+    stepQuiz(1);
   }
 
   if (quizCard) {
@@ -1389,6 +1362,34 @@
     });
   }
 
+  // Слайд 9: Dance Battle (Macarena / Jerusalema)
+  const battleSlideEl = document.getElementById("slide-dance-battle");
+  const battleBarsWrap = document.getElementById("battle-visualizer");
+  let battleSideMode = "mix"; // "mix" | "warm" | "cool"
+
+  if (battleBarsWrap) {
+    Array.from(battleBarsWrap.querySelectorAll(".bv-bar")).forEach((bar, idx) => {
+      const dur = (0.34 + ((idx * 13) % 32) / 100).toFixed(2);
+      const delay = (-((idx * 17) % 65) / 100).toFixed(2);
+      bar.style.setProperty("--bar-dur", `${dur}s`);
+      bar.style.setProperty("--bar-delay", `${delay}s`);
+    });
+  }
+
+  function setBattleSideMode(mode) {
+    battleSideMode = mode;
+    if (!battleSlideEl) return;
+    battleSlideEl.classList.toggle("is-battle-warm", mode === "warm");
+    battleSlideEl.classList.toggle("is-battle-cool", mode === "cool");
+    if (currentSlide === 8) renderContextControls();
+  }
+
+  function cycleBattleSideMode() {
+    const order = ["mix", "warm", "cool"];
+    const next = order[(order.indexOf(battleSideMode) + 1) % order.length];
+    setBattleSideMode(next);
+  }
+
   /* =========================================================
      9. КОНТЕКСТ В ПУЛЬТЕ И ГОРЯЧИЕ КЛАВИШИ ВЕДУЩЕГО
      ========================================================= */
@@ -1396,52 +1397,61 @@
     if (!sbContextButtons) return;
     const actionsBySlide = {
       0: [
-        { label: "Сменить фразу (Space)", run: () => (isControllerWindow ? sendCommandToProjector({ action: "slide-primary" }) : toggleHeroPhrase()) },
-        { label: "1 · Праздничный фон", bgm: "holiday-bgm" },
-        { label: "Колокольчик (B)", sfx: "magic-chime" },
+        { label: "Сменить фразу (Space)", run: () => (isControllerWindow ? sendCommandToProjector({ action: "slide-primary" }) : toggleHeroPhrase()), primary: true },
+        { label: "Deck The Halls (Cover)", bgm: "deck-the-halls-cover" },
       ],
       1: [
-        { label: "1 · Бетховен — 5 Симфония", bgm: "beethoven-5" },
-        { label: "2 · Believer (Scary mix)", bgm: "believer-scary" },
-        { label: "Смех (L)", sfx: "woman-laugh" },
+        { label: "След. кадр (Space)", run: () => (isControllerWindow ? sendCommandToProjector({ action: "slide-primary" }) : setPortalStep(portalStep + 1)), primary: true },
+        { label: "1 · Дом", active: portalStep === 0, run: () => (isControllerWindow ? sendCommandToProjector({ action: "portal-step", step: 0 }) : setPortalStep(0)) },
+        { label: "2 · Хогвартс", active: portalStep === 1, run: () => (isControllerWindow ? sendCommandToProjector({ action: "portal-step", step: 1 }) : setPortalStep(1)) },
+        { label: "3 · Дом", active: portalStep === 2, run: () => (isControllerWindow ? sendCommandToProjector({ action: "portal-step", step: 2 }) : setPortalStep(2)) },
+        { label: "Carol of the Bells", bgm: "carol-of-the-bells" },
       ],
       2: [
-        { label: "1 · Sam Brown — Stop!", bgm: "sam-brown-stop" },
-        { label: "Колокольчик (B)", sfx: "magic-chime" },
+        { label: "Sam Brown — Stop! (Space)", bgm: "sam-brown-stop", primary: true },
       ],
-      3: [{ label: "Зимняя сказка", bgm: "winter-bgm" }],
+      3: [
+        { label: "Бетховен — Симфония №5 (Space)", bgm: "beethoven-5", primary: true },
+        { label: yagaLightsOut ? "Вернуть свет (R)" : "Свет гаснет (R)", active: yagaLightsOut, run: () => (isControllerWindow ? sendCommandToProjector({ action: "yaga-lights" }) : setYagaLightsOut()) },
+      ],
       4: [
-        { label: "Ответ (R)", run: revealQuizAnswer },
-        { label: "← Назад", run: () => stepQuiz(-1) },
-        { label: "Дальше (Space)", run: () => stepQuiz(1), primary: true },
-        { label: "Смех (L)", sfx: "woman-laugh" },
+        { label: "Ça n'arrive qu'aux autres (Space)", bgm: "ca-narrive-quaux-autres", primary: true },
       ],
       5: [
-        ...SHOW_CONFIG.guessTracks.map((t, i) => ({ label: `${t.num} · ${t.title}`, bgm: t.id })),
-        { label: "Раскрыть активный (R)", run: () => revealGuessCol(lastGuessTrackIndex), primary: true },
+        { label: "← Назад", run: () => stepQuiz(-1) },
+        { label: "Дальше (Space)", run: () => stepQuiz(1), primary: true },
       ],
       6: [
-        { label: "Праздничная тема", bgm: "holiday-bgm" },
-        { label: "Фанфары", sfx: "fanfare" },
+        ...SHOW_CONFIG.guessTracks.map((t) => ({ label: `${t.num} · ${t.title}`, bgm: t.id })),
+        { label: "Раскрыть активный (R)", run: () => revealGuessCol(lastGuessTrackIndex), primary: true },
       ],
-      7: [{ label: "Зимняя сказка", bgm: "winter-bgm" }],
+      7: [
+        { label: "Старт / Пауза Last Christmas (Space)", bgm: "last-christmas", primary: true },
+        { label: "↺ Сначала", run: () => { if (typeof restartLastChristmas === "function") restartLastChristmas(); } },
+        { label: "■ Стоп (M)", run: () => audioEngine.stopBgm(false, true) },
+      ],
       8: [
-        { label: "Старт / Пауза караоке (Space)", bgm: "we-wish-karaoke", primary: true },
-        { label: "Аплодисменты", sfx: "applause" },
+        { label: "▶ / ■ Старт баттла (Space)", bgm: "dance-battle", primary: true },
+        { label: "Свет: Оба", active: battleSideMode === "mix", run: () => setBattleSideMode("mix") },
+        { label: "Macarena (Красный)", active: battleSideMode === "warm", run: () => setBattleSideMode("warm") },
+        { label: "Jerusalema (Бирюза)", active: battleSideMode === "cool", run: () => setBattleSideMode("cool") },
+      ],
+      11: [
+        { label: "Старт / Пауза караоке (Space)", run: () => syncKaraokePlayback(!karaokePlaying), primary: true },
       ],
     };
 
     const list = actionsBySlide[currentSlide] || [];
+    if (sbContextButtons.parentElement) sbContextButtons.parentElement.hidden = list.length === 0;
     sbContextButtons.innerHTML = "";
     list.forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `dock-btn dock-btn--xs${item.primary ? " is-primary" : ""}`;
+      btn.className = `dock-btn dock-btn--xs${item.primary ? " is-primary" : ""}${item.active ? " is-playing" : ""}`;
       btn.textContent = item.label;
       btn.addEventListener("click", (e) => {
         e.currentTarget.blur();
         if (item.bgm) audioEngine.toggleBgm(item.bgm);
-        else if (item.sfx) audioEngine.playSfx(item.sfx);
         else if (item.run) item.run();
       });
       sbContextButtons.appendChild(btn);
@@ -1451,24 +1461,31 @@
   function runPrimarySlideAction() {
     if (isControllerWindow) { sendCommandToProjector({ action: "slide-primary" }); return; }
     if (currentSlide === 0) toggleHeroPhrase();
-    else if (currentSlide === 1) audioEngine.toggleBgm("beethoven-5");
+    else if (currentSlide === 1) setPortalStep(portalStep + 1);
     else if (currentSlide === 2) audioEngine.toggleBgm("sam-brown-stop");
-    else if (currentSlide === 4) handleQuizAdvance();
-    else if (currentSlide === 5) audioEngine.toggleBgm(SHOW_CONFIG.guessTracks[lastGuessTrackIndex]?.id || "guess-track-1");
-    else if (currentSlide === 8) audioEngine.toggleBgm("we-wish-karaoke");
+    else if (currentSlide === 3) audioEngine.toggleBgm("beethoven-5");
+    else if (currentSlide === 4) audioEngine.toggleBgm("ca-narrive-quaux-autres");
+    else if (currentSlide === 5) handleQuizAdvance();
+    else if (currentSlide === 6) audioEngine.toggleBgm(SHOW_CONFIG.guessTracks[lastGuessTrackIndex]?.id || "guess-track-1");
+    else if (currentSlide === 7) audioEngine.toggleBgm("last-christmas");
+    else if (currentSlide === 8) audioEngine.toggleBgm("dance-battle");
+    else if (currentSlide === 11) syncKaraokePlayback(!karaokePlaying);
   }
 
   function runQuickTrackHotkey(slotIndex) {
     if (isControllerWindow) { sendCommandToProjector({ action: "quick-track", slotIndex }); return; }
-    if (currentSlide === 0 && slotIndex === 0) audioEngine.toggleBgm("holiday-bgm");
-    else if (currentSlide === 1) {
-      if (slotIndex === 0) audioEngine.toggleBgm("beethoven-5");
-      if (slotIndex === 1) audioEngine.toggleBgm("believer-scary");
-    } else if (currentSlide === 2 && slotIndex === 0) audioEngine.toggleBgm("sam-brown-stop");
-    else if (currentSlide === 5 && SHOW_CONFIG.guessTracks[slotIndex]) {
+    if (currentSlide === 6 && SHOW_CONFIG.guessTracks[slotIndex]) {
       lastGuessTrackIndex = slotIndex;
       audioEngine.toggleBgm(SHOW_CONFIG.guessTracks[slotIndex].id);
-    } else if (currentSlide === 8 && slotIndex === 0) audioEngine.toggleBgm("we-wish-karaoke");
+      return;
+    }
+    if (slotIndex === 0) audioEngine.toggleBgm("deck-the-halls-cover");
+    else if (slotIndex === 1) audioEngine.toggleBgm("carol-of-the-bells");
+    else if (slotIndex === 2) audioEngine.toggleBgm("sam-brown-stop");
+    else if (slotIndex === 3) audioEngine.toggleBgm("beethoven-5");
+    else if (slotIndex === 4) audioEngine.toggleBgm("ca-narrive-quaux-autres");
+    else if (slotIndex === 5) audioEngine.toggleBgm("last-christmas");
+    else if (slotIndex === 6) audioEngine.toggleBgm("dance-battle");
   }
 
   document.addEventListener("keydown", (e) => {
@@ -1484,15 +1501,14 @@
       e.preventDefault(); goToSlide(currentSlide - 1);
     } else if (e.code === "Space" && !isContinuous) {
       e.preventDefault(); runPrimarySlideAction();
-    } else if (e.code === "Digit1" || e.code === "Digit2" || e.code === "Digit3" || e.code === "Digit4") {
+    } else if (e.code === "Digit1" || e.code === "Digit2" || e.code === "Digit3" || e.code === "Digit4" || e.code === "Digit5" || e.code === "Digit6" || e.code === "Digit7") {
       e.preventDefault(); runQuickTrackHotkey(Number(e.code.replace("Digit", "")) - 1);
     } else if (e.code === "KeyR") {
       e.preventDefault();
-      if (currentSlide === 4) revealQuizAnswer();
-      else if (currentSlide === 5) revealGuessCol(lastGuessTrackIndex);
-    } else if (e.code === "KeyL") { e.preventDefault(); audioEngine.playSfx("woman-laugh"); }
-    else if (e.code === "KeyB") { e.preventDefault(); audioEngine.playSfx("magic-chime"); }
-    else if (e.code === "KeyM") { e.preventDefault(); audioEngine.stopBgm(false, true); }
+      if (currentSlide === 3) setYagaLightsOut();
+      else if (currentSlide === 6) revealGuessCol(lastGuessTrackIndex);
+      else if (currentSlide === 8) cycleBattleSideMode();
+    } else if (e.code === "KeyM") { e.preventDefault(); audioEngine.stopBgm(false, true); }
     else if (e.code === "KeyF") { e.preventDefault(); toggleFullscreen(); }
     else if (e.code === "KeyS") { e.preventDefault(); toggleSoundboard(); }
     else if (e.code === "KeyC") { e.preventDefault(); toggleShowMode(); }
@@ -1508,8 +1524,11 @@
       } else if (!isControllerWindow && msg.type === "command") {
         if (msg.action === "go-slide") goToSlide(msg.index, true);
         else if (msg.action === "toggle-bgm") audioEngine.toggleBgm(msg.trackId);
+        else if (msg.action === "play-bgm") audioEngine.playBgm(msg.trackId);
+        else if (msg.action === "portal-step") setPortalStep(msg.step);
+        else if (msg.action === "yaga-lights") setYagaLightsOut();
+        else if (msg.action === "pause-bgm") audioEngine.pauseBgm(msg.trackId);
         else if (msg.action === "stop-bgm") audioEngine.stopBgm(false, true);
-        else if (msg.action === "play-sfx") audioEngine.playSfx(msg.sfxId);
         else if (msg.action === "toggle-show-mode") toggleShowMode();
         else if (msg.action === "quiz-step") stepQuiz(msg.delta);
         else if (msg.action === "quiz-jump" && typeof msg.index === "number") { quizIndex = msg.index; quizAnswerRevealed = false; renderQuizQuestion(); broadcastState(); }
@@ -1568,7 +1587,7 @@
     let burstTimer = 0;
 
     function render(now) {
-      if (!isSlideVisible(6) || document.hidden) { rafId = 0; particles.length = 0; ctx.clearRect(0, 0, width, height); return; }
+      if (!isSlideVisible(9) || document.hidden) { rafId = 0; particles.length = 0; ctx.clearRect(0, 0, width, height); return; }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       ctx.clearRect(0, 0, width, height);
@@ -1589,7 +1608,7 @@
     }
 
     const sync = () => {
-      if (isSlideVisible(6) && !document.hidden) {
+      if (isSlideVisible(9) && !document.hidden) {
         if (!rafId) { lastTime = performance.now(); burstTimer = 0.06; rafId = requestAnimationFrame(render); }
       } else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; particles.length = 0; ctx.clearRect(0, 0, width, height); }
     };
@@ -1657,6 +1676,7 @@
 
   function centerLyricElement(targetEl) {
     if (!karaokeViewport || !karaokeTrack || !targetEl) return;
+    if (karaokeViewport.scrollTop !== 0) karaokeViewport.scrollTop = 0;
     const viewportHeight = karaokeViewport.clientHeight;
     const center = targetEl.offsetTop + targetEl.offsetHeight / 2;
     const targetY = Math.round(viewportHeight * 0.42 - center);
@@ -1789,5 +1809,216 @@
       lyricRecords.forEach((rec) => { rec.state = "future"; rec.el.classList.remove("active", "past"); rec.el.classList.add("future"); rec.words.forEach(clearWordRecord); });
       updateInterlude(-1);
     }
+  }
+
+  /* =========================================================
+     11.5 СЛАЙД 8: КАРАОКЕ LAST CHRISTMAS (СИНХРОННО С MP3)
+     ========================================================= */
+  const slideLx = document.getElementById("slide-last-christmas");
+  const lxViewport = document.getElementById("lx-viewport");
+  const lxTrack = document.getElementById("lx-lyrics");
+  const lxInterlude = document.getElementById("lx-interlude");
+  const lxStateTag = document.getElementById("lx-state-tag");
+  const lxCuePill = document.getElementById("lx-cue-pill");
+  const lxDots = lxInterlude ? Array.from(lxInterlude.querySelectorAll(".ll-interlude-dot")) : [];
+
+  const lxRecords = [];
+  if (lxTrack) {
+    SHOW_CONFIG.lastChristmas.lines.forEach((cfg, index) => {
+      if (cfg.tag) {
+        const tagEl = document.createElement("div");
+        tagEl.className = "lyric-section-tag";
+        tagEl.textContent = cfg.tag;
+        lxTrack.appendChild(tagEl);
+      }
+      const p = document.createElement("p");
+      p.className = "lyric-line future";
+      p.dataset.lyricIdx = String(index);
+
+      const rawWords = cfg.text.split(/\s+/).filter(Boolean);
+      const start = cfg.startSec * 1000;
+      const end = cfg.endSec * 1000;
+      const duration = Math.max(400, end - start);
+      const totalChars = rawWords.reduce((s, w) => s + Math.max(2, w.length), 0);
+      let wCursor = start;
+      const words = rawWords.map((wordText, wIdx) => {
+        const span = document.createElement("span");
+        span.className = wIdx === rawWords.length - 1 ? "ll-syllable LastWordInLine" : "ll-syllable";
+        span.textContent = wordText;
+        p.appendChild(span);
+
+        const weight = Math.max(2, wordText.length) / totalChars;
+        const wDur = Math.max(180, duration * weight);
+        const wStart = wCursor;
+        const wEnd = wIdx === rawWords.length - 1 ? end : wStart + wDur;
+        wCursor = wEnd;
+        return { el: span, start: wStart, end: wEnd, state: "idle", fill: -999, glow: 0, lift: 0 };
+      });
+
+      if (cfg.echo) {
+        const echoSpan = document.createElement("span");
+        echoSpan.className = "lyric-echo";
+        echoSpan.textContent = cfg.echo;
+        p.appendChild(echoSpan);
+      }
+
+      lxTrack.appendChild(p);
+      lxRecords.push({ index, el: p, start, end, state: "future", words });
+    });
+  }
+
+  let lxRafId = 0;
+  let lxActiveIdx = -1;
+
+  function centerLxElement(targetEl) {
+    if (!lxViewport || !lxTrack || !targetEl) return;
+    if (lxViewport.scrollTop !== 0) lxViewport.scrollTop = 0;
+    const targetY = Math.round(lxViewport.clientHeight * 0.42 - (targetEl.offsetTop + targetEl.offsetHeight / 2));
+    lxTrack.style.setProperty("--karaoke-y", `${targetY}px`);
+  }
+
+  function updateLxInterlude(progressMs) {
+    if (!lxInterlude) return;
+    const isIntro = progressMs >= 0 && progressMs < 18000;
+    const isBreak = progressMs >= 54000 && progressMs < 72000;
+    const active = isIntro || isBreak;
+    lxInterlude.classList.toggle("active", active);
+    if (!active) {
+      lxDots.forEach((d) => { d.classList.remove("lit"); d.style.transform = ""; });
+      return;
+    }
+    const spanStart = isIntro ? 0 : 54000;
+    const spanLen = 18000;
+    const p = clamp01((progressMs - spanStart) / spanLen);
+    lxDots.forEach((dot, i) => {
+      const s = i / lxDots.length;
+      const e = (i + 1) / lxDots.length;
+      dot.classList.toggle("lit", p >= s);
+      const lift = p >= s && p < e && !prefersReducedMotion ? Math.sin(((p - s) / (e - s)) * Math.PI) * 7 : 0;
+      dot.style.transform = lift === 0 ? "" : `translate3d(0, ${(-lift).toFixed(2)}px, 0)`;
+    });
+  }
+
+  function fmtMmSs(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+  }
+
+  function applyLastChristmasProgress(timeSec, isRunning) {
+    const progressMs = timeSec * 1000;
+    if (lxCuePill) {
+      let label = `${fmtMmSs(timeSec)} / 02:30`;
+      let isBreak = false;
+      if (isRunning && timeSec < 4) { label = "Вступление… 00:00–00:18"; isBreak = true; }
+      else if (isRunning && timeSec < 18) { label = `Вокализы (ah / oh) · ${fmtMmSs(timeSec)} / 00:18`; isBreak = true; }
+      else if (isRunning && timeSec >= 54 && timeSec < 72) { label = `Проигрыш · ${fmtMmSs(timeSec)} / 01:12`; isBreak = true; }
+      lxCuePill.textContent = label;
+      lxCuePill.classList.toggle("is-break", isBreak);
+    }
+
+    updateLxInterlude(isRunning ? progressMs : -1);
+
+    let nextIdx = -1;
+    if (progressMs >= 54000 && progressMs < 72000) {
+      nextIdx = -1; // Инструментальный проигрыш
+    } else if (lxRecords.length) {
+      for (let i = 0; i < lxRecords.length; i++) {
+        const rec = lxRecords[i];
+        if (progressMs >= rec.start && progressMs < rec.end) { nextIdx = i; break; }
+        if (progressMs >= rec.end && i < lxRecords.length - 1 && progressMs < lxRecords[i + 1].start) { nextIdx = i; break; }
+      }
+      if (progressMs >= lxRecords[lxRecords.length - 1].end) nextIdx = lxRecords.length - 1;
+    }
+
+    if (nextIdx !== lxActiveIdx) {
+      lxActiveIdx = nextIdx;
+      lxRecords.forEach((rec, i) => {
+        rec.el.classList.remove("active", "past", "future");
+        if (i === lxActiveIdx) { rec.state = "active"; rec.el.classList.add("active"); }
+        else if (lxActiveIdx >= 0 ? i < lxActiveIdx : progressMs >= rec.end) { rec.state = "past"; rec.el.classList.add("past"); rec.words.forEach(clearWordRecord); }
+        else { rec.state = "future"; rec.el.classList.add("future"); rec.words.forEach(clearWordRecord); }
+      });
+      if (lxActiveIdx >= 0) centerLxElement(lxRecords[lxActiveIdx].el);
+      else if (progressMs >= 54000 && progressMs < 72000 && lxRecords[8]) centerLxElement(lxRecords[8].el);
+      else centerLxElement(lxInterlude);
+    }
+    if (lxActiveIdx >= 0) updateRecordWords(lxRecords[lxActiveIdx], progressMs);
+  }
+
+  function resetLastChristmasUi() {
+    if (lxRafId) { window.cancelAnimationFrame(lxRafId); lxRafId = 0; }
+    lxActiveIdx = -1;
+    if (slideLx) slideLx.classList.remove("is-started");
+    if (lxStateTag) lxStateTag.textContent = "ГОТОВО";
+    if (lxCuePill) { lxCuePill.textContent = "00:00 / 02:30"; lxCuePill.classList.remove("is-break"); }
+    if (lxTrack) lxTrack.style.removeProperty("--karaoke-y");
+    lxRecords.forEach((rec) => { rec.state = "future"; rec.el.classList.remove("active", "past"); rec.el.classList.add("future"); rec.words.forEach(clearWordRecord); });
+    updateLxInterlude(-1);
+  }
+
+  function restartLastChristmas() {
+    const audio = audioEngine.audioCache.get("last-christmas");
+    if (audio) audio.currentTime = 0;
+    resetLastChristmasUi();
+    audioEngine.playBgm("last-christmas");
+  }
+
+  function lxTick() {
+    const audio = audioEngine.audioCache.get("last-christmas");
+    if (audioEngine.activeBgmId !== "last-christmas" || !audio) {
+      lxRafId = 0;
+      return;
+    }
+    const cur = audio.currentTime || 0;
+    const { fadeOutStartSec, hardEndSec } = SHOW_CONFIG.lastChristmas;
+
+    if (cur >= hardEndSec) {
+      audioEngine.stopBgm(false, false);
+      if (lxStateTag) lxStateTag.textContent = "ЗАВЕРШЕНО";
+      if (lxCuePill) { lxCuePill.textContent = "02:30 / 02:30"; lxCuePill.classList.remove("is-break"); }
+      lxRafId = 0;
+      return;
+    }
+
+    // Короткий плавный фейд-аут на последних ~1.8с перед обрывом на 02:30
+    if (cur >= fadeOutStartSec && !audioEngine.htmlFadeRafs.has(audio)) {
+      const k = Math.max(0, 1 - (cur - fadeOutStartSec) / Math.max(0.2, hardEndSec - fadeOutStartSec));
+      audio.volume = audioEngine.bgmVolume * k;
+    }
+
+    applyLastChristmasProgress(cur, true);
+    lxRafId = window.requestAnimationFrame(lxTick);
+  }
+
+  function syncLastChristmasLoop(running) {
+    if (lxRafId) { window.cancelAnimationFrame(lxRafId); lxRafId = 0; }
+    if (slideLx) slideLx.classList.toggle("is-started", running);
+    if (lxStateTag) lxStateTag.textContent = running ? "ПОЁМ ВМЕСТЕ" : "ПАУЗА";
+    if (running) {
+      lxActiveIdx = -2;
+      const audio = audioEngine.audioCache.get("last-christmas");
+      applyLastChristmasProgress(audio?.currentTime || 0, true);
+      lxRafId = window.requestAnimationFrame(lxTick);
+    }
+  }
+
+  lxRecords.forEach((rec) => {
+    rec.el.addEventListener("click", () => {
+      const seekSec = rec.start / 1000;
+      let audio = audioEngine.audioCache.get("last-christmas");
+      if (!audio) {
+        audioEngine.playBgm("last-christmas");
+        audio = audioEngine.audioCache.get("last-christmas");
+      }
+      if (audio) {
+        audio.currentTime = seekSec;
+        if (audioEngine.activeBgmId !== "last-christmas") audioEngine.playBgm("last-christmas");
+        else applyLastChristmasProgress(seekSec, true);
+      }
+    });
+  });
+
+  if (!isControllerWindow && currentSlide === 0 && !heroTitle?.classList.contains("is-revealed")) {
+    audioEngine.playBgm("deck-the-halls-cover");
   }
 })();
