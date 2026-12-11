@@ -1826,78 +1826,106 @@ body.show-mode .portal-caption-pill {
 .cny-corner--bl { bottom: -0.4cqw; left: -0.4cqw; border-right: none; border-top: none; }
 .cny-corner--br { bottom: -0.4cqw; right: -0.4cqw; border-left: none; border-top: none; }
 
-.cny-lantern {
-  position: absolute;
-  top: 2.4cqw;
-  width: 9.5cqw;
-  z-index: 8;
-  transform-origin: 50% 0%;
-  pointer-events: none;
-  animation: lanternSway 4.8s ease-in-out infinite alternate;
-}
-
-.cny-lantern--left { left: 5.5cqw; }
-.cny-lantern--right { right: 5.5cqw; animation-delay: -2.1s; }
-
-@keyframes lanternSway {
-  0% { transform: rotate(-2.8deg); }
-  100% { transform: rotate(2.8deg); }
-}
-
-.cny-center-wrap {
+.cny-poster {
   position: relative;
   z-index: 10;
+  width: 82cqw;
+  height: 41.5cqw;
+  border-radius: 2.2cqw;
+  background: var(--paper-cream);
+  border: 0.38cqw solid var(--gold-star);
+  outline: 2px dashed rgba(174, 49, 46, 0.45);
+  outline-offset: -1cqw;
+  box-shadow: 0 1cqw 0 rgba(78, 16, 16, 0.48);
+  display: flex;
+  align-items: center;
+  padding: 3.4cqw 5cqw;
+}
+
+.cny-lantern-photo {
+  position: absolute;
+  top: -3.2cqw;
+  left: -3.6cqw;
+  width: 15.5cqw;
+  height: auto;
+  z-index: 12;
+  transform-origin: 50% 6%;
+  animation: lanternSway 4.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0.8cqw 1cqw rgba(60, 14, 14, 0.45));
+  pointer-events: none;
+}
+
+.cny-pagoda-photo {
+  position: absolute;
+  right: -2.2cqw;
+  bottom: -2.6cqw;
+  width: 36cqw;
+  height: auto;
+  z-index: 12;
+  filter: drop-shadow(0 0.9cqw 1.2cqw rgba(60, 14, 14, 0.42));
+  pointer-events: none;
+}
+
+.cny-poster__content {
+  position: relative;
+  z-index: 11;
+  max-width: 41cqw;
+  padding-left: 3.6cqw;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2cqw;
-  text-align: center;
+  align-items: flex-start;
+  gap: 1.25cqw;
+  text-align: left;
+}
+
+.cny-poster__glyph {
+  position: absolute;
+  left: 16cqw;
+  top: -4cqw;
+  font-size: 24cqw;
+  line-height: 1;
+  color: rgba(174, 49, 46, 0.08);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes lanternSway {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
 }
 
 .cny-gold-ribbon {
   display: inline-block;
-  padding: 0.65cqw 2.4cqw;
+  padding: 0.55cqw 2cqw;
   background: var(--gold-star);
   color: var(--ink-cocoa);
   font-family: var(--font-body);
   font-weight: 800;
-  font-size: 2.2cqw;
-  letter-spacing: 0.06em;
+  font-size: 1.85cqw;
+  letter-spacing: 0.05em;
   border-radius: 999px;
-  border: 2px solid var(--paper-cream);
-  box-shadow: 0 0.4cqw 0 var(--cny-vignette);
-}
-
-.cny-medallion {
-  position: relative;
-  width: 68cqw;
-  min-height: 29cqw;
-  border-radius: 999px;
-  background: radial-gradient(circle at 50% 50%, var(--cny-poem-bg) 0%, var(--cny-vignette) 100%);
-  border: 0.45cqw solid var(--paper-cream);
-  box-shadow: 0 0 0 0.65cqw var(--gold-antique), 0 0.9cqw 0 var(--cny-vignette);
-  display: grid;
-  place-items: center;
-  padding: 3.4cqw 5cqw;
-}
-
-.cny-medallion__glyph {
-  grid-area: 1 / 1;
-  font-size: 22cqw;
-  line-height: 1;
-  color: rgba(247, 201, 72, 0.2);
-  pointer-events: none;
+  border: 2px solid var(--red-vintage);
+  box-shadow: 0 0.35cqw 0 rgba(83, 50, 33, 0.22);
 }
 
 .cny-title {
-  grid-area: 1 / 1;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 8.5cqw;
-  line-height: 1.02;
-  color: var(--ink-cream);
-  text-shadow: 0 0.45cqw 0 var(--cny-vignette);
+  font-size: 7.4cqw;
+  line-height: 0.95;
+  color: var(--red-vintage);
+  text-shadow: 0 0.28cqw 0 rgba(83, 50, 33, 0.14);
+}
+
+.cny-subtitle {
+  margin: 0.2cqw 0 0;
+  max-width: 37cqw;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.75cqw;
+  line-height: 1.32;
+  color: var(--ink-cocoa);
 }
 
 .cny-cta-bar {
@@ -1920,14 +1948,14 @@ body.show-mode .portal-caption-pill {
 .poem-scroll {
   position: relative;
   z-index: 10;
-  width: 84cqw;
-  height: 43cqw; /* ~76% высоты экрана */
+  width: 89cqw;
+  height: 47.5cqw;
   display: flex;
   flex-direction: column;
 }
 
 .poem-scroll__roller {
-  height: 2.3cqw;
+  height: 2.1cqw;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--gingerbread) 0%, var(--gold-antique) 14%, var(--gold-star) 50%, var(--gold-antique) 86%, var(--gingerbread) 100%);
   border: 2px solid var(--ink-cocoa);
@@ -1937,22 +1965,24 @@ body.show-mode .portal-caption-pill {
 
 .poem-scroll__inner {
   flex: 1;
-  margin: -0.6cqw 2.4cqw;
+  min-height: 0;
+  margin: -0.55cqw 2.2cqw;
   background: var(--paper-cream);
   border-left: 2px solid var(--gold-antique);
   border-right: 2px solid var(--gold-antique);
-  padding: 2.6cqw 3.4cqw;
+  padding: 2.3cqw 2.8cqw;
   position: relative;
   display: grid;
-  grid-template-columns: 68fr 32fr;
-  gap: 2.6cqw;
+  grid-template-columns: 58fr 42fr;
+  gap: 2.2cqw;
   box-shadow: 0 0.7cqw 0 var(--cny-vignette);
+  overflow: hidden;
 }
 
 .poem-scroll__inner::before {
   content: "";
   position: absolute;
-  inset: 1.1cqw;
+  inset: 0.95cqw;
   border: 2px solid var(--red-vintage);
   pointer-events: none;
 }
@@ -1961,30 +1991,52 @@ body.show-mode .portal-caption-pill {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 1cqw 1cqw 1cqw 2cqw;
+  min-height: 0;
+  padding: 0.4cqw 0.6cqw 0.4cqw 1.4cqw;
+}
+
+.poem-head-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  margin-bottom: 1.15cqw;
+}
+
+.poem-head-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25cqw;
+}
+
+.poem-cal-pill {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.25cqw;
+  color: var(--terracotta);
+  letter-spacing: 0.04em;
 }
 
 .poem-heading {
-  margin: 0 0 1.8cqw;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 3.6cqw;
-  line-height: 1.08;
+  font-size: 2.8cqw;
+  line-height: 1.05;
   color: var(--red-vintage);
 }
 
 .poem-body {
   display: flex;
   flex-direction: column;
-  gap: 1.4cqw;
+  gap: 0.95cqw;
 }
 
 .poem-body p {
   margin: 0;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 2.35cqw;
-  line-height: 1.46;
+  font-size: 1.88cqw;
+  line-height: 1.38;
   color: var(--ink-cocoa);
 }
 
@@ -1997,43 +2049,69 @@ body.show-mode .portal-caption-pill {
 
 .poem-right {
   border-left: 2px solid var(--paper-kraft);
-  padding: 1.2cqw 1.6cqw 1.2cqw 2.6cqw;
+  padding: 0.5cqw 0.6cqw 0.5cqw 1.8cqw;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 0;
 }
 
-.poem-vertical-calligraphy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3cqw;
-  font-size: 3cqw;
+.poem-mosaic {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.9cqw;
+}
+
+.poem-tile {
+  margin: 0;
+  position: relative;
+  border-radius: 0.9cqw;
+  overflow: hidden;
+  border: 2px solid var(--red-vintage);
+  box-shadow: 0 0.25cqw 0 rgba(83, 50, 33, 0.2);
+  background: var(--cny-vignette);
+}
+
+.poem-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poem-tile figcaption {
+  position: absolute;
+  left: 0.55cqw;
+  bottom: 0.55cqw;
+  padding: 0.22cqw 0.7cqw;
+  border-radius: 999px;
+  background: rgba(250, 234, 206, 0.94);
+  border: 1.5px solid var(--gold-antique);
+  color: var(--ink-cocoa);
+  font-family: var(--font-body);
   font-weight: 800;
-  line-height: 1.12;
-  color: var(--red-vintage);
+  font-size: 1.1cqw;
+  line-height: 1.2;
 }
 
 .poem-seal {
-  width: 8.6cqw;
-  height: 8.6cqw;
-  border-radius: 1.1cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  flex-shrink: 0;
+  border-radius: 0.9cqw;
   background: var(--red-vintage);
-  border: 3px solid var(--red-berry);
+  border: 2.5px solid var(--red-berry);
   outline: 2px dashed var(--paper-cream);
-  outline-offset: -0.45cqw;
+  outline-offset: -0.35cqw;
   display: grid;
   place-items: center;
-  font-size: 5.4cqw;
+  font-size: 3.4cqw;
   line-height: 1;
   color: var(--ink-cream);
-  box-shadow: 0 0.4cqw 0 rgba(83, 50, 33, 0.22);
-}
-
-.poem-plum-branch {
-  width: 14cqw;
-  height: 7cqw;
+  box-shadow: 0 0.3cqw 0 rgba(83, 50, 33, 0.22);
 }
 
 .poem-cta-bar {
@@ -2077,7 +2155,7 @@ body.show-mode .portal-caption-pill {
   z-index: 10;
   width: 100%;
   height: 100%;
-  padding: 3.8cqw 5.8cqw 2.8cqw;
+  padding: 4.8cqw 5.8cqw 2.8cqw;
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 1.6cqw;
@@ -2212,6 +2290,75 @@ body.show-mode .portal-caption-pill {
   z-index: 4;
 }
 
+.slide--vyuga-karaoke {
+  background: #1d2746;
+}
+
+.vyuga-ribbon {
+  background: var(--night-indigo);
+  border-color: var(--sky-frost);
+}
+
+.vyuga-ribbon .karaoke-kicker {
+  color: var(--sky-frost);
+}
+
+.vyuga-window {
+  background: rgba(24, 34, 64, 0.84);
+  border-color: var(--sky-frost);
+  outline-color: rgba(157, 194, 231, 0.45);
+}
+
+.vyuga-window::before {
+  background: linear-gradient(to top, rgba(24, 34, 64, 0) 0%, rgba(24, 34, 64, 0.96) 100%);
+}
+
+.vyuga-window::after {
+  background: linear-gradient(to bottom, rgba(24, 34, 64, 0) 0%, rgba(24, 34, 64, 0.96) 100%);
+}
+
+.slide--vyuga-karaoke .lyric-line {
+  font-size: 2.9cqw;
+  line-height: 1.2;
+}
+
+.slide--deck-karaoke {
+  background: radial-gradient(circle at 50% 42%, #254035 0%, var(--forest-top) 68%, var(--forest-deep) 100%);
+}
+
+.deck-ribbon {
+  background: var(--red-vintage);
+  border-color: var(--gold-star);
+}
+
+.deck-ribbon .karaoke-kicker {
+  color: var(--gold-star);
+}
+
+.deck-window {
+  background: rgba(18, 28, 23, 0.88);
+  border-color: var(--gold-antique);
+  outline-color: rgba(247, 201, 72, 0.48);
+}
+
+.deck-window::before {
+  background: linear-gradient(to top, rgba(18, 28, 23, 0) 0%, rgba(18, 28, 23, 0.96) 100%);
+}
+
+.deck-window::after {
+  background: linear-gradient(to bottom, rgba(18, 28, 23, 0) 0%, rgba(18, 28, 23, 0.96) 100%);
+}
+
+.slide--deck-karaoke .lyric-line {
+  font-size: 3.35cqw;
+  line-height: 1.22;
+}
+
+.slide--finale-karaoke .lyric-line {
+  font-size: 3.25cqw;
+  line-height: 1.22;
+}
+
 .karaoke-track {
   display: flex;
   flex-direction: column;
@@ -2242,15 +2389,6 @@ body.show-mode .portal-caption-pill {
 
 .ll-interlude-dot.lit {
   background: var(--gold-star);
-}
-
-.lyric-section-tag {
-  margin-top: 0.4cqw;
-  font-family: var(--font-script);
-  font-weight: 700;
-  font-size: 2.4cqw;
-  line-height: 1;
-  color: var(--gold-star);
 }
 
 .lyric-line {
@@ -2586,6 +2724,580 @@ body.is-controller .soundboard__trigger-zone {
   color: var(--night-indigo);
 }
 
+/* ================= СЛАЙДЫ CHALLENGE 4 (10–15) ================= */
+.c4-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.c4-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.c4-scrim--french {
+  background: linear-gradient(108deg, rgba(27, 33, 62, 0.82) 0%, rgba(27, 33, 62, 0.48) 46%, rgba(27, 33, 62, 0.14) 100%);
+}
+
+.c4-scrim--vyuga {
+  background: radial-gradient(circle at 50% 48%, rgba(22, 31, 58, 0.72) 0%, rgba(22, 31, 58, 0.44) 68%, rgba(16, 22, 42, 0.76) 100%);
+}
+
+.c4-scrim--space {
+  background: linear-gradient(125deg, rgba(18, 22, 48, 0.56) 0%, rgba(18, 22, 48, 0.14) 55%, rgba(18, 22, 48, 0.25) 100%);
+}
+
+.c4-scrim--tombe {
+  background: linear-gradient(180deg, rgba(24, 30, 56, 0.72) 0%, rgba(24, 30, 56, 0.22) 48%, rgba(24, 30, 56, 0.42) 100%);
+}
+
+.c4-scrim--german {
+  background: linear-gradient(180deg, rgba(25, 32, 60, 0.74) 0%, rgba(25, 32, 60, 0.12) 44%, rgba(25, 32, 60, 0.18) 100%);
+}
+
+.c4-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45cqw 1.45cqw;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.45cqw;
+  letter-spacing: 0.04em;
+  border: 2px solid;
+  box-shadow: var(--shadow-paper);
+}
+
+.c4-tag-pill--cream {
+  background: var(--paper-cream);
+  border-color: var(--gold-antique);
+  color: var(--ink-cocoa);
+}
+
+.c4-tag-pill--crimson {
+  background: var(--red-vintage);
+  border-color: var(--paper-cream);
+  color: var(--ink-cream);
+}
+
+.c4-tag-pill--gold {
+  background: var(--gold-star);
+  border-color: var(--ink-cocoa);
+  color: var(--ink-cocoa);
+}
+
+/* Слайд 10: Poésie Française */
+.slide--c4-french-poem {
+  background: var(--night-indigo);
+}
+
+.c4-splash-card {
+  position: relative;
+  z-index: 10;
+  margin: 7.5cqw 0 0 6cqw;
+  max-width: 48cqw;
+  padding: 3.2cqw 3.6cqw;
+  border-radius: 1.8cqw;
+  background: rgba(250, 234, 206, 0.94);
+  border: 0.3cqw solid var(--gold-antique);
+  outline: 2px dashed rgba(83, 50, 33, 0.34);
+  outline-offset: -0.9cqw;
+  box-shadow: var(--shadow-indigo);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.3cqw;
+}
+
+.c4-splash-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 5.2cqw;
+  line-height: 1.02;
+  color: var(--red-vintage);
+}
+
+.c4-splash-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 2.35cqw;
+  line-height: 1.3;
+  color: var(--ink-cocoa);
+}
+
+/* Слайд 12: Restaurant Space */
+.slide--c4-space {
+  background: #141936;
+}
+
+.space-sign-wrap {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  height: 100%;
+  padding: 13cqw 6cqw 5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.space-marquee {
+  position: relative;
+  max-width: 54cqw;
+  padding: 1.1cqw;
+  border-radius: 2.2cqw;
+  background: linear-gradient(135deg, #d4a449 0%, #f7c948 50%, #c27936 100%);
+  box-shadow: 0 1cqw 0 rgba(16, 20, 44, 0.65);
+}
+
+.space-marquee__bulbs {
+  position: absolute;
+  inset: 0.35cqw 1.4cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.space-marquee__bulbs span {
+  width: 0.62cqw;
+  height: 0.62cqw;
+  border-radius: 50%;
+  background: var(--snow-pure);
+  box-shadow: 0 0 0 2px rgba(83, 50, 33, 0.25);
+  animation: spaceBulbTwinkle 1.6s ease-in-out infinite alternate;
+}
+
+.space-marquee__bulbs span:nth-child(even) {
+  background: var(--paper-cream);
+  animation-delay: 0.8s;
+}
+
+@keyframes spaceBulbTwinkle {
+  0% { opacity: 0.45; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+.space-marquee__inner {
+  padding: 2.8cqw 3.8cqw 2.6cqw;
+  border-radius: 1.55cqw;
+  background: #1b2147;
+  border: 2.5px dashed rgba(247, 201, 72, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9cqw;
+}
+
+.space-planet-icon {
+  width: 5.2cqw;
+  height: 3.6cqw;
+}
+
+.space-marquee__kicker {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.35cqw;
+  letter-spacing: 0.22em;
+  color: var(--sky-frost);
+}
+
+.space-marquee__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 5cqw;
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  color: var(--gold-star);
+  text-shadow: 0 0.35cqw 0 rgba(12, 15, 34, 0.85);
+}
+
+.space-marquee__sub {
+  margin: 0.2cqw 0 0;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: 2.85cqw;
+  line-height: 1.1;
+  color: var(--paper-cream);
+}
+
+/* Слайд 13: Tombe la neige */
+.slide--c4-tombe {
+  background: #232b4f;
+}
+
+.tombe-card {
+  position: relative;
+  z-index: 12;
+  margin: 2.6cqw auto 0;
+  width: fit-content;
+  max-width: 64cqw;
+  padding: 1.45cqw 3.2cqw 1.35cqw;
+  border-radius: 1.6cqw;
+  background: rgba(250, 234, 206, 0.94);
+  border: 0.28cqw solid var(--gold-antique);
+  outline: 2px dashed rgba(174, 49, 46, 0.38);
+  outline-offset: -0.7cqw;
+  box-shadow: var(--shadow-indigo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55cqw;
+}
+
+.tombe-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 4.35cqw;
+  line-height: 1.02;
+  color: var(--night-indigo);
+}
+
+.tombe-sub {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: 2.4cqw;
+  line-height: 1.05;
+  color: var(--red-vintage);
+}
+
+.tombe-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45cqw;
+  height: 1.5cqw;
+  opacity: 0.35;
+}
+
+.tombe-wave span {
+  width: 0.42cqw;
+  height: 0.5cqw;
+  border-radius: 999px;
+  background: var(--red-vintage);
+}
+
+.slide--c4-tombe.is-tombe-live .tombe-wave {
+  opacity: 1;
+}
+
+.slide--c4-tombe.is-tombe-live .tombe-wave span {
+  animation: tombeEq 0.72s ease-in-out infinite alternate;
+}
+
+.slide--c4-tombe.is-tombe-live .tombe-wave span:nth-child(2) { animation-delay: 0.14s; }
+.slide--c4-tombe.is-tombe-live .tombe-wave span:nth-child(3) { animation-delay: 0.28s; }
+.slide--c4-tombe.is-tombe-live .tombe-wave span:nth-child(4) { animation-delay: 0.42s; }
+.slide--c4-tombe.is-tombe-live .tombe-wave span:nth-child(5) { animation-delay: 0.22s; }
+.slide--c4-tombe.is-tombe-live .tombe-wave span:nth-child(6) { animation-delay: 0.36s; }
+
+@keyframes tombeEq {
+  0% { height: 0.45cqw; }
+  100% { height: 1.45cqw; }
+}
+
+.tombe-cta-bar {
+  position: relative;
+  z-index: 20;
+  justify-content: center;
+}
+
+/* Слайд 14: Немецкое стихотворение */
+.slide--c4-german {
+  background: #222a4e;
+}
+
+.german-card {
+  position: relative;
+  z-index: 12;
+  margin: 2.4cqw auto 0;
+  width: fit-content;
+  max-width: 68cqw;
+  padding: 1.45cqw 3.2cqw 1.35cqw;
+  border-radius: 1.6cqw;
+  background: rgba(250, 234, 206, 0.94);
+  border: 0.28cqw solid var(--red-vintage);
+  outline: 2px dashed rgba(212, 164, 73, 0.75);
+  outline-offset: -0.7cqw;
+  box-shadow: var(--shadow-indigo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5cqw;
+}
+
+.german-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 4.2cqw;
+  line-height: 1.02;
+  color: var(--red-vintage);
+}
+
+.german-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 2.05cqw;
+  line-height: 1.2;
+  color: var(--ink-cocoa);
+}
+
+/* Слайд 15: What's This Видео */
+.slide--c4-video {
+  background: #0d1020;
+  display: grid;
+  place-items: center;
+}
+
+.stage-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+  background: #0d1020;
+}
+
+.video-cta-bar {
+  position: absolute;
+  bottom: 2.2cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0;
+  justify-content: center;
+}
+
+/* ================= АКТ 5: СНЕГ КРУЖИТСЯ, ДЕД МОРОЗ И DIAMANT ================= */
+.slide--a5-sneg {
+  background: #1b2847;
+}
+
+.c4-scrim--a5-sneg {
+  background: linear-gradient(180deg, rgba(22, 32, 62, 0.54) 0%, rgba(22, 32, 62, 0.24) 44%, rgba(16, 24, 48, 0.62) 100%);
+}
+
+.sneg-karaoke-layout {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  height: 100%;
+  padding: 2.6cqw 5.8cqw 2.4cqw;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.5cqw;
+}
+
+.a5-sneg-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a5-sneg-card {
+  width: fit-content;
+  max-width: 56cqw;
+  padding: 1.1cqw 3.2cqw 1cqw;
+  border-radius: 1.5cqw;
+  background: rgba(250, 234, 206, 0.94);
+  border: 0.25cqw solid var(--sky-frost);
+  outline: 2px dashed rgba(55, 63, 107, 0.38);
+  outline-offset: -0.6cqw;
+  box-shadow: var(--shadow-indigo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45cqw;
+}
+
+.a5-sneg-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 3.4cqw;
+  line-height: 1.02;
+  color: var(--night-indigo);
+}
+
+.sneg-status-wrap {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.slide--a5-sneg.is-sneg-song-live .a5-sneg-wave {
+  opacity: 1;
+}
+
+.slide--a5-sneg.is-sneg-song-live .a5-sneg-wave span {
+  animation: tombeEq 0.72s ease-in-out infinite alternate;
+}
+
+.sneg-window {
+  background: rgba(20, 30, 58, 0.74);
+  border-color: var(--sky-frost);
+  outline-color: rgba(157, 194, 231, 0.45);
+}
+
+.sneg-window::before {
+  background: linear-gradient(to top, rgba(20, 30, 58, 0) 0%, rgba(20, 30, 58, 0.94) 100%);
+}
+
+.sneg-window::after {
+  background: linear-gradient(to bottom, rgba(20, 30, 58, 0) 0%, rgba(20, 30, 58, 0.94) 100%);
+}
+
+.slide--a5-sneg .lyric-line {
+  font-size: 3.1cqw;
+  line-height: 1.22;
+}
+
+.a5-cta-center,
+.a5-cta-bottom {
+  position: absolute;
+  bottom: 2.4cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* Слайд 20: Выход Деда Мороза (силуэт вдали, без текста и звезды) */
+.slide--a5-ded-moroz {
+  background: #141b36;
+}
+
+.c4-scrim--ded-moroz {
+  background: radial-gradient(circle at 50% 48%, rgba(20, 27, 54, 0.04) 0%, rgba(16, 22, 44, 0.24) 70%, rgba(12, 16, 34, 0.48) 100%);
+}
+
+/* Слайд 21: Diamant + зажжение огней на ёлке */
+.slide--a5-diamant {
+  background: #1b2242;
+}
+
+.c4-scrim--diamant {
+  background: linear-gradient(100deg, rgba(22, 27, 56, 0.64) 0%, rgba(22, 27, 56, 0.24) 55%, rgba(16, 22, 46, 0.42) 100%);
+}
+
+.diamant-layout {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  height: 100%;
+  padding: 3.5cqw 5.5cqw;
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.diamant-card {
+  padding: 2.6cqw 3.2cqw;
+  border-radius: 1.8cqw;
+  background: rgba(250, 234, 206, 0.94);
+  border: 0.3cqw solid var(--gold-antique);
+  outline: 2px dashed rgba(174, 49, 46, 0.38);
+  outline-offset: -0.8cqw;
+  box-shadow: var(--shadow-indigo);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1cqw;
+}
+
+.diamant-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 5.4cqw;
+  line-height: 1;
+  color: var(--red-vintage);
+}
+
+.slide--a5-diamant.is-diamant-live .diamant-wave {
+  opacity: 1;
+}
+
+.slide--a5-diamant.is-diamant-live .diamant-wave span {
+  animation: tombeEq 0.72s ease-in-out infinite alternate;
+}
+
+.diamant-tree-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  cursor: pointer;
+}
+
+.diamant-tree-svg {
+  width: 39cqw;
+  height: auto;
+  max-height: 48cqw;
+  filter: drop-shadow(0 0.9cqw 1.4cqw rgba(15, 20, 40, 0.55));
+}
+
+.tree-bulb {
+  fill: #7f6d4a;
+  opacity: 0.45;
+  transition: fill 420ms ease, opacity 420ms ease, filter 420ms ease;
+  transition-delay: calc(var(--b-idx, 0) * 40ms);
+}
+
+.slide--a5-diamant.is-tree-lit .tree-bulb {
+  fill: #fff3b0;
+  opacity: 1;
+  filter: drop-shadow(0 0 8px #f7c948);
+}
+
+.slide--a5-diamant.is-tree-lit .tree-bulb:nth-child(3n) {
+  fill: #ffd166;
+}
+
+.slide--a5-diamant.is-tree-lit .tree-bulb:nth-child(5n) {
+  fill: #ff8fa3;
+}
+
+.tree-star-glow {
+  fill: rgba(247, 201, 72, 0);
+  transition: fill 650ms ease;
+}
+
+.tree-star-top polygon {
+  fill: #9b8352;
+  stroke: #533221;
+  stroke-width: 2;
+  transition: fill 650ms ease, filter 650ms ease;
+}
+
+.slide--a5-diamant.is-tree-lit .tree-star-glow {
+  fill: rgba(247, 201, 72, 0.42);
+}
+
+.slide--a5-diamant.is-tree-lit .tree-star-top polygon {
+  fill: #f7c948;
+  stroke: #fff7d6;
+  filter: drop-shadow(0 0 12px #f7c948);
+}
+
 /* ================= АДАПТАЦИЯ И REDUCED MOTION ================= */
 @media (prefers-reduced-motion: reduce) {
   .slide,
@@ -2593,7 +3305,10 @@ body.is-controller .soundboard__trigger-zone {
   .hero-title-coming,
   .karaoke-track,
   .guess-col,
-  .cny-lantern {
+  .cny-lantern-photo,
+  .space-marquee__bulbs span,
+  .tombe-wave span,
+  .tree-bulb {
     transition: none !important;
     animation: none !important;
   }
