@@ -16,7 +16,7 @@
       "deck-the-halls-cover": "./public/audio/deck-the-halls-cover.mp3",
       "carol-of-the-bells": "./public/audio/carol-of-the-bells.mp3",
       "sam-brown-stop": "./public/audio/sam-brown-stop.mp3",
-      "beethoven-5": "./public/audio/beethoven-5.mp3",
+      "baba-yaga-theme": "./public/audio/baba-yaga-theme.mp3",
       "ca-narrive-quaux-autres": "./public/audio/ca-narrive-quaux-autres.mp3",
       "guess-track-1": "./public/audio/guess-jingle-bells.mp3",
       "guess-track-2": "./public/audio/guess-we-wish.mp3",
@@ -362,7 +362,7 @@
     const sid = currentSlideId();
     if (sid === "slide-portal") return "Space — смена кадра: Дом → Хогвартс → Дом";
     if (sid === "slide-3") return "Space / 3 — Sam Brown — Stop! (Выход Снегурочки)";
-    if (sid === "slide-2") return "Space / 4 — Бетховен №5 · R — Свет гаснет";
+    if (sid === "slide-2") return "Space / 4 — Тема Бабы Яги · R — Свет гаснет";
     if (sid === "slide-4") return "Space / 5 — Ça n'arrive qu'aux autres";
     if (sid === "slide-5") {
       const q = SHOW_CONFIG.quizQuestions[quizIndex];
@@ -742,7 +742,7 @@
         driftAmp: isForeground ? 14 + Math.random() * 20 : 6 + Math.random() * 12,
         driftFreq: 0.25 + Math.random() * 0.55,
         phase: Math.random() * Math.PI * 2,
-        alpha: isForeground ? 0.09 + Math.random() * 0.13 : 0.22 + Math.random() * 0.34,
+        alpha: isForeground ? 0.08 + Math.random() * 0.12 : 0.42 + Math.random() * 0.42,
       };
     }
 
@@ -799,14 +799,21 @@
           if (f.x < -f.radius * 2 - 12) f.x = width + f.radius * 2;
           if (f.x > width + f.radius * 2 + 12) f.x = -f.radius * 2;
         }
-        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * 2);
-        grad.addColorStop(0, `rgba(255, 250, 240, ${f.alpha})`);
-        grad.addColorStop(0.55, `rgba(255, 250, 240, ${f.alpha * 0.35})`);
-        grad.addColorStop(1, "rgba(255, 250, 240, 0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius * 2, 0, Math.PI * 2);
-        ctx.fill();
+        if (f.plane === "far") {
+          ctx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * 2.1);
+          grad.addColorStop(0, `rgba(255, 250, 240, ${f.alpha})`);
+          grad.addColorStop(0.5, `rgba(255, 250, 240, ${f.alpha * 0.38})`);
+          grad.addColorStop(1, "rgba(255, 250, 240, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       if (!prefersReducedMotion) rafId = requestAnimationFrame(render);
@@ -830,7 +837,7 @@
     rafId = requestAnimationFrame(render);
   }
 
-  // Слайд 4 (Баба Яга): свет гаснет + Бетховен №5
+  // Слайд 4 (Баба Яга): свет гаснет + Тема Бабы Яги
   const slideYagaEl = document.getElementById("slide-2");
   const btnYagaBlackout = document.getElementById("btn-yaga-blackout");
   let yagaLightsOut = false;
@@ -1038,7 +1045,97 @@
     sync();
   }
 
+  function initHeroGoldSparkles() {
+    const canvas = document.getElementById("hero-gold-sparkles");
+    if (!canvas || !stage || isControllerWindow) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 1280;
+    let height = 720;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let rafId = 0;
+
+    // Редкие золотые искры с медленным мерцанием вокруг карточки
+    const sparks = [
+      [0.08, 0.24], [0.11, 0.48], [0.07, 0.62], [0.13, 0.16], [0.19, 0.11],
+      [0.34, 0.08], [0.66, 0.09], [0.82, 0.12], [0.89, 0.22], [0.92, 0.44],
+      [0.91, 0.61], [0.87, 0.17], [0.22, 0.91], [0.42, 0.93], [0.58, 0.92],
+      [0.77, 0.90], [0.17, 0.78], [0.83, 0.77],
+    ].map(([nx, ny], i) => ({
+      nx,
+      ny,
+      r: 2.2 + (i % 3) * 1.15,
+      speed: 0.75 + (i % 5) * 0.18,
+      phase: i * 1.37,
+    }));
+
+    function resize() {
+      const box = canvas.parentElement || stage;
+      const rect = box.getBoundingClientRect();
+      width = Math.max(320, rect.width);
+      height = Math.max(180, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas.parentElement || stage);
+
+    function render(now) {
+      if (!isSlideVisible("slide-1") || document.hidden) {
+        rafId = 0;
+        ctx.clearRect(0, 0, width, height);
+        return;
+      }
+      const t = now / 1000;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const s of sparks) {
+        const px = s.nx * width;
+        const py = s.ny * height;
+        const wave = prefersReducedMotion ? 0.55 : 0.12 + 0.88 * Math.pow(0.5 + 0.5 * Math.sin(t * s.speed + s.phase), 2.2);
+        const halo = ctx.createRadialGradient(px, py, 0, px, py, s.r * 4.2);
+        halo.addColorStop(0, `rgba(255, 246, 200, ${0.85 * wave})`);
+        halo.addColorStop(0.35, `rgba(247, 201, 72, ${0.42 * wave})`);
+        halo.addColorStop(1, "rgba(247, 201, 72, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(px, py, s.r * 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Тонкий 4-лучевой блеск в центре искры
+        const arm = s.r * (1.8 + 0.9 * wave);
+        ctx.strokeStyle = `rgba(255, 249, 219, ${0.75 * wave})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px - arm, py);
+        ctx.lineTo(px + arm, py);
+        ctx.moveTo(px, py - arm);
+        ctx.lineTo(px, py + arm);
+        ctx.stroke();
+      }
+
+      if (!prefersReducedMotion) rafId = requestAnimationFrame(render);
+    }
+
+    const sync = () => {
+      if (isSlideVisible("slide-1") && !document.hidden) {
+        if (!rafId) rafId = requestAnimationFrame(render);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
+    };
+    activeRafControllers.push(sync);
+    sync();
+  }
+
   initSnowfall();
+  initHeroGoldSparkles();
   initYagaCanvas();
   initScopedSparkles("sneg-sparkles-canvas", "slide-3", [[255, 255, 255], [157, 194, 231]], 1);
   initScopedSparkles("lx-sparkles-canvas", "slide-last-christmas", [[247, 201, 72], [250, 234, 206]], 1);
@@ -1681,7 +1778,7 @@
         { label: "Sam Brown — Stop! (Space)", bgm: "sam-brown-stop", primary: true },
       ],
       "slide-2": [
-        { label: "Бетховен — Симфония №5 (Space)", bgm: "beethoven-5", primary: true },
+        { label: "Тема Бабы Яги (Space)", bgm: "baba-yaga-theme", primary: true },
         { label: yagaLightsOut ? "Вернуть свет (R)" : "Свет гаснет (R)", active: yagaLightsOut, run: () => (isControllerWindow ? sendCommandToProjector({ action: "yaga-lights" }) : setYagaLightsOut()) },
       ],
       "slide-4": [
@@ -1768,7 +1865,7 @@
     if (sid === "slide-1") toggleHeroPhrase();
     else if (sid === "slide-portal") setPortalStep(portalStep + 1);
     else if (sid === "slide-3") audioEngine.toggleBgm("sam-brown-stop");
-    else if (sid === "slide-2") audioEngine.toggleBgm("beethoven-5");
+    else if (sid === "slide-2") audioEngine.toggleBgm("baba-yaga-theme");
     else if (sid === "slide-4") audioEngine.toggleBgm("ca-narrive-quaux-autres");
     else if (sid === "slide-5") handleQuizAdvance();
     else if (sid === "slide-6") audioEngine.toggleBgm(SHOW_CONFIG.guessTracks[lastGuessTrackIndex]?.id || "guess-track-1");
@@ -1795,7 +1892,7 @@
       "deck-the-halls-cover",
       "carol-of-the-bells",
       "sam-brown-stop",
-      "beethoven-5",
+      "baba-yaga-theme",
       "ca-narrive-quaux-autres",
       "last-christmas",
       "dance-battle",

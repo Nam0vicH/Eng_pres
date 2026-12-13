@@ -66,78 +66,194 @@
       </div>
 
       <div class="slides" id="slides">
-        <!-- ================= СЛАЙД 1: ЗАСТАВКА КНИГИ-ОТКРЫТКИ ================= -->
+        <!-- ================= СЛАЙД 1 / 2: ОБЩАЯ НЕПОДВИЖНАЯ СЦЕНА ЗАСТАВКИ ================= -->
         <section class="slide slide--hero is-active" id="slide-1" data-slide-index="0" data-title="Главная заставка">
-          <!-- Бумажная гирлянда из флажков и звёзд вдоль верхнего края -->
+          <!-- Редкие медленно мерцающие золотые искры в ночном небе -->
+          <canvas class="hero-gold-canvas" id="hero-gold-sparkles" aria-hidden="true"></canvas>
+
+          <!-- Сгенерированные прозрачные PNG: волшебные дуги золотой пыльцы и резные снежинки -->
+          <img class="hero-side-magic hero-side-magic--left" src="./public/images/hero/hero-swoosh-gold.png" alt="" aria-hidden="true" />
+          <img class="hero-side-magic hero-side-magic--right" src="./public/images/hero/hero-swoosh-gold.png" alt="" aria-hidden="true" />
+
+          <img class="hero-sky-flake hero-sky-flake--left" src="./public/images/hero/hero-crystal-flake.png" alt="" aria-hidden="true" />
+          <img class="hero-sky-flake hero-sky-flake--right" src="./public/images/hero/hero-crystal-flake.png" alt="" aria-hidden="true" />
+          <img class="hero-sky-flake hero-sky-flake--right-sm" src="./public/images/hero/hero-crystal-flake.png" alt="" aria-hidden="true" />
+
+          <!-- Верхняя гирлянда в родной палитре + вторая нить огоньков + угловые PNG ветки ели с шарами -->
           <div class="hero-garland" aria-hidden="true">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M-20,16 Q300,72 600,24 T1220,16" fill="none" stroke="#d4a449" stroke-width="3.5" />
-              <polygon points="75,30 112,37 90,76" fill="#ae312e" />
-              <polygon points="165,42 204,45 182,86" fill="#42b795" />
-              <polygon points="258,47 296,47 277,88" fill="#f7c948" />
-              <polygon points="352,43 390,39 374,80" fill="#9dc2e7" />
-              <polygon points="448,34 486,29 470,70" fill="#ae312e" />
-              <polygon points="712,29 750,34 728,74" fill="#42b795" />
-              <polygon points="806,39 844,44 824,84" fill="#f7c948" />
-              <polygon points="902,46 940,46 921,88" fill="#ae312e" />
-              <polygon points="996,44 1034,39 1016,80" fill="#9dc2e7" />
-              <polygon points="1090,35 1128,28 1110,69" fill="#f7c948" />
-              <circle cx="138" cy="40" r="6" fill="#f7c948" />
-              <circle cx="324" cy="46" r="6" fill="#faeace" />
-              <circle cx="518" cy="27" r="6" fill="#f7c948" />
-              <circle cx="680" cy="26" r="6" fill="#faeace" />
-              <circle cx="872" cy="46" r="6" fill="#f7c948" />
-              <circle cx="1062" cy="39" r="6" fill="#faeace" />
+            <svg viewBox="0 0 1200 175" preserveAspectRatio="none">
+              <defs>
+                <radialGradient id="bulb-halo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.98" />
+                  <stop offset="32%" stop-color="#f7c948" stop-opacity="0.65" />
+                  <stop offset="72%" stop-color="#f7c948" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#f7c948" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="bauble-mint" cx="34%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#b4f0dd" />
+                  <stop offset="45%" stop-color="#42b795" />
+                  <stop offset="100%" stop-color="#195c49" />
+                </radialGradient>
+              </defs>
+
+              <!-- Вторая нижняя нить с тёплыми огоньками -->
+              <path d="M-10,54 Q300,104 600,48 T1210,54" fill="none" stroke="#b98a35" stroke-width="2.2" opacity="0.82" />
+              <!-- Основной шнур с флажками -->
+              <path d="M-10,20 Q300,72 600,24 T1210,20" fill="none" stroke="#9e7429" stroke-width="3.6" />
+              <path d="M-10,19 Q300,71 600,23 T1210,19" fill="none" stroke="#f2cf78" stroke-width="1.6" />
+
+              <!-- Флажки в родной палитре (#ae312e, #42b795, #f7c948, #9dc2e7) -->
+              <g>
+                <polygon points="104,36 144,43 121,83" fill="#ae312e" />
+                <polygon points="124,39 144,43 121,83" fill="#892220" opacity="0.52" />
+                <polygon points="196,45 236,48 214,88" fill="#42b795" />
+                <polygon points="216,46 236,48 214,88" fill="#29876b" opacity="0.45" />
+                <polygon points="288,48 328,48 308,89" fill="#f7c948" />
+                <polygon points="308,48 328,48 308,89" fill="#cc9925" opacity="0.45" />
+                <polygon points="380,42 420,38 402,79" fill="#9dc2e7" />
+                <polygon points="400,40 420,38 402,79" fill="#6d99c4" opacity="0.45" />
+                <polygon points="472,33 511,28 494,69" fill="#ae312e" />
+                <polygon points="491,30 511,28 494,69" fill="#892220" opacity="0.52" />
+
+                <polygon points="692,28 731,33 710,73" fill="#42b795" />
+                <polygon points="712,30 731,33 710,73" fill="#29876b" opacity="0.45" />
+                <polygon points="784,38 824,43 804,83" fill="#f7c948" />
+                <polygon points="804,40 824,43 804,83" fill="#cc9925" opacity="0.45" />
+                <polygon points="876,46 916,46 896,87" fill="#ae312e" />
+                <polygon points="896,46 916,46 896,87" fill="#892220" opacity="0.52" />
+                <polygon points="968,43 1007,38 989,79" fill="#9dc2e7" />
+                <polygon points="988,40 1007,38 989,79" fill="#6d99c4" opacity="0.45" />
+                <polygon points="1058,34 1096,28 1078,69" fill="#f7c948" />
+                <polygon points="1077,31 1096,28 1078,69" fill="#cc9925" opacity="0.45" />
+              </g>
+
+              <!-- Подвесной бирюзовый шар на шнуре -->
+              <line x1="876" y1="45" x2="876" y2="70" stroke="#d4a449" stroke-width="1.6" />
+              <rect x="872" y="67" width="8" height="5" rx="1" fill="#d4a449" />
+              <circle cx="876" cy="84" r="14" fill="url(#bauble-mint)" />
+              <ellipse cx="871" cy="79" rx="3.5" ry="2.2" fill="#ffffff" opacity="0.45" transform="rotate(-30 871 79)" />
+
+              <!-- Тёплые светящиеся лампочки на обеих нитях -->
+              <g class="garland-bulbs">
+                <circle cx="168" cy="41" r="18" fill="url(#bulb-halo)" /><circle cx="168" cy="43" r="5" fill="#fff7d4" />
+                <circle cx="262" cy="47" r="18" fill="url(#bulb-halo)" /><circle cx="262" cy="49" r="5" fill="#fff4bd" />
+                <circle cx="354" cy="44" r="18" fill="url(#bulb-halo)" /><circle cx="354" cy="46" r="5" fill="#fff7d4" />
+                <circle cx="446" cy="36" r="18" fill="url(#bulb-halo)" /><circle cx="446" cy="38" r="5" fill="#fff4bd" />
+                <circle cx="540" cy="27" r="20" fill="url(#bulb-halo)" /><circle cx="540" cy="29" r="5.3" fill="#fff7d4" />
+                <circle cx="600" cy="24" r="20" fill="url(#bulb-halo)" /><circle cx="600" cy="26" r="5.5" fill="#fff9e2" />
+                <circle cx="662" cy="27" r="20" fill="url(#bulb-halo)" /><circle cx="662" cy="29" r="5.3" fill="#fff7d4" />
+                <circle cx="758" cy="36" r="18" fill="url(#bulb-halo)" /><circle cx="758" cy="38" r="5" fill="#fff4bd" />
+                <circle cx="850" cy="44" r="18" fill="url(#bulb-halo)" /><circle cx="850" cy="46" r="5" fill="#fff7d4" />
+                <circle cx="942" cy="45" r="18" fill="url(#bulb-halo)" /><circle cx="942" cy="47" r="5" fill="#fff4bd" />
+
+                <circle cx="142" cy="77" r="19" fill="url(#bulb-halo)" /><circle cx="142" cy="79" r="5.2" fill="#fff8dc" />
+                <circle cx="224" cy="83" r="17" fill="url(#bulb-halo)" /><circle cx="224" cy="85" r="4.6" fill="#fff5c4" />
+                <circle cx="328" cy="81" r="17" fill="url(#bulb-halo)" /><circle cx="328" cy="83" r="4.6" fill="#fff8dc" />
+                <circle cx="436" cy="72" r="17" fill="url(#bulb-halo)" /><circle cx="436" cy="74" r="4.6" fill="#fff5c4" />
+                <circle cx="764" cy="72" r="17" fill="url(#bulb-halo)" /><circle cx="764" cy="74" r="4.6" fill="#fff5c4" />
+                <circle cx="876" cy="82" r="17" fill="url(#bulb-halo)" /><circle cx="876" cy="84" r="4.6" fill="#fff8dc" />
+                <circle cx="976" cy="82" r="18" fill="url(#bulb-halo)" /><circle cx="976" cy="84" r="4.8" fill="#fff5c4" />
+                <circle cx="1078" cy="74" r="19" fill="url(#bulb-halo)" /><circle cx="1078" cy="76" r="5.2" fill="#fff8dc" />
+              </g>
             </svg>
           </div>
 
-          <!-- Уютные ёлочки по нижним углам открытки -->
-          <div class="hero-corner-pine hero-corner-pine--left" aria-hidden="true">
-            <svg viewBox="0 0 180 200">
-              <rect x="78" y="156" width="24" height="44" rx="4" fill="#9e5038" />
-              <polygon points="90,14 28,92 152,92" fill="#42b795" />
-              <polygon points="90,56 20,136 160,136" fill="#42b795" />
-              <polygon points="90,94 12,172 168,172" fill="#85853e" />
-              <circle cx="72" cy="72" r="7" fill="#f7c948" />
-              <circle cx="110" cy="116" r="8" fill="#c43648" />
-              <circle cx="62" cy="144" r="7" fill="#faeace" />
-              <polygon points="90,2 95,14 108,14 98,22 102,34 90,26 78,34 82,22 72,14 85,14" fill="#f7c948" />
-            </svg>
-          </div>
-          <div class="hero-corner-pine hero-corner-pine--right" aria-hidden="true">
-            <svg viewBox="0 0 180 200">
-              <rect x="78" y="156" width="24" height="44" rx="4" fill="#9e5038" />
-              <polygon points="90,18 32,96 148,96" fill="#85853e" />
-              <polygon points="90,58 22,138 158,138" fill="#42b795" />
-              <polygon points="90,96 14,172 166,172" fill="#42b795" />
-              <circle cx="106" cy="74" r="7" fill="#f7c948" />
-              <circle cx="68" cy="114" r="8" fill="#c43648" />
-              <circle cx="116" cy="146" r="7" fill="#faeace" />
-              <polygon points="90,4 95,15 107,15 98,23 101,34 90,27 79,34 82,23 73,15 85,15" fill="#f7c948" />
-            </svg>
-          </div>
+          <img class="hero-top-bough hero-top-bough--left" src="./public/images/hero/hero-bough-left.png" alt="" aria-hidden="true" />
+          <img class="hero-top-bough hero-top-bough--right" src="./public/images/hero/hero-bough-right.png" alt="" aria-hidden="true" />
 
+          <!-- Сгенерированные прозрачные PNG: заснеженные ёлки по нижним углам с подарками и фонарём + центральная гирлянда с колокольчиками -->
+          <img class="hero-corner-pine hero-corner-pine--left" src="./public/images/hero/hero-tree-left.png" alt="" aria-hidden="true" />
+          <img class="hero-bottom-garland" src="./public/images/hero/hero-bottom-garland.png" alt="" aria-hidden="true" />
+          <img class="hero-corner-pine hero-corner-pine--right" src="./public/images/hero/hero-tree-right.png" alt="" aria-hidden="true" />
+
+          <!-- Центральная кремовая карточка с зернистой бумагой, виньеткой и резными винтажными уголками -->
           <div class="hero-card" id="hero-title" role="button" tabindex="0" aria-label="Christmas Magic Show — переключить фразу">
+            <div class="hero-card__paper" aria-hidden="true"></div>
+            <div class="hero-card__vignette" aria-hidden="true"></div>
             <div class="hero-card__stitch">
+              <!-- Четыре резных винтажных золотых уголка (PNG) внутри пунктира -->
+              <img class="hero-corner hero-corner--tl" src="./public/images/hero/hero-card-corner.png" alt="" aria-hidden="true" />
+              <img class="hero-corner hero-corner--tr" src="./public/images/hero/hero-card-corner.png" alt="" aria-hidden="true" />
+              <img class="hero-corner hero-corner--bl" src="./public/images/hero/hero-card-corner.png" alt="" aria-hidden="true" />
+              <img class="hero-corner hero-corner--br" src="./public/images/hero/hero-card-corner.png" alt="" aria-hidden="true" />
+
+              <!-- Объёмная бархатная лента с золотой строчкой и хвостиками -->
               <div class="hero-card__top-ribbon">
-                <span class="hero-ribbon-text hero-ribbon-text--intro">WINTER COLLECTION · LIVE STAGE</span>
-                <span class="hero-ribbon-text hero-ribbon-text--show">CHRISTMAS MAGIC SHOW</span>
+                <span class="hero-ribbon-tail hero-ribbon-tail--left" aria-hidden="true"></span>
+                <span class="hero-ribbon-tail hero-ribbon-tail--right" aria-hidden="true"></span>
+                <div class="hero-ribbon-body">
+                  <span class="hero-ribbon-text hero-ribbon-text--intro">WINTER COLLECTION • LIVE STAGE</span>
+                  <span class="hero-ribbon-text hero-ribbon-text--show">CHRISTMAS MAGIC SHOW</span>
+                </div>
               </div>
 
+              <!-- Зафиксированная по высоте центральная зона заголовков (ноль сдвигов при переключении) -->
               <div class="hero-card__center">
                 <h1 class="hero-title-main" id="hero-phrase-main">
-                  <span class="hero-title-crimson">Christmas</span> Magic Show
+                  <span class="hero-sparkle-cluster hero-sparkle-cluster--left" aria-hidden="true">
+                    <svg class="hero-four-star hero-four-star--lg" viewBox="0 0 32 32"><path d="M16,1 Q17.6,14.4 31,16 Q17.6,17.6 16,31 Q14.4,17.6 1,16 Q14.4,14.4 16,1 Z" /></svg>
+                    <svg class="hero-four-star hero-four-star--sm" viewBox="0 0 32 32"><path d="M16,1 Q17.6,14.4 31,16 Q17.6,17.6 16,31 Q14.4,17.6 1,16 Q14.4,14.4 16,1 Z" /></svg>
+                    <svg class="hero-four-star hero-four-star--md" viewBox="0 0 32 32"><path d="M16,1 Q17.6,14.4 31,16 Q17.6,17.6 16,31 Q14.4,17.6 1,16 Q14.4,14.4 16,1 Z" /></svg>
+                  </span>
+                  <span class="hero-title-main__lines">
+                    <span class="hero-title-crimson">Christmas</span>
+                    <span class="hero-title-cocoa">Magic Show</span>
+                  </span>
+                  <span class="hero-sparkle-cluster hero-sparkle-cluster--right" aria-hidden="true">
+                    <svg class="hero-four-star hero-four-star--md" viewBox="0 0 32 32"><path d="M16,1 Q17.6,14.4 31,16 Q17.6,17.6 16,31 Q14.4,17.6 1,16 Q14.4,14.4 16,1 Z" /></svg>
+                    <svg class="hero-four-star hero-four-star--lg" viewBox="0 0 32 32"><path d="M16,1 Q17.6,14.4 31,16 Q17.6,17.6 16,31 Q14.4,17.6 1,16 Q14.4,14.4 16,1 Z" /></svg>
+                    <svg class="hero-four-star hero-four-star--sm" viewBox="0 0 32 32"><path d="M16,1 Q17.6,14.4 31,16 Q17.6,17.6 16,31 Q14.4,17.6 1,16 Q14.4,14.4 16,1 Z" /></svg>
+                  </span>
                 </h1>
-                <h2 class="hero-title-coming" id="hero-phrase-coming">Christmas is coming</h2>
+
+                <h2 class="hero-title-coming" id="hero-phrase-coming">
+                  <span class="coming-line coming-line--top">
+                    <svg class="coming-star coming-star--left" viewBox="0 0 40 40" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="coming-gold-l" x1="15%" y1="10%" x2="85%" y2="90%">
+                          <stop offset="0%" stop-color="#fff7cc" />
+                          <stop offset="46%" stop-color="#f7c948" />
+                          <stop offset="100%" stop-color="#b47a1b" />
+                        </linearGradient>
+                      </defs>
+                      <polygon points="20,2 25.2,13.8 38,15.2 28.4,24 31.1,36.6 20,30.2 8.9,36.6 11.6,24 2,15.2 14.8,13.8" fill="url(#coming-gold-l)" stroke="#8c5b10" stroke-width="0.9" stroke-linejoin="round" />
+                      <polygon points="20,5.5 23.6,14.4 20,20.5 16.4,14.4" fill="#fffbe3" opacity="0.55" />
+                    </svg>
+                    <span>Christmas</span>
+                  </span>
+                  <span class="coming-line coming-line--bottom">
+                    <span><span class="coming-accent-is">is</span> coming</span>
+                    <svg class="coming-star coming-star--right" viewBox="0 0 40 40" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="coming-gold-r" x1="15%" y1="10%" x2="85%" y2="90%">
+                          <stop offset="0%" stop-color="#fff7cc" />
+                          <stop offset="46%" stop-color="#f7c948" />
+                          <stop offset="100%" stop-color="#b47a1b" />
+                        </linearGradient>
+                      </defs>
+                      <polygon points="20,2 25.2,13.8 38,15.2 28.4,24 31.1,36.6 20,30.2 8.9,36.6 11.6,24 2,15.2 14.8,13.8" fill="url(#coming-gold-r)" stroke="#8c5b10" stroke-width="0.9" stroke-linejoin="round" />
+                      <polygon points="20,5.5 23.6,14.4 20,20.5 16.4,14.4" fill="#fffbe3" opacity="0.55" />
+                    </svg>
+                  </span>
+                </h2>
               </div>
 
+              <!-- Статичный низ карточки -->
               <div class="hero-card__footer">
                 <div class="hero-divider" aria-hidden="true">
-                  <span class="hero-divider__line"></span>
-                  <svg class="hero-divider__star" viewBox="0 0 24 24" width="22" height="22">
-                    <polygon points="12,1 15,9 23,9 16.5,14 19,22 12,17 5,22 7.5,14 1,9 9,9" fill="#d4a449" />
+                  <span class="hero-divider__line hero-divider__line--left"></span>
+                  <svg class="hero-divider__star" viewBox="0 0 28 28" width="22" height="22">
+                    <defs>
+                      <linearGradient id="footer-star-metal" x1="15%" y1="5%" x2="85%" y2="95%">
+                        <stop offset="0%" stop-color="#fff6cc" />
+                        <stop offset="45%" stop-color="#f2c450" />
+                        <stop offset="100%" stop-color="#a8721b" />
+                      </linearGradient>
+                    </defs>
+                    <polygon points="14,1.5 17.6,10.2 26.8,10.8 19.6,16.8 22.1,26 14,20.8 5.9,26 8.4,16.8 1.2,10.8 10.4,10.2" fill="url(#footer-star-metal)" stroke="#9a6b1f" stroke-width="0.7" stroke-linejoin="round" />
+                    <polygon points="14,4 16.3,10.5 14,14.5 11.7,10.5" fill="#fffce8" opacity="0.6" />
                   </svg>
-                  <span class="hero-divider__line"></span>
+                  <span class="hero-divider__line hero-divider__line--right"></span>
                 </div>
                 <p class="hero-edition">Holiday Edition</p>
               </div>
@@ -228,7 +344,7 @@
           <canvas class="yaga-canvas" id="yaga-canvas" aria-hidden="true"></canvas>
 
           <div class="stage-cta-drawer yaga-cta-bar">
-            <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="beethoven-5">Бетховен — Симфония №5 (Space)</button>
+            <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="baba-yaga-theme">Тема Бабы Яги (Space)</button>
             <button type="button" class="stage-pill-btn" id="btn-yaga-blackout">Свет гаснет (R)</button>
           </div>
         </section>
@@ -953,7 +1069,7 @@
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-deck-the-halls" data-bgm="deck-the-halls-cover">Deck The Halls (Cover)</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-carol-of-the-bells" data-bgm="carol-of-the-bells">Carol of the Bells</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-sam-brown-stop" data-bgm="sam-brown-stop">Sam Brown — Stop!</button>
-                <button type="button" class="dock-btn sb-btn--bgm" id="btn-beethoven-5" data-bgm="beethoven-5">Бетховен — Симфония №5</button>
+                <button type="button" class="dock-btn sb-btn--bgm" id="btn-baba-yaga-theme" data-bgm="baba-yaga-theme">Тема Бабы Яги</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-french-song" data-bgm="ca-narrive-quaux-autres">Ça n'arrive qu'aux autres</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-last-christmas" data-bgm="last-christmas">Last Christmas</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-dance-battle" data-bgm="dance-battle">Macarena / Jerusalema</button>
