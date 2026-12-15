@@ -49,7 +49,7 @@
 
       <!-- Системный HUD (скрыт в Show Mode, проявляется в верхнем правом углу) -->
       <div class="stage-hud" id="stage-hud">
-        <span class="stage-hud__counter" id="slide-indicator">01 / 22</span>
+        <span class="stage-hud__counter" id="slide-indicator">01 / 23</span>
         <button type="button" class="hud-btn" id="btn-toggle-stage-ui" title="Кнопки на слайдах (C)" aria-pressed="false">
           <span id="stage-ui-label">Чистый экран (C)</span>
         </button>
@@ -379,19 +379,7 @@
             <div class="letter-airmail-bar letter-airmail-bar--top" aria-hidden="true"></div>
             <div class="letter-airmail-bar letter-airmail-bar--bottom" aria-hidden="true"></div>
 
-            <div class="letter-stamp" aria-hidden="true">
-              <div class="letter-stamp__inner">
-                <span class="letter-stamp__city">PARIS</span>
-                <svg viewBox="0 0 40 40" width="28" height="28">
-                  <polygon points="20,4 14,34 26,34" fill="none" stroke="#ae312e" stroke-width="2.2" />
-                  <line x1="12" y1="24" x2="28" y2="24" stroke="#ae312e" stroke-width="2" />
-                </svg>
-                <span class="letter-stamp__date">24 DEC</span>
-              </div>
-            </div>
-
             <div class="letter-content">
-              <h2 class="letter-title">Ça n'arrive qu'aux autres</h2>
               <div class="letter-body" id="french-story-body"></div>
             </div>
 
@@ -403,6 +391,16 @@
 
         <!-- ================= СЛАЙД 5: ВИКТОРИНА (СТИЛЬ ОРГАНАЙЗЕРА) ================= -->
         <section class="slide slide--quiz" id="slide-5" data-slide-index="5" data-title="Время вопросов">
+          <!-- Декор по бокам сцены (PNG) -->
+          <img class="stage-side-decor quiz-decor-bough quiz-decor-bough--left" src="./public/images/hero/hero-bough-left.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor quiz-decor-bough quiz-decor-bough--right" src="./public/images/hero/hero-bough-right.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor quiz-decor-swoosh quiz-decor-swoosh--left" src="./public/images/hero/hero-swoosh-gold.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor quiz-decor-swoosh quiz-decor-swoosh--right" src="./public/images/hero/hero-swoosh-gold.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor quiz-decor-flake quiz-decor-flake--left" src="./public/images/hero/hero-crystal-flake.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor quiz-decor-flake quiz-decor-flake--right" src="./public/images/hero/hero-crystal-flake.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor quiz-decor-prop quiz-decor-prop--owl" src="./public/images/decor/quiz-owl-books.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor quiz-decor-prop quiz-decor-prop--lantern" src="./public/images/decor/quiz-lantern-scroll.png" alt="" aria-hidden="true" />
+
           <div class="quiz-board">
             <header class="quiz-header">
               <h2 class="quiz-title">Время вопросов!</h2>
@@ -445,6 +443,12 @@
 
         <!-- ================= СЛАЙД 6: УГАДАЙ МЕЛОДИЮ (6 ПОДАРОЧНЫХ БИРОК) ================= -->
         <section class="slide slide--guess" id="slide-6" data-slide-index="6" data-title="Угадай мелодию">
+          <!-- Декор по бокам сцены (PNG) -->
+          <img class="stage-side-decor guess-decor-clef guess-decor-clef--left" src="./public/images/decor/guess-treble-clef.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor guess-decor-clef guess-decor-clef--right" src="./public/images/decor/guess-treble-clef.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor guess-decor-prop guess-decor-prop--gramophone" src="./public/images/decor/guess-gramophone.png" alt="" aria-hidden="true" />
+          <img class="stage-side-decor guess-decor-prop guess-decor-prop--drum" src="./public/images/decor/guess-drum-bells.png" alt="" aria-hidden="true" />
+
           <!-- Бумажные флажки сверху -->
           <div class="guess-flags" aria-hidden="true">
             <svg viewBox="0 0 1200 54" preserveAspectRatio="none">
@@ -631,22 +635,77 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 8: КАРАОКЕ — LAST CHRISTMAS ================= -->
-        <section class="slide slide--karaoke slide--lx-karaoke" id="slide-last-christmas" data-slide-index="7" data-title="Last Christmas">
-          <div class="karaoke-garland" aria-hidden="true">
-            <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
-              <path d="M-10,10 Q200,56 400,18 T800,18 T1210,10" fill="none" stroke="#d4a449" stroke-width="3" />
-              <circle cx="90" cy="31" r="9" fill="#f7c948" />
-              <circle cx="195" cy="39" r="9" fill="#c43648" />
-              <circle cx="305" cy="32" r="9" fill="#42b795" />
-              <circle cx="495" cy="30" r="9" fill="#f7c948" />
-              <circle cx="600" cy="38" r="9" fill="#c43648" />
-              <circle cx="705" cy="30" r="9" fill="#42b795" />
-              <circle cx="895" cy="32" r="9" fill="#f7c948" />
-              <circle cx="1005" cy="38" r="9" fill="#c43648" />
-              <circle cx="1110" cy="28" r="9" fill="#42b795" />
-            </svg>
+        <!-- ================= СЛАЙД 8: СТИХОТВОРЕНИЕ НА ФРАНЦУЗСКОМ ================= -->
+        <section class="slide slide--c4-french-poem" id="slide-c4-french-poem" data-slide-index="7" data-title="Стихотворение на французском">
+          <img class="c4-bg-img" src="./public/images/c4-french-poem.jpg" alt="Зимний Париж с высоты балкона" />
+          <div class="c4-scrim c4-scrim--french" aria-hidden="true"></div>
+
+          <div class="c4-splash-card">
+            <span class="c4-tag-pill c4-tag-pill--cream">Poésie · Paris</span>
+            <h2 class="c4-splash-title">Poésie Française</h2>
+            <p class="c4-splash-sub">Стихотворение на французском языке</p>
           </div>
+        </section>
+
+        <!-- ================= СЛАЙД 9: КАРАОКЕ — DECK THE HALLS ================= -->
+        <section class="slide slide--karaoke slide--deck-karaoke" id="slide-c4-deck-halls" data-slide-index="8" data-title="Deck The Halls — Караоке">
+          <img class="c4-bg-img" src="./public/images/deck-halls-bg.jpg" alt="Праздничный деревянный зал с хвойными гирляндами, остролистом и свечами" />
+          <div class="c4-scrim c4-scrim--deck" aria-hidden="true"></div>
+
+          <canvas class="karaoke-sparkles-canvas" id="deck-karaoke-sparkles" aria-hidden="true"></canvas>
+
+          <div class="karaoke-grid" id="deck-karaoke-stage">
+            <header class="karaoke-header">
+              <div class="karaoke-title-row">
+                <h2 class="karaoke-title">Deck The Halls</h2>
+              </div>
+            </header>
+
+            <div class="karaoke-window deck-window" id="deck-viewport" aria-live="polite">
+              <div class="karaoke-track" id="deck-lyrics">
+                <div class="liquid-lyrics-interlude" id="deck-interlude" aria-hidden="true">
+                  <span class="ll-interlude-dot"></span>
+                  <span class="ll-interlude-dot"></span>
+                  <span class="ll-interlude-dot"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-cta-drawer karaoke-cta-bar">
+              <button type="button" class="stage-pill-btn stage-pill-btn--gold" id="btn-deck-karaoke-toggle" data-bgm-trigger="deck-the-halls-karaoke">Старт / Пауза Deck The Halls (Space)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 10: СЦЕНКА — RESTAURANT SPACE ================= -->
+        <section class="slide slide--c4-space" id="slide-c4-space" data-slide-index="9" data-title="Restaurant Space">
+          <img class="c4-bg-img" src="./public/images/c4-space-restaurant.jpg" alt="Космический фон и орбитальный ресторан" />
+          <div class="c4-scrim c4-scrim--space" aria-hidden="true"></div>
+          <canvas class="karaoke-sparkles-canvas" id="space-sparkles-canvas" aria-hidden="true"></canvas>
+
+          <div class="space-sign-wrap">
+            <div class="space-marquee">
+              <div class="space-marquee__bulbs" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="space-marquee__inner">
+                <svg class="space-planet-icon" viewBox="0 0 64 44" aria-hidden="true">
+                  <ellipse cx="32" cy="22" rx="28" ry="8" transform="rotate(-14 32 22)" fill="none" stroke="#f7c948" stroke-width="2.6" />
+                  <circle cx="32" cy="22" r="11" fill="#faeace" />
+                  <path d="M8,28 Q32,33 56,16" fill="none" stroke="#f7c948" stroke-width="2.6" stroke-linecap="round" />
+                </svg>
+                <span class="space-marquee__kicker">ORBITAL BISTRO · SHOW SKIT</span>
+                <h2 class="space-marquee__title">SPACE RESTAURANT</h2>
+                <p class="space-marquee__sub">Космическая кухня · Добро пожаловать на борт</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 11: КАРАОКЕ — LAST CHRISTMAS ================= -->
+        <section class="slide slide--karaoke slide--lx-karaoke" id="slide-last-christmas" data-slide-index="10" data-title="Last Christmas">
+          <img class="c4-bg-img" src="./public/images/last-christmas-bg.jpg" alt="Заснеженные альпийские шале с тёплыми окнами и гирляндами на елях" />
+          <div class="c4-scrim c4-scrim--lx" aria-hidden="true"></div>
 
           <canvas class="karaoke-sparkles-canvas" id="lx-sparkles-canvas" aria-hidden="true"></canvas>
 
@@ -657,7 +716,7 @@
               </div>
             </header>
 
-            <div class="karaoke-window" id="lx-viewport" aria-live="polite">
+            <div class="karaoke-window lx-window" id="lx-viewport" aria-live="polite">
               <div class="karaoke-track" id="lx-lyrics">
                 <div class="liquid-lyrics-interlude" id="lx-interlude" aria-hidden="true">
                   <span class="ll-interlude-dot"></span>
@@ -674,8 +733,8 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 9: БАТТЛ (MACARENA / JERUSALEMA) ================= -->
-        <section class="slide slide--battle" id="slide-dance-battle" data-slide-index="8" data-title="Dance Battle (Macarena / Jerusalema)">
+        <!-- ================= СЛАЙД 12: БАТТЛ (MACARENA / JERUSALEMA) ================= -->
+        <section class="slide slide--battle" id="slide-dance-battle" data-slide-index="11" data-title="Dance Battle (Macarena / Jerusalema)">
           <img class="battle-stage-bg" src="./public/images/dance-battle-stage.jpg" alt="Праздничная сцена баттла" />
           <div class="battle-spot-overlay" aria-hidden="true"></div>
           <canvas class="karaoke-sparkles-canvas" id="battle-sparkles-canvas" aria-hidden="true"></canvas>
@@ -691,20 +750,68 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 10 (CHALLENGE 4 · №1): СТИХОТВОРЕНИЕ НА ФРАНЦУЗСКОМ ================= -->
-        <section class="slide slide--c4-french-poem" id="slide-c4-french-poem" data-slide-index="9" data-title="Стихотворение на французском">
-          <img class="c4-bg-img" src="./public/images/c4-french-poem.jpg" alt="Зимний Париж с высоты балкона" />
-          <div class="c4-scrim c4-scrim--french" aria-hidden="true"></div>
+        <!-- ================= СЛАЙД 13: TOMBE LA NEIGE ================= -->
+        <section class="slide slide--c4-tombe" id="slide-c4-tombe" data-slide-index="12" data-title="Tombe la neige">
+          <img class="c4-bg-img" src="./public/images/c4-tombe-neige.jpg" alt="Заснеженный зимний бульвар и тёплые фонари" />
+          <div class="c4-scrim c4-scrim--tombe" aria-hidden="true"></div>
+          <canvas class="karaoke-sparkles-canvas" id="tombe-sparkles-canvas" aria-hidden="true"></canvas>
 
-          <div class="c4-splash-card">
-            <span class="c4-tag-pill c4-tag-pill--cream">Poésie · Paris</span>
-            <h2 class="c4-splash-title">Poésie Française</h2>
-            <p class="c4-splash-sub">Стихотворение на французском языке</p>
+          <div class="tombe-card">
+            <span class="c4-tag-pill c4-tag-pill--crimson">Франция · Испания · Зимний шансон</span>
+            <h2 class="tombe-title">Tombe la neige</h2>
+            <p class="tombe-sub">Снежная баллада</p>
+            <div class="tombe-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="stage-cta-drawer tombe-cta-bar">
+            <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="tombe-la-neige">Старт / Пауза «Tombe la neige» (Space)</button>
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 11 (CHALLENGE 4 · №2): ЗВЕНИТ ЯНВАРСКАЯ ВЬЮГА ================= -->
-        <section class="slide slide--karaoke slide--vyuga-karaoke" id="slide-c4-vyuga" data-slide-index="10" data-title="Звенит январская вьюга">
+        <!-- ================= СЛАЙД 14: СТИХ НА НЕМЕЦКОМ ================= -->
+        <section class="slide slide--c4-german" id="slide-c4-german" data-slide-index="13" data-title="Стих на немецком">
+          <img class="c4-bg-img" src="./public/images/c4-german-christmas.jpg" alt="Немецкая рождественская ярмарка с огоньками и ёлкой" />
+          <div class="c4-scrim c4-scrim--german" aria-hidden="true"></div>
+
+          <div class="german-card">
+            <span class="c4-tag-pill c4-tag-pill--gold">Weihnachten · Германия</span>
+            <h2 class="german-title">Frohe Weihnachten</h2>
+            <p class="german-sub">Новогоднее стихотворение на немецком языке</p>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 15: WHAT'S THIS (ВИДЕО) ================= -->
+        <section class="slide slide--c4-video" id="slide-c4-whats-this" data-slide-index="14" data-title="What's This?">
+          <video
+            class="stage-video-player"
+            id="whats-this-video"
+            src="./public/video/whats-this.mp4"
+            preload="auto"
+            playsinline
+          ></video>
+
+          <div class="stage-cta-drawer video-cta-bar">
+            <button type="button" class="stage-pill-btn stage-pill-btn--gold" id="btn-whats-this-toggle">Старт / Пауза видео (Space)</button>
+            <button type="button" class="stage-pill-btn" id="btn-whats-this-restart">↺ Сначала</button>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 16: СТИХОТВОРЕНИЕ НА АНГЛИЙСКОМ ================= -->
+        <section class="slide slide--c4-english" id="slide-c4-english-poem" data-slide-index="15" data-title="Стихотворение на английском">
+          <img class="c4-bg-img" src="./public/images/c4-english-poem.jpg" alt="Заснеженная британская улочка с красной телефонной будкой и Биг-Беном" />
+          <div class="c4-scrim c4-scrim--english" aria-hidden="true"></div>
+
+          <div class="english-card">
+            <span class="c4-tag-pill c4-tag-pill--crimson">Christmas · Великобритания</span>
+            <h2 class="english-title">English Poetry</h2>
+            <p class="english-sub">Стихотворение на английском языке</p>
+          </div>
+        </section>
+
+        <!-- ================= СЛАЙД 17: КАРАОКЕ — ЗВЕНИТ ЯНВАРСКАЯ ВЬЮГА ================= -->
+        <section class="slide slide--karaoke slide--vyuga-karaoke" id="slide-c4-vyuga" data-slide-index="16" data-title="Звенит январская вьюга">
           <img class="c4-bg-img" src="./public/images/c4-vyuga-winter.jpg" alt="Январская вьюга в зимнем лесу" />
           <div class="c4-scrim c4-scrim--vyuga" aria-hidden="true"></div>
           <canvas class="karaoke-sparkles-canvas" id="vyuga-blizzard-canvas" aria-hidden="true"></canvas>
@@ -732,123 +839,8 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 12 (CHALLENGE 4 · №3): RESTAURANT SPACE ================= -->
-        <section class="slide slide--c4-space" id="slide-c4-space" data-slide-index="11" data-title="Restaurant Space">
-          <img class="c4-bg-img" src="./public/images/c4-space-restaurant.jpg" alt="Космический фон и орбитальный ресторан" />
-          <div class="c4-scrim c4-scrim--space" aria-hidden="true"></div>
-          <canvas class="karaoke-sparkles-canvas" id="space-sparkles-canvas" aria-hidden="true"></canvas>
-
-          <div class="space-sign-wrap">
-            <div class="space-marquee">
-              <div class="space-marquee__bulbs" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="space-marquee__inner">
-                <svg class="space-planet-icon" viewBox="0 0 64 44" aria-hidden="true">
-                  <ellipse cx="32" cy="22" rx="28" ry="8" transform="rotate(-14 32 22)" fill="none" stroke="#f7c948" stroke-width="2.6" />
-                  <circle cx="32" cy="22" r="11" fill="#faeace" />
-                  <path d="M8,28 Q32,33 56,16" fill="none" stroke="#f7c948" stroke-width="2.6" stroke-linecap="round" />
-                </svg>
-                <span class="space-marquee__kicker">ORBITAL BISTRO · SHOW SKIT</span>
-                <h2 class="space-marquee__title">SPACE RESTAURANT</h2>
-                <p class="space-marquee__sub">Космическая кухня · Добро пожаловать на борт</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= СЛАЙД 13 (CHALLENGE 4 · №4): TOMBE LA NEIGE ================= -->
-        <section class="slide slide--c4-tombe" id="slide-c4-tombe" data-slide-index="12" data-title="Tombe la neige">
-          <img class="c4-bg-img" src="./public/images/c4-tombe-neige.jpg" alt="Заснеженный зимний бульвар и тёплые фонари" />
-          <div class="c4-scrim c4-scrim--tombe" aria-hidden="true"></div>
-          <canvas class="karaoke-sparkles-canvas" id="tombe-sparkles-canvas" aria-hidden="true"></canvas>
-
-          <div class="tombe-card">
-            <span class="c4-tag-pill c4-tag-pill--crimson">Франция · Испания · Зимний шансон</span>
-            <h2 class="tombe-title">Tombe la neige</h2>
-            <p class="tombe-sub">Снежная баллада</p>
-            <div class="tombe-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-
-          <div class="stage-cta-drawer tombe-cta-bar">
-            <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="tombe-la-neige">Старт / Пауза «Tombe la neige» (Space)</button>
-          </div>
-        </section>
-
-        <!-- ================= СЛАЙД 14 (CHALLENGE 4 · №5): СТИХ НА НЕМЕЦКОМ ================= -->
-        <section class="slide slide--c4-german" id="slide-c4-german" data-slide-index="13" data-title="Стих на немецком">
-          <img class="c4-bg-img" src="./public/images/c4-german-christmas.jpg" alt="Немецкая рождественская ярмарка с огоньками и ёлкой" />
-          <div class="c4-scrim c4-scrim--german" aria-hidden="true"></div>
-
-          <div class="german-card">
-            <span class="c4-tag-pill c4-tag-pill--gold">Weihnachten · Германия</span>
-            <h2 class="german-title">Frohe Weihnachten</h2>
-            <p class="german-sub">Новогоднее стихотворение на немецком языке</p>
-          </div>
-        </section>
-
-        <!-- ================= СЛАЙД 15 (CHALLENGE 4 · №6): WHAT'S THIS (ВИДЕО) ================= -->
-        <section class="slide slide--c4-video" id="slide-c4-whats-this" data-slide-index="14" data-title="What's This?">
-          <video
-            class="stage-video-player"
-            id="whats-this-video"
-            src="./public/video/whats-this.mp4"
-            preload="auto"
-            playsinline
-          ></video>
-
-          <div class="stage-cta-drawer video-cta-bar">
-            <button type="button" class="stage-pill-btn stage-pill-btn--gold" id="btn-whats-this-toggle">Старт / Пауза видео (Space)</button>
-            <button type="button" class="stage-pill-btn" id="btn-whats-this-restart">↺ Сначала</button>
-          </div>
-        </section>
-
-        <!-- ================= СЛАЙД 16: КАРАОКЕ — DECK THE HALLS (MP3+CDG SYNC) ================= -->
-        <section class="slide slide--karaoke slide--deck-karaoke" id="slide-c4-deck-halls" data-slide-index="15" data-title="Deck The Halls — Караоке">
-          <div class="karaoke-garland" aria-hidden="true">
-            <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
-              <path d="M-10,10 Q200,56 400,18 T800,18 T1210,10" fill="none" stroke="#d4a449" stroke-width="3" />
-              <circle cx="90" cy="31" r="9" fill="#c43648" />
-              <circle cx="195" cy="39" r="9" fill="#f7c948" />
-              <circle cx="305" cy="32" r="9" fill="#42b795" />
-              <circle cx="495" cy="30" r="9" fill="#c43648" />
-              <circle cx="600" cy="38" r="9" fill="#f7c948" />
-              <circle cx="705" cy="30" r="9" fill="#42b795" />
-              <circle cx="895" cy="32" r="9" fill="#c43648" />
-              <circle cx="1005" cy="38" r="9" fill="#f7c948" />
-              <circle cx="1110" cy="28" r="9" fill="#42b795" />
-            </svg>
-          </div>
-
-          <canvas class="karaoke-sparkles-canvas" id="deck-karaoke-sparkles" aria-hidden="true"></canvas>
-
-          <div class="karaoke-grid" id="deck-karaoke-stage">
-            <header class="karaoke-header">
-              <div class="karaoke-title-row">
-                <h2 class="karaoke-title">Deck The Halls</h2>
-              </div>
-            </header>
-
-            <div class="karaoke-window deck-window" id="deck-viewport" aria-live="polite">
-              <div class="karaoke-track" id="deck-lyrics">
-                <div class="liquid-lyrics-interlude" id="deck-interlude" aria-hidden="true">
-                  <span class="ll-interlude-dot"></span>
-                  <span class="ll-interlude-dot"></span>
-                  <span class="ll-interlude-dot"></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="stage-cta-drawer karaoke-cta-bar">
-              <button type="button" class="stage-pill-btn stage-pill-btn--gold" id="btn-deck-karaoke-toggle" data-bgm-trigger="deck-the-halls-karaoke">Старт / Пауза Deck The Halls (Space)</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= СЛАЙД 17: КИТАЙСКИЙ НОВЫЙ ГОД ================= -->
-        <section class="slide slide--cny" id="slide-7" data-slide-index="16" data-title="Chinese New Year">
+        <!-- ================= СЛАЙД 18: КИТАЙСКИЙ НОВЫЙ ГОД ================= -->
+        <section class="slide slide--cny" id="slide-7" data-slide-index="17" data-title="Chinese New Year">
           <canvas class="fireworks-canvas" id="fireworks-canvas" aria-hidden="true"></canvas>
 
           <div class="cny-frame" aria-hidden="true">
@@ -870,8 +862,8 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 18: СМЫСЛ КИТАЙСКОГО СТИХОТВОРЕНИЯ ================= -->
-        <section class="slide slide--poem" id="slide-8" data-slide-index="17" data-title="Смысл стихотворения">
+        <!-- ================= СЛАЙД 19: СМЫСЛ КИТАЙСКОГО СТИХОТВОРЕНИЯ ================= -->
+        <section class="slide slide--poem" id="slide-8" data-slide-index="18" data-title="Смысл стихотворения">
           <div class="poem-scroll">
             <div class="poem-scroll__roller poem-scroll__roller--top" aria-hidden="true"></div>
 
@@ -909,8 +901,8 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 19 (ПЕРЕД АКТОМ 5): СНЕГ КРУЖИТСЯ ================= -->
-        <section class="slide slide--karaoke slide--a5-sneg" id="slide-a5-sneg-kruzhitsya" data-slide-index="18" data-title="Снег кружится">
+        <!-- ================= СЛАЙД 20 (ПЕРЕД АКТОМ 5): СНЕГ КРУЖИТСЯ ================= -->
+        <section class="slide slide--karaoke slide--a5-sneg" id="slide-a5-sneg-kruzhitsya" data-slide-index="19" data-title="Снег кружится">
           <img class="c4-bg-img" src="./public/images/a5-sneg-kruzhitsya.jpg" alt="Заснеженная аллея с фонарями" />
           <div class="c4-scrim c4-scrim--a5-sneg" aria-hidden="true"></div>
           <canvas class="karaoke-sparkles-canvas" id="sneg-heavy-canvas" aria-hidden="true"></canvas>
@@ -941,8 +933,8 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 20 (АКТ 5): ВЫХОД ДЕДА МОРОЗА ================= -->
-        <section class="slide slide--a5-ded-moroz" id="slide-a5-ded-moroz" data-slide-index="19" data-title="Акт 5 · Дед Мороз">
+        <!-- ================= СЛАЙД 21 (АКТ 5): ВЫХОД ДЕДА МОРОЗА ================= -->
+        <section class="slide slide--a5-ded-moroz" id="slide-a5-ded-moroz" data-slide-index="20" data-title="Акт 5 · Дед Мороз">
           <img class="c4-bg-img" src="./public/images/a5-ded-moroz.jpg" alt="Силуэт Деда Мороза вдали за снежной аркой" />
           <div class="c4-scrim c4-scrim--ded-moroz" aria-hidden="true"></div>
           <canvas class="karaoke-sparkles-canvas" id="ded-moroz-sparkles" aria-hidden="true"></canvas>
@@ -952,8 +944,8 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 21 (АКТ 5): DIAMANT + ЗАЖЖЕНИЕ ЁЛКИ ================= -->
-        <section class="slide slide--a5-diamant" id="slide-a5-diamant" data-slide-index="20" data-title="Акт 5 · Diamant и ёлка">
+        <!-- ================= СЛАЙД 22 (АКТ 5): DIAMANT + ЗАЖЖЕНИЕ ЁЛКИ ================= -->
+        <section class="slide slide--a5-diamant" id="slide-a5-diamant" data-slide-index="21" data-title="Акт 5 · Diamant и ёлка">
           <img class="c4-bg-img" src="./public/images/a5-diamant-hall.jpg" alt="Праздничная зимняя площадь" />
           <div class="c4-scrim c4-scrim--diamant" aria-hidden="true"></div>
           <canvas class="karaoke-sparkles-canvas" id="diamant-sparkles" aria-hidden="true"></canvas>
@@ -971,85 +963,20 @@
             </div>
 
             <div class="diamant-tree-stage" id="diamant-tree-stage" role="button" tabindex="0" aria-label="Зажжение огней на ёлке (R)">
-              <svg class="diamant-tree-svg" viewBox="0 0 360 440">
-                <!-- Подставка и ствол -->
-                <rect x="158" y="376" width="44" height="44" rx="5" fill="#7c4128" />
-                <ellipse cx="180" cy="422" rx="95" ry="12" fill="rgba(24, 30, 56, 0.38)" />
-                <!-- Подарки под ёлкой -->
-                <rect x="92" y="380" width="46" height="36" rx="5" fill="#ae312e" />
-                <rect x="112" y="380" width="8" height="36" fill="#f7c948" />
-                <rect x="224" y="384" width="42" height="32" rx="5" fill="#42b795" />
-                <rect x="241" y="384" width="8" height="32" fill="#f7c948" />
-                <!-- Ярусы хвои -->
-                <polygon points="180,224 44,386 316,386" fill="#1d4d3e" />
-                <polygon points="180,152 64,308 296,308" fill="#235e4b" />
-                <polygon points="180,92 86,232 274,232" fill="#2a7059" />
-                <polygon points="180,46 116,154 244,154" fill="#328368" />
-                <!-- Гирлянды -->
-                <path d="M126,138 Q180,162 234,138" fill="none" stroke="#d4a449" stroke-width="3.5" class="tree-garland" />
-                <path d="M98,214 Q180,248 262,214" fill="none" stroke="#d4a449" stroke-width="3.5" class="tree-garland" />
-                <path d="M76,292 Q180,334 284,292" fill="none" stroke="#d4a449" stroke-width="4" class="tree-garland" />
-                <path d="M56,368 Q180,408 304,368" fill="none" stroke="#d4a449" stroke-width="4" class="tree-garland" />
-                <!-- Шары -->
-                <circle cx="152" cy="136" r="8" fill="#c43648" />
-                <circle cx="208" cy="140" r="7.5" fill="#d4a449" />
-                <circle cx="130" cy="208" r="9" fill="#d4a449" />
-                <circle cx="184" cy="220" r="9.5" fill="#c43648" />
-                <circle cx="236" cy="210" r="8.5" fill="#c43648" />
-                <circle cx="110" cy="296" r="10" fill="#c43648" />
-                <circle cx="166" cy="306" r="9.5" fill="#d4a449" />
-                <circle cx="246" cy="296" r="10" fill="#c43648" />
-                <circle cx="96" cy="364" r="10.5" fill="#d4a449" />
-                <circle cx="182" cy="374" r="11" fill="#c43648" />
-                <circle cx="264" cy="366" r="10" fill="#d4a449" />
-                <!-- Огоньки гирлянд (зажигаются при .is-tree-lit) -->
-                <g class="tree-bulbs">
-                  <circle class="tree-bulb" style="--b-idx:0" cx="180" cy="96" r="6" />
-                  <circle class="tree-bulb" style="--b-idx:1" cx="144" cy="144" r="6.5" />
-                  <circle class="tree-bulb" style="--b-idx:2" cx="180" cy="152" r="6.5" />
-                  <circle class="tree-bulb" style="--b-idx:3" cx="218" cy="144" r="6.5" />
-                  <circle class="tree-bulb" style="--b-idx:4" cx="114" cy="220" r="7" />
-                  <circle class="tree-bulb" style="--b-idx:5" cx="158" cy="232" r="7" />
-                  <circle class="tree-bulb" style="--b-idx:6" cx="204" cy="232" r="7" />
-                  <circle class="tree-bulb" style="--b-idx:7" cx="248" cy="220" r="7" />
-                  <circle class="tree-bulb" style="--b-idx:8" cx="92" cy="300" r="7.5" />
-                  <circle class="tree-bulb" style="--b-idx:9" cx="142" cy="316" r="7.5" />
-                  <circle class="tree-bulb" style="--b-idx:10" cx="192" cy="318" r="7.5" />
-                  <circle class="tree-bulb" style="--b-idx:11" cx="236" cy="312" r="7.5" />
-                  <circle class="tree-bulb" style="--b-idx:12" cx="272" cy="298" r="7.5" />
-                  <circle class="tree-bulb" style="--b-idx:13" cx="74" cy="374" r="8" />
-                  <circle class="tree-bulb" style="--b-idx:14" cx="128" cy="388" r="8" />
-                  <circle class="tree-bulb" style="--b-idx:15" cx="180" cy="392" r="8" />
-                  <circle class="tree-bulb" style="--b-idx:16" cx="232" cy="388" r="8" />
-                  <circle class="tree-bulb" style="--b-idx:17" cx="286" cy="374" r="8" />
-                </g>
-                <!-- Верхушка: Звезда -->
-                <g class="tree-star-top">
-                  <circle class="tree-star-glow" cx="180" cy="36" r="34" />
-                  <polygon points="180,6 188,26 210,26 192,38 199,59 180,46 161,59 168,38 150,26 172,26" />
-                </g>
-              </svg>
+              <div class="diamant-tree-wrap">
+                <div class="diamant-tree-shadow" aria-hidden="true"></div>
+                <img class="diamant-tree-img" src="./public/images/a5-diamant-tree.png" alt="Рождественская ёлка с шарами и подарками" />
+                <div class="diamant-star-aura" aria-hidden="true"></div>
+                <div class="diamant-tree-lights" id="diamant-tree-lights" aria-hidden="true"></div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 22: ФИНАЛ — КАРАОКЕ ================= -->
-        <section class="slide slide--karaoke slide--finale-karaoke" id="slide-9" data-slide-index="21" data-title="Финал — Караоке">
-          <!-- Гирлянда сверху на финале -->
-          <div class="karaoke-garland" aria-hidden="true">
-            <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
-              <path d="M-10,10 Q200,56 400,18 T800,18 T1210,10" fill="none" stroke="#d4a449" stroke-width="3" />
-              <circle cx="90" cy="31" r="9" fill="#f7c948" />
-              <circle cx="195" cy="39" r="9" fill="#c43648" />
-              <circle cx="305" cy="32" r="9" fill="#42b795" />
-              <circle cx="495" cy="30" r="9" fill="#f7c948" />
-              <circle cx="600" cy="38" r="9" fill="#c43648" />
-              <circle cx="705" cy="30" r="9" fill="#42b795" />
-              <circle cx="895" cy="32" r="9" fill="#f7c948" />
-              <circle cx="1005" cy="38" r="9" fill="#c43648" />
-              <circle cx="1110" cy="28" r="9" fill="#42b795" />
-            </svg>
-          </div>
+        <!-- ================= СЛАЙД 23: ФИНАЛ — КАРАОКЕ ================= -->
+        <section class="slide slide--karaoke slide--finale-karaoke" id="slide-9" data-slide-index="22" data-title="Финал — Караоке">
+          <img class="c4-bg-img" src="./public/images/finale-karaoke-bg.jpg" alt="Праздничная зимняя площадь с небесными фонариками и салютами" />
+          <div class="c4-scrim c4-scrim--finale" aria-hidden="true"></div>
 
           <canvas class="karaoke-sparkles-canvas" id="karaoke-sparkles-canvas" aria-hidden="true"></canvas>
 
@@ -1060,7 +987,7 @@
               </div>
             </header>
 
-            <div class="karaoke-window" id="karaoke-viewport" aria-live="polite">
+            <div class="karaoke-window finale-window" id="karaoke-viewport" aria-live="polite">
               <div class="karaoke-track" id="karaoke-lyrics">
                 <div class="liquid-lyrics-interlude" id="karaoke-interlude" aria-hidden="true">
                   <span class="ll-interlude-dot"></span>
@@ -1103,7 +1030,7 @@
             <div class="soundboard__meta-controls">
               <div class="sb-slide-nav">
                 <button type="button" class="dock-btn dock-btn--xs" id="btn-sb-prev-slide" aria-label="Предыдущий слайд">←</button>
-                <span class="sb-slide-name" id="sb-slide-name">01/22</span>
+                <span class="sb-slide-name" id="sb-slide-name">01/23</span>
                 <button type="button" class="dock-btn dock-btn--xs" id="btn-sb-next-slide" aria-label="Следующий слайд">→</button>
               </div>
               <label class="volume-control">
