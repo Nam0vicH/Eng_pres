@@ -279,7 +279,6 @@
 
             <div class="stage-cta-drawer portal-cta-bar">
               <button type="button" class="stage-pill-btn stage-pill-btn--gold" id="btn-portal-next">След. кадр (Space)</button>
-              <button type="button" class="stage-pill-btn" data-bgm-trigger="carol-of-the-bells">Carol of the Bells</button>
             </div>
           </div>
         </section>
@@ -344,7 +343,8 @@
           <canvas class="yaga-canvas" id="yaga-canvas" aria-hidden="true"></canvas>
 
           <div class="stage-cta-drawer yaga-cta-bar">
-            <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="baba-yaga-theme">Тема Бабы Яги (Space)</button>
+            <button type="button" class="stage-pill-btn stage-pill-btn--gold" data-bgm-trigger="baba-yaga-intro">Выход Бабы Яги (Space)</button>
+            <button type="button" class="stage-pill-btn" data-bgm-trigger="baba-yaga-theme">Тема Бабы Яги (B)</button>
             <button type="button" class="stage-pill-btn" id="btn-yaga-blackout">Свет гаснет (R)</button>
           </div>
         </section>
@@ -443,7 +443,7 @@
           </div>
         </section>
 
-        <!-- ================= СЛАЙД 6: УГАДАЙ МЕЛОДИЮ (4 ПОДАРОЧНЫЕ БИРКИ) ================= -->
+        <!-- ================= СЛАЙД 6: УГАДАЙ МЕЛОДИЮ (6 ПОДАРОЧНЫХ БИРОК) ================= -->
         <section class="slide slide--guess" id="slide-6" data-slide-index="6" data-title="Угадай мелодию">
           <!-- Бумажные флажки сверху -->
           <div class="guess-flags" aria-hidden="true">
@@ -549,6 +549,84 @@
                   </div>
                 </div>
               </div>
+
+              <div class="guess-col guess-col--4 track-btn" data-bgm="guess-track-4" data-track-idx="3" role="button" tabindex="0" aria-pressed="false">
+                <span class="guess-col__ribbon" aria-hidden="true"></span>
+                <span class="guess-col__hole" aria-hidden="true"></span>
+                <div class="guess-col__inner">
+                  <span class="guess-col__num">04</span>
+                  <div class="guess-col__middle">
+                    <div class="guess-col__emblem">
+                      <svg class="icon-note" viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                      </svg>
+                      <span class="col-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="guess-col__reveal">
+                      <span class="guess-col__song" data-song-title></span>
+                      <span class="guess-col__artist" data-song-artist></span>
+                    </div>
+                  </div>
+                  <div class="guess-col__footer">
+                    <span class="guess-col__label">ТРЕК 4</span>
+                    <button type="button" class="col-reveal-btn" data-reveal-track="3" title="Раскрыть песню (R)" aria-label="Раскрыть трек 4">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 5C6.48 5 1.9 8.43.46 13a1.5 1.5 0 0 0 0 .92C1.9 17.57 6.48 21 12 21s10.1-3.43 11.54-7.08a1.5 1.5 0 0 0 0-.92C22.1 8.43 17.52 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="guess-col guess-col--5 track-btn" data-bgm="guess-track-5" data-track-idx="4" role="button" tabindex="0" aria-pressed="false">
+                <span class="guess-col__ribbon" aria-hidden="true"></span>
+                <span class="guess-col__hole" aria-hidden="true"></span>
+                <div class="guess-col__inner">
+                  <span class="guess-col__num">05</span>
+                  <div class="guess-col__middle">
+                    <div class="guess-col__emblem">
+                      <svg class="icon-note" viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                      </svg>
+                      <span class="col-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="guess-col__reveal">
+                      <span class="guess-col__song" data-song-title></span>
+                      <span class="guess-col__artist" data-song-artist></span>
+                    </div>
+                  </div>
+                  <div class="guess-col__footer">
+                    <span class="guess-col__label">ТРЕК 5</span>
+                    <button type="button" class="col-reveal-btn" data-reveal-track="4" title="Раскрыть песню (R)" aria-label="Раскрыть трек 5">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 5C6.48 5 1.9 8.43.46 13a1.5 1.5 0 0 0 0 .92C1.9 17.57 6.48 21 12 21s10.1-3.43 11.54-7.08a1.5 1.5 0 0 0 0-.92C22.1 8.43 17.52 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="guess-col guess-col--6 track-btn" data-bgm="guess-track-6" data-track-idx="5" role="button" tabindex="0" aria-pressed="false">
+                <span class="guess-col__ribbon" aria-hidden="true"></span>
+                <span class="guess-col__hole" aria-hidden="true"></span>
+                <div class="guess-col__inner">
+                  <span class="guess-col__num">06</span>
+                  <div class="guess-col__middle">
+                    <div class="guess-col__emblem">
+                      <svg class="icon-note" viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                      </svg>
+                      <span class="col-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="guess-col__reveal">
+                      <span class="guess-col__song" data-song-title></span>
+                      <span class="guess-col__artist" data-song-artist></span>
+                    </div>
+                  </div>
+                  <div class="guess-col__footer">
+                    <span class="guess-col__label">ТРЕК 6</span>
+                    <button type="button" class="col-reveal-btn" data-reveal-track="5" title="Раскрыть песню (R)" aria-label="Раскрыть трек 6">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 5C6.48 5 1.9 8.43.46 13a1.5 1.5 0 0 0 0 .92C1.9 17.57 6.48 21 12 21s10.1-3.43 11.54-7.08a1.5 1.5 0 0 0 0-.92C22.1 8.43 17.52 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -576,10 +654,6 @@
             <header class="karaoke-header">
               <div class="karaoke-title-row">
                 <h2 class="karaoke-title">Last Christmas</h2>
-                <div class="lx-status-wrap">
-                  <span class="lx-cue-pill" id="lx-cue-pill">00:00 / 02:30</span>
-                  <span class="karaoke-status" id="lx-state-tag">ГОТОВО</span>
-                </div>
               </div>
             </header>
 
@@ -639,10 +713,6 @@
             <header class="karaoke-header">
               <div class="karaoke-title-row">
                 <h2 class="karaoke-title">Звенит январская вьюга</h2>
-                <div class="lx-status-wrap">
-                  <span class="lx-cue-pill" id="vyuga-cue-pill">00:00 / 03:02</span>
-                  <span class="karaoke-status" id="vyuga-state-tag">ГОТОВО</span>
-                </div>
               </div>
             </header>
 
@@ -758,10 +828,6 @@
             <header class="karaoke-header">
               <div class="karaoke-title-row">
                 <h2 class="karaoke-title">Deck The Halls</h2>
-                <div class="lx-status-wrap">
-                  <span class="lx-cue-pill" id="deck-cue-pill">00:00 / 01:31</span>
-                  <span class="karaoke-status" id="deck-state-tag">ГОТОВО</span>
-                </div>
               </div>
             </header>
 
@@ -856,10 +922,6 @@
                 <div class="tombe-wave a5-sneg-wave" aria-hidden="true">
                   <span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
-              </div>
-              <div class="lx-status-wrap sneg-status-wrap">
-                <span class="lx-cue-pill" id="sneg-cue-pill">00:00 / 03:57</span>
-                <span class="karaoke-status" id="sneg-state-tag">ГОТОВО</span>
               </div>
             </div>
 
@@ -995,10 +1057,6 @@
             <header class="karaoke-header">
               <div class="karaoke-title-row">
                 <h2 class="karaoke-title">We Wish You a Merry Christmas</h2>
-                <div class="lx-status-wrap">
-                  <span class="lx-cue-pill" id="karaoke-cue-pill">00:00 / 01:20</span>
-                  <span class="karaoke-status" id="karaoke-state-tag">ГОТОВО</span>
-                </div>
               </div>
             </header>
 
@@ -1067,8 +1125,8 @@
               <span class="sb-group__label">Саундтреки</span>
               <div class="sb-buttons">
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-deck-the-halls" data-bgm="deck-the-halls-cover">Deck The Halls (Cover)</button>
-                <button type="button" class="dock-btn sb-btn--bgm" id="btn-carol-of-the-bells" data-bgm="carol-of-the-bells">Carol of the Bells</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-sam-brown-stop" data-bgm="sam-brown-stop">Sam Brown — Stop!</button>
+                <button type="button" class="dock-btn sb-btn--bgm" id="btn-baba-yaga-intro" data-bgm="baba-yaga-intro">Баба Яга (Вход)</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-baba-yaga-theme" data-bgm="baba-yaga-theme">Тема Бабы Яги</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-french-song" data-bgm="ca-narrive-quaux-autres">Ça n'arrive qu'aux autres</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-last-christmas" data-bgm="last-christmas">Last Christmas</button>
@@ -1079,7 +1137,7 @@
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-sneg-track" data-bgm="sneg-kruzhitsya">Снег кружится</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-diamant-track" data-bgm="diamant">Diamant</button>
                 <button type="button" class="dock-btn sb-btn--bgm" id="btn-we-wish-karaoke" data-bgm="we-wish-karaoke">We Wish (Финал)</button>
-                <button type="button" class="dock-btn" id="btn-sb-bells" title="Звон колокольчиков (B)">🔔 Колокольчики (B)</button>
+                <button type="button" class="dock-btn" id="btn-sb-bells" title="Звон колокольчиков (на слайде Деда Мороза: B / Space)">🔔 Колокольчики</button>
                 <button type="button" class="dock-btn dock-btn--stop" id="btn-stop-bgm">Стоп (M)</button>
               </div>
             </div>
@@ -1099,7 +1157,7 @@
             <div class="help-row"><kbd>Space</kbd><span>Переключить фразу / шаг слайда</span></div>
             <div class="help-row"><kbd>1</kbd>–<kbd>9</kbd><span>Треки шоу (1–9)</span></div>
             <div class="help-row"><kbd>R</kbd><span>Свет / звезда / ёлка / ответ</span></div>
-            <div class="help-row"><kbd>B</kbd><span>Звон колокольчиков (SFX)</span></div>
+            <div class="help-row"><kbd>B</kbd><span>Баба Яга: тема · Д. Мороз: бубенцы</span></div>
             <div class="help-row"><kbd>M</kbd><span>Плавный стоп музыки (1.2с)</span></div>
             <div class="help-row"><kbd>S</kbd><span>Открыть / закрыть пульт</span></div>
             <div class="help-row"><kbd>C</kbd><span>Кнопки на слайдах вкл/выкл</span></div>
