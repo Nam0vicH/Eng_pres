@@ -9,6 +9,9 @@
     heroCycleMs: 7000,
     audioFadeSeconds: 1.2,
     guessExcerptMs: 8000,
+    trackVolumeScale: {
+      "chinese-new-year": 0.7,
+    },
 
     backgrounds: [],
 
@@ -1145,7 +1148,7 @@
           }
           this.pendingAutoplayUnlock = null;
 
-          this.rampHtmlAudioVolume(pending.audio, pending.audio.volume, this.bgmVolume, Math.round(SHOW_CONFIG.audioFadeSeconds * 1000));
+          this.rampHtmlAudioVolume(pending.audio, pending.audio.volume, this.getTargetVolume(pending.trackId), Math.round(SHOW_CONFIG.audioFadeSeconds * 1000));
 
           updateAudioUI(pending.trackId, `MP3: ${pending.trackId}.mp3`);
 
@@ -1163,13 +1166,18 @@
 
 
 
+    getTargetVolume(trackId = this.activeBgmId) {
+      const scale = SHOW_CONFIG.trackVolumeScale?.[trackId] ?? 1;
+      return Math.max(0, Math.min(1, this.bgmVolume * scale));
+    }
+
     setBgmVolume(val) {
 
       this.bgmVolume = Math.max(0, Math.min(1, Number(val)));
 
       if (this.activeHtmlAudio && !this.htmlFadeRafs.has(this.activeHtmlAudio)) {
 
-        this.activeHtmlAudio.volume = this.bgmVolume;
+        this.activeHtmlAudio.volume = this.getTargetVolume(this.activeBgmId);
 
       }
 
@@ -1283,7 +1291,7 @@
         playPromise.then(() => {
           if (this.activeBgmId !== trackId || this.activeHtmlAudio !== htmlAudio) return;
           this.pendingAutoplayUnlock = null;
-          this.rampHtmlAudioVolume(htmlAudio, htmlAudio.volume, this.bgmVolume, fadeMs);
+          this.rampHtmlAudioVolume(htmlAudio, htmlAudio.volume, this.getTargetVolume(trackId), fadeMs);
           scheduleExcerptStop();
           updateAudioUI(trackId, isExcerpt ? `Отрывок (8с): ${trackId}.mp3` : `MP3: ${trackId}.mp3`);
           if (syncedCtrl) syncedCtrl.syncLoop(true);
@@ -1298,7 +1306,7 @@
           }
         });
       } else {
-        this.rampHtmlAudioVolume(htmlAudio, htmlAudio.volume, this.bgmVolume, fadeMs);
+        this.rampHtmlAudioVolume(htmlAudio, htmlAudio.volume, this.getTargetVolume(trackId), fadeMs);
         scheduleExcerptStop();
         updateAudioUI(trackId, isExcerpt ? `Отрывок (8с): ${trackId}.mp3` : `MP3: ${trackId}.mp3`);
         if (syncedCtrl) syncedCtrl.syncLoop(true);
