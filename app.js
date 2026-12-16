@@ -26,104 +26,12 @@
       "guess-track-6": "./public/audio/guess-happy-new-year.mp3",
       "last-christmas": "./public/audio/last-christmas.mp3",
       "dance-battle": "./public/audio/dance-battle.mp3",
-      "zvenit-yanvarskaya-vyuga": "./public/audio/zvenit-yanvarskaya-vyuga.mp3",
       "tombe-la-neige": "./public/audio/tombe-la-neige.mp3",
       "deck-the-halls-karaoke": "./public/audio/deck-the-halls-karaoke.mp3",
+      "chinese-new-year": "./public/audio/chinese-new-year.mp3",
       "we-wish-karaoke": "./public/audio/we-wish-karaoke.mp3",
       "sneg-kruzhitsya": "./public/audio/sneg-kruzhitsya.mp3",
       "diamant": "./public/audio/diamant.mp3",
-    },
-
-    deckHallsKaraoke: {
-      totalLabel: "01:06",
-      fadeOutStartSec: 64.5,
-      hardEndSec: 66.2,
-      breaks: [
-        { startSec: 0, endSec: 6.85, label: "Вступление", dotStartSec: 0, dotEndSec: 6.85 },
-        { startSec: 14.35, endSec: 22.35, label: "Оркестровая связка", dotStartSec: 14.35, dotEndSec: 22.35, centerIdx: 4 },
-        { startSec: 39.08, endSec: 51.75, label: "Проигрыш", dotStartSec: 39.08, dotEndSec: 51.75, centerIdx: 11 },
-        { startSec: 64.50, endSec: 66.20, label: "Финал", dotStartSec: 64.50, dotEndSec: 66.20, centerIdx: 14 },
-      ],
-      lines: [
-        { tag: "Куплет 1", startSec: 6.85, endSec: 8.22, text: "Deck the halls with boughs of holly" },
-        { startSec: 8.25, endSec: 10.45, text: "Fa la la la la, la la la la" },
-        { startSec: 11.25, endSec: 12.62, text: "'Tis the season to be jolly" },
-        { startSec: 12.65, endSec: 14.35, text: "Fa la la la la, la la la la" },
-
-        { tag: "Куплет 2", startSec: 22.35, endSec: 25.20, text: "Deck the halls with boughs of holly" },
-        { startSec: 26.25, endSec: 27.90, text: "'Tis the season to be jolly" },
-        { startSec: 27.95, endSec: 29.65, text: "Fa la la la la, la la la la" },
-        { startSec: 30.70, endSec: 32.45, text: "Don we now our gay apparel" },
-        { startSec: 32.50, endSec: 34.35, text: "Fa la la, la la la, la la la" },
-        { startSec: 35.15, endSec: 37.55, text: "Troll the ancient Yuletide carol" },
-        { startSec: 37.65, endSec: 39.08, text: "Fa la la la la, la la la la" },
-
-        { tag: "Финал", startSec: 51.75, endSec: 54.00, text: "Sing we joyous, all together" },
-        { startSec: 54.05, endSec: 56.55, text: "Fa la la la la, la la la la" },
-        { startSec: 57.55, endSec: 60.45, text: "Heedless of the wind and weather" },
-        { startSec: 60.60, endSec: 64.45, text: "Fa la la la la, la la la la!" },
-      ],
-    },
-
-    zvenitVyuga: {
-      totalLabel: "03:03",
-      fadeOutStartSec: 180.0,
-      hardEndSec: 182.5,
-      breaks: [
-        { startSec: 0, endSec: 10.11, label: "Вступление", dotStartSec: 0.49, dotEndSec: 10.11 },
-      ],
-      lines: [
-        { tag: "Куплет 1", startSec: 10.11, endSec: 12.72, text: "С любовью встретиться", words: [{ text: "С", startSec: 10.11, endSec: 10.15 }, { text: "любовью", startSec: 10.15, endSec: 11.18 }, { text: "встретиться", startSec: 11.31, endSec: 12.72 }] },
-        { startSec: 13.18, endSec: 15.67, text: "проблема трудная.", words: [{ text: "проблема", startSec: 13.18, endSec: 14.34 }, { text: "трудная.", startSec: 14.34, endSec: 15.67 }] },
-        { startSec: 16.26, endSec: 18.63, text: "Планета вертится", words: [{ text: "Планета", startSec: 16.26, endSec: 17.41 }, { text: "вертится", startSec: 17.41, endSec: 18.63 }] },
-        { startSec: 18.95, endSec: 21.69, text: "круглая, круглая.", words: [{ text: "круглая,", startSec: 18.95, endSec: 20.15 }, { text: "круглая.", startSec: 20.54, endSec: 21.69 }] },
-        { startSec: 22.41, endSec: 24.69, text: "Летит планета вдаль", words: [{ text: "Летит", startSec: 22.41, endSec: 23.18 }, { text: "планета", startSec: 23.18, endSec: 24.14 }, { text: "вдаль", startSec: 24.14, endSec: 24.69 }] },
-        { startSec: 25.44, endSec: 27.71, text: "сквозь суматоху дней,", words: [{ text: "сквозь", startSec: 25.44, endSec: 26.07 }, { text: "суматоху", startSec: 26.07, endSec: 27.22 }, { text: "дней,", startSec: 27.22, endSec: 27.71 }] },
-        { startSec: 28.42, endSec: 31.03, text: "Нелегко, нелегко", words: [{ text: "Нелегко,", startSec: 28.42, endSec: 29.38 }, { text: "нелегко", startSec: 29.86, endSec: 31.03 }] },
-        { startSec: 31.64, endSec: 34.01, text: "полюбить на ней.", words: [{ text: "полюбить", startSec: 31.64, endSec: 32.57 }, { text: "на", startSec: 32.8, endSec: 33.44 }, { text: "ней.", startSec: 33.57, endSec: 34.01 }] },
-        { tag: "Припев 1", startSec: 36.55, endSec: 39.07, text: "Звенит январская вьюга,", words: [{ text: "Звенит", startSec: 36.55, endSec: 37.03 }, { text: "январская", startSec: 37.03, endSec: 38.18 }, { text: "вьюга,", startSec: 38.18, endSec: 39.07 }] },
-        { startSec: 39.48, endSec: 42.13, text: "и ливни хлещут упруго,", words: [{ text: "и", startSec: 39.48, endSec: 39.67 }, { text: "ливни", startSec: 39.67, endSec: 40.49 }, { text: "хлещут", startSec: 40.49, endSec: 41.07 }, { text: "упруго,", startSec: 41.07, endSec: 42.13 }] },
-        { startSec: 42.56, endSec: 45.26, text: "И звёзды мчатся по кругу,", words: [{ text: "И", startSec: 42.56, endSec: 42.75 }, { text: "звёзды", startSec: 42.75, endSec: 43.52 }, { text: "мчатся", startSec: 43.52, endSec: 44.14 }, { text: "по", startSec: 44.14, endSec: 44.34 }, { text: "кругу,", startSec: 44.34, endSec: 45.26 }] },
-        { startSec: 45.35, endSec: 48.44, text: "и шумят города.", words: [{ text: "и", startSec: 45.35, endSec: 45.68 }, { text: "шумят", startSec: 45.68, endSec: 46.84 }, { text: "города.", startSec: 46.84, endSec: 48.44 }] },
-        { startSec: 48.76, endSec: 51.49, text: "Не видят люди друг друга,", words: [{ text: "Не", startSec: 48.76, endSec: 48.9 }, { text: "видят", startSec: 48.9, endSec: 49.72 }, { text: "люди", startSec: 49.72, endSec: 50.3 }, { text: "друг", startSec: 50.3, endSec: 50.49 }, { text: "друга,", startSec: 50.49, endSec: 51.49 }] },
-        { startSec: 51.84, endSec: 54.5, text: "проходят мимо друг друга,", words: [{ text: "проходят", startSec: 51.84, endSec: 52.8 }, { text: "мимо", startSec: 52.8, endSec: 53.37 }, { text: "друг", startSec: 53.37, endSec: 53.61 }, { text: "друга,", startSec: 53.61, endSec: 54.5 }] },
-        { startSec: 54.96, endSec: 57.56, text: "Теряют люди друг друга,", words: [{ text: "Теряют", startSec: 54.96, endSec: 55.87 }, { text: "люди", startSec: 55.87, endSec: 56.45 }, { text: "друг", startSec: 56.45, endSec: 56.64 }, { text: "друга,", startSec: 56.64, endSec: 57.56 }] },
-        { startSec: 57.65, endSec: 62.77, text: "А потом не найдут никогда.", words: [{ text: "А", startSec: 57.65, endSec: 57.94 }, { text: "потом", startSec: 57.94, endSec: 58.68 }, { text: "не", startSec: 59.14, endSec: 59.43 }, { text: "найдут", startSec: 59.43, endSec: 60.17 }, { text: "никогда.", startSec: 60.63, endSec: 62.77 }] },
-        { tag: "Куплет 2", startSec: 63.18, endSec: 65.8, text: "В любви ещё одна", words: [{ text: "В", startSec: 63.18, endSec: 63.23 }, { text: "любви", startSec: 63.23, endSec: 63.95 }, { text: "ещё", startSec: 63.95, endSec: 64.62 }, { text: "одна", startSec: 64.62, endSec: 65.8 }] },
-        { startSec: 66.26, endSec: 68.75, text: "задача сложная.", words: [{ text: "задача", startSec: 66.26, endSec: 67.41 }, { text: "сложная.", startSec: 67.41, endSec: 68.75 }] },
-        { startSec: 69.34, endSec: 71.71, text: "Найдёшь, а вдруг она", words: [{ text: "Найдёшь,", startSec: 69.34, endSec: 70.11 }, { text: "а", startSec: 70.11, endSec: 70.49 }, { text: "вдруг", startSec: 70.49, endSec: 70.87 }, { text: "она", startSec: 70.87, endSec: 71.71 }] },
-        { startSec: 72.03, endSec: 74.77, text: "ложная, ложная?", words: [{ text: "ложная,", startSec: 72.03, endSec: 73.23 }, { text: "ложная?", startSec: 73.61, endSec: 74.77 }] },
-        { startSec: 75.49, endSec: 77.91, text: "Найдёшь обманную,", words: [{ text: "Найдёшь", startSec: 75.49, endSec: 76.26 }, { text: "обманную,", startSec: 76.26, endSec: 77.91 }] },
-        { startSec: 78.52, endSec: 80.79, text: "но в суматохе дней", words: [{ text: "но", startSec: 78.52, endSec: 78.99 }, { text: "в", startSec: 79.14, endSec: 79.19 }, { text: "суматохе", startSec: 79.19, endSec: 80.3 }, { text: "дней", startSec: 80.3, endSec: 80.79 }] },
-        { startSec: 81.5, endSec: 84.1, text: "Нелегко, нелегко", words: [{ text: "Нелегко,", startSec: 81.5, endSec: 82.46 }, { text: "нелегко", startSec: 82.94, endSec: 84.1 }] },
-        { startSec: 84.72, endSec: 87.14, text: "разобраться в ней.", words: [{ text: "разобраться", startSec: 84.72, endSec: 86.52 }, { text: "в", startSec: 86.64, endSec: 86.69 }, { text: "ней.", startSec: 86.69, endSec: 87.14 }] },
-        { tag: "Припев 2", startSec: 89.62, endSec: 92.14, text: "Звенит январская вьюга,", words: [{ text: "Звенит", startSec: 89.62, endSec: 90.11 }, { text: "январская", startSec: 90.11, endSec: 91.26 }, { text: "вьюга,", startSec: 91.26, endSec: 92.14 }] },
-        { startSec: 92.56, endSec: 95.21, text: "и ливни хлещут упруго,", words: [{ text: "и", startSec: 92.56, endSec: 92.75 }, { text: "ливни", startSec: 92.75, endSec: 93.57 }, { text: "хлещут", startSec: 93.57, endSec: 94.14 }, { text: "упруго,", startSec: 94.14, endSec: 95.21 }] },
-        { startSec: 95.63, endSec: 98.34, text: "И звёзды мчатся по кругу,", words: [{ text: "И", startSec: 95.63, endSec: 95.83 }, { text: "звёзды", startSec: 95.83, endSec: 96.6 }, { text: "мчатся", startSec: 96.6, endSec: 97.22 }, { text: "по", startSec: 97.22, endSec: 97.41 }, { text: "кругу,", startSec: 97.41, endSec: 98.34 }] },
-        { startSec: 98.42, endSec: 101.52, text: "и шумят города.", words: [{ text: "и", startSec: 98.42, endSec: 98.76 }, { text: "шумят", startSec: 98.76, endSec: 99.91 }, { text: "города.", startSec: 99.91, endSec: 101.52 }] },
-        { startSec: 101.84, endSec: 104.56, text: "Не видят люди друг друга,", words: [{ text: "Не", startSec: 101.84, endSec: 101.98 }, { text: "видят", startSec: 101.98, endSec: 102.8 }, { text: "люди", startSec: 102.8, endSec: 103.37 }, { text: "друг", startSec: 103.37, endSec: 103.57 }, { text: "друга,", startSec: 103.57, endSec: 104.56 }] },
-        { startSec: 104.91, endSec: 107.58, text: "проходят мимо друг друга,", words: [{ text: "проходят", startSec: 104.91, endSec: 105.87 }, { text: "мимо", startSec: 105.87, endSec: 106.45 }, { text: "друг", startSec: 106.45, endSec: 106.69 }, { text: "друга,", startSec: 106.69, endSec: 107.58 }] },
-        { startSec: 108.04, endSec: 110.64, text: "Теряют люди друг друга,", words: [{ text: "Теряют", startSec: 108.04, endSec: 108.95 }, { text: "люди", startSec: 108.95, endSec: 109.53 }, { text: "друг", startSec: 109.53, endSec: 109.72 }, { text: "друга,", startSec: 109.72, endSec: 110.64 }] },
-        { startSec: 110.73, endSec: 116.17, text: "А потом не найдут никогда.", words: [{ text: "А", startSec: 110.73, endSec: 111.02 }, { text: "потом", startSec: 111.02, endSec: 111.75 }, { text: "не", startSec: 112.22, endSec: 112.51 }, { text: "найдут", startSec: 112.51, endSec: 113.24 }, { text: "никогда.", startSec: 113.71, endSec: 116.17 }] },
-        { tag: "Куплет 3", startSec: 116.26, endSec: 118.88, text: "А где-то есть моя", words: [{ text: "А", startSec: 116.26, endSec: 116.69 }, { text: "где-то", startSec: 116.69, endSec: 117.33 }, { text: "есть", startSec: 117.46, endSec: 117.7 }, { text: "моя", startSec: 117.7, endSec: 118.88 }] },
-        { startSec: 119.34, endSec: 121.82, text: "любовь сердечная,", words: [{ text: "любовь", startSec: 119.34, endSec: 120.15 }, { text: "сердечная,", startSec: 120.15, endSec: 121.82 }] },
-        { startSec: 122.41, endSec: 124.78, text: "Неповторимая,", words: [{ text: "Неповторимая,", startSec: 122.41, endSec: 124.78 }] },
-        { startSec: 125.11, endSec: 127.85, text: "вечная, вечная.", words: [{ text: "вечная,", startSec: 125.11, endSec: 126.31 }, { text: "вечная.", startSec: 126.69, endSec: 127.85 }] },
-        { startSec: 128.57, endSec: 130.99, text: "Её давно ищу,", words: [{ text: "Её", startSec: 128.57, endSec: 129.34 }, { text: "давно", startSec: 129.34, endSec: 129.91 }, { text: "ищу,", startSec: 129.91, endSec: 130.99 }] },
-        { startSec: 131.6, endSec: 133.87, text: "но в суматохе дней", words: [{ text: "но", startSec: 131.6, endSec: 132.06 }, { text: "в", startSec: 132.22, endSec: 132.27 }, { text: "суматохе", startSec: 132.27, endSec: 133.37 }, { text: "дней", startSec: 133.37, endSec: 133.87 }] },
-        { startSec: 134.58, endSec: 137.18, text: "Нелегко, нелегко", words: [{ text: "Нелегко,", startSec: 134.58, endSec: 135.54 }, { text: "нелегко", startSec: 136.02, endSec: 137.18 }] },
-        { startSec: 137.8, endSec: 140.21, text: "повстречаться с ней.", words: [{ text: "повстречаться", startSec: 137.8, endSec: 139.59 }, { text: "с", startSec: 139.72, endSec: 139.77 }, { text: "ней.", startSec: 139.77, endSec: 140.21 }] },
-        { tag: "Финал", startSec: 142.7, endSec: 145.22, text: "Звенит январская вьюга,", words: [{ text: "Звенит", startSec: 142.7, endSec: 143.18 }, { text: "январская", startSec: 143.18, endSec: 144.34 }, { text: "вьюга,", startSec: 144.34, endSec: 145.22 }] },
-        { startSec: 145.63, endSec: 148.28, text: "а ливни хлещут упруго,", words: [{ text: "а", startSec: 145.63, endSec: 145.83 }, { text: "ливни", startSec: 145.83, endSec: 146.64 }, { text: "хлещут", startSec: 146.64, endSec: 147.22 }, { text: "упруго,", startSec: 147.22, endSec: 148.28 }] },
-        { startSec: 148.71, endSec: 151.42, text: "И звёзды мчатся по кругу,", words: [{ text: "И", startSec: 148.71, endSec: 148.9 }, { text: "звёзды", startSec: 148.9, endSec: 149.67 }, { text: "мчатся", startSec: 149.67, endSec: 150.3 }, { text: "по", startSec: 150.3, endSec: 150.49 }, { text: "кругу,", startSec: 150.49, endSec: 151.42 }] },
-        { startSec: 151.5, endSec: 154.59, text: "и шумят города.", words: [{ text: "и", startSec: 151.5, endSec: 151.84 }, { text: "шумят", startSec: 151.84, endSec: 152.99 }, { text: "города.", startSec: 152.99, endSec: 154.59 }] },
-        { startSec: 154.91, endSec: 157.64, text: "Не видят люди друг друга,", words: [{ text: "Не", startSec: 154.91, endSec: 155.06 }, { text: "видят", startSec: 155.06, endSec: 155.87 }, { text: "люди", startSec: 155.87, endSec: 156.45 }, { text: "друг", startSec: 156.45, endSec: 156.64 }, { text: "друга,", startSec: 156.64, endSec: 157.64 }] },
-        { startSec: 157.99, endSec: 160.65, text: "проходят мимо друг друга,", words: [{ text: "проходят", startSec: 157.99, endSec: 158.95 }, { text: "мимо", startSec: 158.95, endSec: 159.53 }, { text: "друг", startSec: 159.53, endSec: 159.77 }, { text: "друга,", startSec: 159.77, endSec: 160.65 }] },
-        { startSec: 161.11, endSec: 163.71, text: "Теряют люди друг друга,", words: [{ text: "Теряют", startSec: 161.11, endSec: 162.03 }, { text: "люди", startSec: 162.03, endSec: 162.61 }, { text: "друг", startSec: 162.61, endSec: 162.8 }, { text: "друга,", startSec: 162.8, endSec: 163.71 }] },
-        { startSec: 163.81, endSec: 166.32, text: "А потом не найдут", words: [{ text: "А", startSec: 163.81, endSec: 164.1 }, { text: "потом", startSec: 164.1, endSec: 164.83 }, { text: "не", startSec: 165.3, endSec: 165.59 }, { text: "найдут", startSec: 165.59, endSec: 166.32 }] },
-        { startSec: 166.93, endSec: 169.85, text: "никогда, никогда,", words: [{ text: "никогда,", startSec: 166.93, endSec: 168.42 }, { text: "никогда,", startSec: 168.42, endSec: 169.85 }] },
-        { startSec: 169.91, endSec: 175.37, text: "А потом не найдут никогда.", words: [{ text: "А", startSec: 169.91, endSec: 170.25 }, { text: "потом", startSec: 170.25, endSec: 171.45 }, { text: "не", startSec: 171.45, endSec: 171.69 }, { text: "найдут", startSec: 171.69, endSec: 172.94 }, { text: "никогда.", startSec: 172.94, endSec: 175.37 }] },
-      ],
     },
 
     lastChristmas: {
@@ -194,12 +102,12 @@
     ],
 
     guessTracks: [
-      { id: "guess-track-1", num: "01", title: "Jingle Bells", artist: "Отрывок · 8 сек" },
-      { id: "guess-track-2", num: "02", title: "We Wish You a Merry Christmas", artist: "Отрывок · 8 сек" },
-      { id: "guess-track-3", num: "03", title: "В лесу родилась елочка", artist: "Отрывок · 8 сек" },
-      { id: "guess-track-4", num: "04", title: "All I Want for Christmas Is You", artist: "Mariah Carey · 8 сек" },
-      { id: "guess-track-5", num: "05", title: "Let It Snow! Let It Snow! Let It Snow!", artist: "Dean Martin · 8 сек" },
-      { id: "guess-track-6", num: "06", title: "Happy New Year", artist: "ABBA · 8 сек" },
+      { id: "guess-track-1", num: "01", title: "Jingle Bells", artist: "Clip · 8 sec" },
+      { id: "guess-track-2", num: "02", title: "We Wish You a Merry Christmas", artist: "Clip · 8 sec" },
+      { id: "guess-track-3", num: "03", title: "В лесу родилась елочка", artist: "Clip · 8 sec" },
+      { id: "guess-track-4", num: "04", title: "All I Want for Christmas Is You", artist: "Mariah Carey · 8 sec" },
+      { id: "guess-track-5", num: "05", title: "Let It Snow! Let It Snow! Let It Snow!", artist: "Dean Martin · 8 sec" },
+      { id: "guess-track-6", num: "06", title: "Happy New Year", artist: "ABBA · 8 sec" },
     ],
 
     weWishKaraoke: {
@@ -386,7 +294,7 @@
       return SHOW_CONFIG.guessTracks.map((t) => `${t.num}: ${t.title}`).join(" · ");
     }
     if (sid === "slide-c4-french-poem") return "Заставка для чтеца · Стихотворение на французском языке";
-    if (sid === "slide-c4-deck-halls") return "Space — Старт / Пауза караоке Deck The Halls";
+    if (sid === "slide-c4-deck-halls") return "Space — Старт / Стоп Deck The Halls";
     if (sid === "slide-c4-space") return "Сценка Space Restaurant · → для перехода дальше";
     if (sid === "slide-last-christmas") return "Space / 6 — Старт / Пауза караоке Last Christmas";
     if (sid === "slide-dance-battle") return "Space / 7 — Нарезка Macarena / Jerusalema · R — свет арены";
@@ -394,7 +302,8 @@
     if (sid === "slide-c4-german") return "Заставка для чтеца · Новогоднее стихотворение на немецком языке";
     if (sid === "slide-c4-whats-this") return "Space — Старт / Пауза видео «What's This?»";
     if (sid === "slide-c4-english-poem") return "Заставка для чтеца · Стихотворение на английском языке";
-    if (sid === "slide-c4-vyuga") return "Space / 8 — Старт / Пауза «Звенит январская вьюга»";
+    if (sid === "slide-c4-vyuga") return "Текст песни «Звенит январская вьюга» · → для перехода дальше";
+    if (sid === "slide-cny-poem") return "B — музыка Китайский Новый год · → для перехода дальше";
     if (sid === "slide-a5-sneg-kruzhitsya") return "Space — «Снег кружится» · усиленный снегопад";
     if (sid === "slide-a5-ded-moroz") return "Space / B — звон колокольчиков (Выход Деда Мороза)";
     if (sid === "slide-a5-diamant") return "Space — Diamant · R — зажечь огни на ёлке";
@@ -1225,10 +1134,15 @@
 
         }
 
-        if (e?.code === "Space" && currentSlideId() === "slide-1") return;
+        if (e?.code === "KeyM" || (e?.code === "Space" && currentSlideId() === "slide-1")) return;
 
         pending.audio.play().then(() => {
-
+          if (this.activeBgmId !== pending.trackId || this.activeHtmlAudio !== pending.audio) {
+            pending.audio.pause();
+            pending.audio.currentTime = 0;
+            this.pendingAutoplayUnlock = null;
+            return;
+          }
           this.pendingAutoplayUnlock = null;
 
           this.rampHtmlAudioVolume(pending.audio, pending.audio.volume, this.bgmVolume, Math.round(SHOW_CONFIG.audioFadeSeconds * 1000));
@@ -1311,13 +1225,13 @@
         if (gIdx !== -1) lastGuessTrackIndex = gIdx;
       }
       const syncedCtrl = typeof syncedKaraokes !== "undefined" ? syncedKaraokes.get(trackId) : null;
-      const isOneShot = isExcerpt || Boolean(syncedCtrl) || trackId === "dance-battle" || trackId === "baba-yaga-intro";
+      const shouldLoop = trackId === "deck-the-halls-cover";
       if (!htmlAudio) {
         htmlAudio = new Audio();
         htmlAudio.preload = "auto";
-        htmlAudio.loop = !isOneShot;
+        htmlAudio.loop = shouldLoop;
         htmlAudio.src = src;
-        if (trackId === "dance-battle" || trackId === "baba-yaga-intro") {
+        if (!shouldLoop && !syncedCtrl) {
           htmlAudio.onended = () => {
             if (this.activeBgmId === trackId) this.stopBgm(false, false);
           };
@@ -1627,7 +1541,7 @@
   function renderQuizQuestion() {
     if (!quizQuestionEl || !quizCounter) return;
     const item = SHOW_CONFIG.quizQuestions[quizIndex];
-    quizCounter.textContent = `Вопрос ${pad2(quizIndex + 1)} / ${pad2(SHOW_CONFIG.quizQuestions.length)}`;
+    quizCounter.textContent = `Question ${pad2(quizIndex + 1)} / ${pad2(SHOW_CONFIG.quizQuestions.length)}`;
     quizSegments.forEach((seg, i) => {
       seg.classList.toggle("is-current", i === quizIndex);
       seg.classList.toggle("is-filled", i < quizIndex);
@@ -1854,11 +1768,6 @@
         { label: "Macarena (Красный)", active: battleSideMode === "warm", run: () => setBattleSideMode("warm") },
         { label: "Jerusalema (Бирюза)", active: battleSideMode === "cool", run: () => setBattleSideMode("cool") },
       ],
-      "slide-c4-vyuga": [
-        { label: "Старт / Пауза «Январская вьюга» (Space)", bgm: "zvenit-yanvarskaya-vyuga", primary: true },
-        { label: "↺ Сначала", run: () => (isControllerWindow ? sendCommandToProjector({ action: "restart-synced", trackId: "zvenit-yanvarskaya-vyuga" }) : syncedKaraokes.get("zvenit-yanvarskaya-vyuga")?.restart()) },
-        { label: "■ Стоп (M)", run: () => audioEngine.stopBgm(false, true) },
-      ],
       "slide-c4-tombe": [
         { label: "Tombe la neige (Space)", bgm: "tombe-la-neige", primary: true },
         { label: "■ Стоп (M)", run: () => audioEngine.stopBgm(false, true) },
@@ -1869,8 +1778,11 @@
         { label: "■ Стоп видео", run: () => (isControllerWindow ? sendCommandToProjector({ action: "video-stop" }) : stopWhatsThisVideo()) },
       ],
       "slide-c4-deck-halls": [
-        { label: "Старт / Пауза Deck The Halls (Space)", bgm: "deck-the-halls-karaoke", primary: true },
-        { label: "↺ Сначала", run: () => (isControllerWindow ? sendCommandToProjector({ action: "restart-synced", trackId: "deck-the-halls-karaoke" }) : syncedKaraokes.get("deck-the-halls-karaoke")?.restart()) },
+        { label: "Старт / Стоп Deck The Halls (Space)", bgm: "deck-the-halls-karaoke", primary: true },
+        { label: "■ Стоп (M)", run: () => audioEngine.stopBgm(false, true) },
+      ],
+      "slide-cny-poem": [
+        { label: "Китайский Новый год (B)", bgm: "chinese-new-year", primary: true },
         { label: "■ Стоп (M)", run: () => audioEngine.stopBgm(false, true) },
       ],
       "slide-a5-sneg-kruzhitsya": [
@@ -1922,7 +1834,6 @@
     else if (sid === "slide-6") audioEngine.toggleBgm(SHOW_CONFIG.guessTracks[lastGuessTrackIndex]?.id || "guess-track-1");
     else if (sid === "slide-last-christmas") audioEngine.toggleBgm("last-christmas");
     else if (sid === "slide-dance-battle") audioEngine.toggleBgm("dance-battle");
-    else if (sid === "slide-c4-vyuga") audioEngine.toggleBgm("zvenit-yanvarskaya-vyuga");
     else if (sid === "slide-c4-tombe") audioEngine.toggleBgm("tombe-la-neige");
     else if (sid === "slide-c4-whats-this") toggleWhatsThisVideo();
     else if (sid === "slide-c4-deck-halls") audioEngine.toggleBgm("deck-the-halls-karaoke");
@@ -1947,7 +1858,7 @@
       "ca-narrive-quaux-autres",
       "last-christmas",
       "dance-battle",
-      "zvenit-yanvarskaya-vyuga",
+      null,
       "tombe-la-neige",
     ];
     if (trackOrder[slotIndex]) audioEngine.toggleBgm(trackOrder[slotIndex]);
@@ -1956,6 +1867,20 @@
   document.addEventListener("keydown", (e) => {
     const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "textarea") return;
+
+    if (
+      e.repeat &&
+      (e.code === "Space" ||
+        e.code === "KeyB" ||
+        e.code === "KeyR" ||
+        e.code === "KeyM" ||
+        e.code === "KeyS" ||
+        e.code === "KeyC" ||
+        e.code === "KeyF" ||
+        /^Digit[1-9]$/.test(e.code))
+    ) {
+      return;
+    }
 
     if (e.code === "Escape" && helpModal && !helpModal.hidden) { toggleHelpModal(false); return; }
     if (e.key === "?" || (e.code === "Slash" && e.shiftKey)) { e.preventDefault(); toggleHelpModal(); return; }
@@ -1979,6 +1904,7 @@
       e.preventDefault();
       const sid = currentSlideId();
       if (sid === "slide-2") audioEngine.toggleBgm("baba-yaga-theme");
+      else if (sid === "slide-cny-poem") audioEngine.toggleBgm("chinese-new-year");
       else if (sid === "slide-a5-ded-moroz") playSleighBellsSfx();
     }
     else if (e.code === "KeyM") { e.preventDefault(); audioEngine.stopBgm(false, true); }
@@ -2346,28 +2272,6 @@
     ],
   });
   syncedKaraokes.set("last-christmas", lastChristmasCtrl);
-
-  const vyugaCtrl = createAudioSyncedKaraoke({
-    trackId: "zvenit-yanvarskaya-vyuga",
-    slideEl: document.getElementById("slide-c4-vyuga"),
-    viewportEl: document.getElementById("vyuga-viewport"),
-    trackEl: document.getElementById("vyuga-lyrics"),
-    interludeEl: document.getElementById("vyuga-interlude"),
-    config: SHOW_CONFIG.zvenitVyuga,
-    breaks: SHOW_CONFIG.zvenitVyuga.breaks,
-  });
-  syncedKaraokes.set("zvenit-yanvarskaya-vyuga", vyugaCtrl);
-
-  const deckHallsCtrl = createAudioSyncedKaraoke({
-    trackId: "deck-the-halls-karaoke",
-    slideEl: document.getElementById("slide-c4-deck-halls"),
-    viewportEl: document.getElementById("deck-viewport"),
-    trackEl: document.getElementById("deck-lyrics"),
-    interludeEl: document.getElementById("deck-interlude"),
-    config: SHOW_CONFIG.deckHallsKaraoke,
-    breaks: SHOW_CONFIG.deckHallsKaraoke.breaks,
-  });
-  syncedKaraokes.set("deck-the-halls-karaoke", deckHallsCtrl);
 
   const weWishCtrl = createAudioSyncedKaraoke({
     trackId: "we-wish-karaoke",
